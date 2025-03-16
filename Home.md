@@ -4,6 +4,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 
 ## Modules
 * [api_mod](api_mod.md)
+* [api_v1_mod](api_v1_mod.md)
 * [app](app.md)
 * [apps](apps.md)
 * [build](build.md)
@@ -37,5 +38,4 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [utils](utils.md)
 * [v1_audit_log](v1_audit_log.md)
 * [v1_metadata](v1_metadata.md)
-* [v1_mod](v1_mod.md)
 * [v2_mod](v2_mod.md)
