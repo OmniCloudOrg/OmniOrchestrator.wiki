@@ -1,4 +1,4 @@
-# db_v1_mod
+# mod (src/db/v1)
 
 Path: `src/db/v1/mod.rs`
 

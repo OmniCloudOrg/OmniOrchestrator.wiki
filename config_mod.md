@@ -1,4 +1,4 @@
-# config_mod
+# mod (src/config)
 
 Path: `src/config/mod.rs`
 

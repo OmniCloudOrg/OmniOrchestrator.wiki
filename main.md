@@ -1,4 +1,4 @@
-# main
+# main (src)
 
 Path: `src/main.rs`
 

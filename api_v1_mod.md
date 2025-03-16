@@ -1,4 +1,4 @@
-# api_v1_mod
+# mod (src/api/v1)
 
 Path: `src/api/v1/mod.rs`
 
