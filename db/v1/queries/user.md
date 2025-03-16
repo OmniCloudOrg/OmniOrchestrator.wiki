@@ -2,9 +2,23 @@
 
 Path: `src/db/v1/queries/user.rs`
 
+## Table of Contents
+
+* [async fn list_users](#async-fn-list_users)
+* [async fn get_user_by_id](#async-fn-get_user_by_id)
+* [async fn get_user_by_email](#async-fn-get_user_by_email)
+* [async fn create_user](#async-fn-create_user)
+* [async fn update_user](#async-fn-update_user)
+* [async fn delete_user](#async-fn-delete_user)
+* [async fn login_user](#async-fn-login_user)
+
 ## Public Items
 
 ### async fn list_users
+
+```rust
+pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>> {
+```
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -28,11 +42,11 @@ Common use cases include:
 - User management interfaces
 - User activity reports and analytics
 
-```rust
-pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>> {
-```
-
 ### async fn get_user_by_id
+
+```rust
+pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User> {
+```
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -76,11 +90,11 @@ for displaying user profiles or performing user-specific operations.
 Returns an error if no user with the given ID exists or if a database
 error occurs during the query execution.
 
-```rust
-pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User> {
-```
-
 ### async fn get_user_by_email
+
+```rust
+pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User> {
+```
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -151,11 +165,17 @@ database schema does not enforce this constraint, it's possible to retrieve
 multiple users with the same email, in which case this function would return
 the first match.
 
-```rust
-pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User> {
-```
-
 ### async fn create_user
+
+```rust
+pub async fn create_user(
+    pool: &Pool<MySql>,
+    email: &str,
+    name: &str,
+    password: &str, // Should be pre-hashed
+    salt: &str,
+) -> anyhow::Result<User> {
+```
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -254,17 +274,17 @@ by a higher-level security service. Never pass plain text passwords to this func
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+### async fn update_user
+
 ```rust
-pub async fn create_user(
+pub async fn update_user(
     pool: &Pool<MySql>,
-    email: &str,
-    name: &str,
-    password: &str, // Should be pre-hashed
-    salt: &str,
+    id: i64,
+    name: Option<&str>,
+    email: Option<&str>,
+    active: Option<bool>,
 ) -> anyhow::Result<User> {
 ```
-
-### async fn update_user
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -395,17 +415,11 @@ If any part of the operation fails, the entire operation is rolled back.
 This function does not support updating passwords. Password updates should be
 handled by a dedicated function with appropriate security measures.
 
-```rust
-pub async fn update_user(
-    pool: &Pool<MySql>,
-    id: i64,
-    name: Option<&str>,
-    email: Option<&str>,
-    active: Option<bool>,
-) -> anyhow::Result<User> {
-```
-
 ### async fn delete_user
+
+```rust
+pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+```
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -570,11 +584,15 @@ constraints if needed.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-```
-
 ### async fn login_user
+
+```rust
+pub async fn login_user(
+    pool: &Pool<MySql>,
+    email: &str,
+    password: &str, // Should be pre-hashed
+) -> anyhow::Result<User> {
+```
 
 Retrieves all users in the system, ordered by creation time.
 
@@ -770,12 +788,4 @@ by a higher-level security service that:
 For security reasons, this function provides a generic error message
 regardless of whether the email wasn't found or the password was incorrect.
 This prevents information leakage about existing email addresses.
-
-```rust
-pub async fn login_user(
-    pool: &Pool<MySql>,
-    email: &str,
-    password: &str, // Should be pre-hashed
-) -> anyhow::Result<User> {
-```
 

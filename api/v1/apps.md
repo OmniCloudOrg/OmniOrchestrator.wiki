@@ -2,9 +2,22 @@
 
 Path: `src/api/v1/apps.rs`
 
+## Table of Contents
+
+* [async fn release](#async-fn-release)
+
 ## Public Items
 
 ### async fn release
+
+```rust
+pub async fn release(
+    app_id: String,
+    release_version: String,
+    content_type: &ContentType,
+    data: Data<'_>,
+) -> Result<Status, Status> {
+```
 
 Releases a new version of the target application by uploading an artifact.
 
@@ -26,13 +39,4 @@ This route handles the release of a new version of an application by:
 
 The actual implementation of the release process is delegated to the `helpers::release::release`
 function, as it is quite extensive.
-
-```rust
-pub async fn release(
-    app_id: String,
-    release_version: String,
-    content_type: &ContentType,
-    data: Data<'_>,
-) -> Result<Status, Status> {
-```
 

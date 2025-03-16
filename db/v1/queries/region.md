@@ -2,9 +2,26 @@
 
 Path: `src/db/v1/queries/region.rs`
 
+## Table of Contents
+
+* [async fn list_regions](#async-fn-list_regions)
+* [async fn get_region_by_id](#async-fn-get_region_by_id)
+* [async fn create_region](#async-fn-create_region)
+* [async fn update_region_status](#async-fn-update_region_status)
+* [async fn delete_region](#async-fn-delete_region)
+* [async fn get_active_regions](#async-fn-get_active_regions)
+
 ## Public Items
 
 ### async fn list_regions
+
+```rust
+pub async fn list_regions(
+    pool: &Pool<MySql>,
+    limit: Option<i64>,
+    offset: Option<i64>,
+) -> anyhow::Result<Vec<Region>> {
+```
 
 Retrieves a paginated list of deployment regions.
 
@@ -34,15 +51,11 @@ When both `limit` and `offset` are provided, standard SQL pagination is applied.
 If only `limit` is provided, just the first N records are returned.
 If neither is provided, all regions are returned (with a safety limit of 100).
 
-```rust
-pub async fn list_regions(
-    pool: &Pool<MySql>,
-    limit: Option<i64>,
-    offset: Option<i64>,
-) -> anyhow::Result<Vec<Region>> {
-```
-
 ### async fn get_region_by_id
+
+```rust
+pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region> {
+```
 
 Retrieves a paginated list of deployment regions.
 
@@ -92,11 +105,16 @@ for displaying region information or resource allocation.
 Returns an error if no region with the given ID exists or if a database
 error occurs during the query execution.
 
-```rust
-pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region> {
-```
-
 ### async fn create_region
+
+```rust
+pub async fn create_region(
+    pool: &Pool<MySql>,
+    name: &str,
+    provider: &str,
+    status: &str,
+) -> anyhow::Result<Region> {
+```
 
 Retrieves a paginated list of deployment regions.
 
@@ -177,16 +195,15 @@ Typical region status values include:
 - "deprecated" - Region is being phased out, no new deployments accepted
 - "unavailable" - Region is not currently operational
 
+### async fn update_region_status
+
 ```rust
-pub async fn create_region(
+pub async fn update_region_status(
     pool: &Pool<MySql>,
-    name: &str,
-    provider: &str,
+    id: i64,
     status: &str,
 ) -> anyhow::Result<Region> {
 ```
-
-### async fn update_region_status
 
 Retrieves a paginated list of deployment regions.
 
@@ -296,15 +313,11 @@ Changing a region's status may have significant operational impacts:
 - Monitoring systems may need to be updated based on region status
 - Load balancers may need reconfiguration after status changes
 
-```rust
-pub async fn update_region_status(
-    pool: &Pool<MySql>,
-    id: i64,
-    status: &str,
-) -> anyhow::Result<Region> {
-```
-
 ### async fn delete_region
+
+```rust
+pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+```
 
 Retrieves a paginated list of deployment regions.
 
@@ -447,11 +460,11 @@ Depending on the database schema and application logic:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-```
-
 ### async fn get_active_regions
+
+```rust
+pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>> {
+```
 
 Retrieves a paginated list of deployment regions.
 
@@ -620,8 +633,4 @@ Common use cases include:
 
 Results are filtered by status="active" and ordered by creation time,
 with the most recently created regions appearing first in the list.
-
-```rust
-pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>> {
-```
 

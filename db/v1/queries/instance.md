@@ -2,9 +2,24 @@
 
 Path: `src/db/v1/queries/instance.rs`
 
+## Table of Contents
+
+* [async fn list_instances](#async-fn-list_instances)
+* [async fn get_instance_by_id](#async-fn-get_instance_by_id)
+* [async fn create_instance](#async-fn-create_instance)
+* [async fn update_instance_status](#async-fn-update_instance_status)
+* [async fn delete_instance](#async-fn-delete_instance)
+* [async fn get_running_instances](#async-fn-get_running_instances)
+* [async fn count_running_instances](#async-fn-count_running_instances)
+* [async fn terminate_all_instances](#async-fn-terminate_all_instances)
+
 ## Public Items
 
 ### async fn list_instances
+
+```rust
+pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -29,11 +44,11 @@ Common use cases include:
 - Monitoring resource usage across an application
 - Auditing instance allocation and lifecycle
 
-```rust
-pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
-```
-
 ### async fn get_instance_by_id
+
+```rust
+pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -78,11 +93,15 @@ for status monitoring or management operations.
 Returns an error if no instance with the given ID exists or if a database
 error occurs during the query execution.
 
-```rust
-pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance> {
-```
-
 ### async fn create_instance
+
+```rust
+pub async fn create_instance(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    instance_type: &str,
+) -> anyhow::Result<Instance> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -156,15 +175,18 @@ The instance is created with:
 
 These states will be updated as the instance progresses through its lifecycle.
 
+### async fn update_instance_status
+
 ```rust
-pub async fn create_instance(
+pub async fn update_instance_status(
     pool: &Pool<MySql>,
-    app_id: i64,
-    instance_type: &str,
+    id: i64,
+    status: &str,
+    instance_status: &str,
+    container_id: Option<&str>,
+    node_name: Option<&str>,
 ) -> anyhow::Result<Instance> {
 ```
-
-### async fn update_instance_status
 
 Retrieves all instances for a specific application.
 
@@ -268,18 +290,11 @@ The instance has two status fields:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn update_instance_status(
-    pool: &Pool<MySql>,
-    id: i64,
-    status: &str,
-    instance_status: &str,
-    container_id: Option<&str>,
-    node_name: Option<&str>,
-) -> anyhow::Result<Instance> {
-```
-
 ### async fn delete_instance
+
+```rust
+pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -409,11 +424,14 @@ Otherwise, resource leaks may occur.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-```
-
 ### async fn get_running_instances
+
+```rust
+pub async fn get_running_instances(
+    pool: &Pool<MySql>,
+    app_id: i64,
+) -> anyhow::Result<Vec<Instance>> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -566,14 +584,11 @@ Common use cases include:
 - Determining if auto-scaling is necessary
 - Checking application health through instance distribution
 
-```rust
-pub async fn get_running_instances(
-    pool: &Pool<MySql>,
-    app_id: i64,
-) -> anyhow::Result<Vec<Instance>> {
-```
-
 ### async fn count_running_instances
+
+```rust
+pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -749,11 +764,11 @@ Common use cases include:
 - Enforcing instance limits based on account tier
 - Billing calculations based on active instance time
 
-```rust
-pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
-```
-
 ### async fn terminate_all_instances
+
+```rust
+pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
+```
 
 Retrieves all instances for a specific application.
 
@@ -962,8 +977,4 @@ Common scenarios for using this function include:
 - Emergency resource release during cost overruns
 - Preparing for maintenance or major version upgrades
 - Responding to security incidents requiring isolation
-
-```rust
-pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
-```
 

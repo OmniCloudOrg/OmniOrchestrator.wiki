@@ -2,9 +2,24 @@
 
 Path: `src/db/v1/queries/org.rs`
 
+## Table of Contents
+
+* [async fn list_orgs](#async-fn-list_orgs)
+* [async fn get_org_by_id](#async-fn-get_org_by_id)
+* [async fn create_org](#async-fn-create_org)
+* [async fn update_org](#async-fn-update_org)
+* [async fn delete_org](#async-fn-delete_org)
+* [async fn add_org_member](#async-fn-add_org_member)
+* [async fn remove_org_member](#async-fn-remove_org_member)
+* [async fn update_org_member_role](#async-fn-update_org_member_role)
+
 ## Public Items
 
 ### async fn list_orgs
+
+```rust
+pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>> {
+```
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -28,11 +43,11 @@ Common use cases include:
 - System-wide reports and analytics
 - Multi-tenant application management
 
-```rust
-pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>> {
-```
-
 ### async fn get_org_by_id
+
+```rust
+pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org> {
+```
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -76,11 +91,11 @@ for displaying organization profiles or handling organization-specific operation
 Returns an error if no organization with the given ID exists or if a database
 error occurs during the query execution.
 
-```rust
-pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org> {
-```
-
 ### async fn create_org
+
+```rust
+pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org> {
+```
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -150,11 +165,11 @@ The created organization will have system-generated values for:
 - `created_at` - Timestamp of creation
 - `updated_at` - Initially same as creation timestamp
 
-```rust
-pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org> {
-```
-
 ### async fn update_org
+
+```rust
+pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org> {
+```
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -249,11 +264,11 @@ If any part of the operation fails, the entire operation is rolled back.
 Returns an error if no organization with the given ID exists or if a database
 error occurs during the update operation.
 
-```rust
-pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org> {
-```
-
 ### async fn delete_org
+
+```rust
+pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+```
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -380,11 +395,16 @@ delete logic or foreign key constraints if needed.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-```
-
 ### async fn add_org_member
+
+```rust
+pub async fn add_org_member(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+    role: &str,
+) -> anyhow::Result<()> {
+```
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -539,16 +559,15 @@ of the organization, the operation will fail with a unique constraint violation.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+### async fn remove_org_member
+
 ```rust
-pub async fn add_org_member(
+pub async fn remove_org_member(
     pool: &Pool<MySql>,
     org_id: i64,
     user_id: i64,
-    role: &str,
 ) -> anyhow::Result<()> {
 ```
-
-### async fn remove_org_member
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -729,15 +748,16 @@ Additional logic may be needed to handle resource ownership transfer or deletion
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+### async fn update_org_member_role
+
 ```rust
-pub async fn remove_org_member(
+pub async fn update_org_member_role(
     pool: &Pool<MySql>,
     org_id: i64,
     user_id: i64,
+    role: &str,
 ) -> anyhow::Result<()> {
 ```
-
-### async fn update_org_member_role
 
 Retrieves all organizations in the system, ordered by creation time.
 
@@ -950,13 +970,4 @@ If any part of the operation fails, the entire operation is rolled back.
 This function only performs the database operation to update a role. It does not
 implement any authorization logic to determine if the requesting user has permission
 to change roles. Such checks should be implemented in the business logic layer.
-
-```rust
-pub async fn update_org_member_role(
-    pool: &Pool<MySql>,
-    org_id: i64,
-    user_id: i64,
-    role: &str,
-) -> anyhow::Result<()> {
-```
 

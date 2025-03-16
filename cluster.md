@@ -2,9 +2,18 @@
 
 Path: `src/cluster.rs`
 
+## Table of Contents
+
+* [struct NodeInfo ](#struct-NodeInfo-)
+* [struct ClusterManager ](#struct-ClusterManager-)
+
 ## Public Items
 
 ### struct NodeInfo 
+
+```rust
+pub struct NodeInfo {
+```
 
 Represents a node in the OmniOrchestrator cluster.
 
@@ -18,11 +27,11 @@ is uniquely identified by its ID, and contains network location information.
 * `port` - The port number that the node is listening on
 * `address` - The network address of the node for communication
 
-```rust
-pub struct NodeInfo {
-```
-
 ### struct ClusterManager 
+
+```rust
+pub struct ClusterManager {
+```
 
 Represents a node in the OmniOrchestrator cluster.
 
@@ -53,8 +62,4 @@ node changes can happen at any time.
 
 * `state` - Shared state that includes information about the current node and cluster
 * `nodes` - Thread-safe map of all known nodes in the cluster, indexed by their address
-
-```rust
-pub struct ClusterManager {
-```
 
