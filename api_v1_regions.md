@@ -4,6 +4,8 @@ Path: `src/api/v1/regions.rs`
 
 ## Table of Contents
 
+No documented public items found.
 
-# Public Items
+
+## Public Items
 
