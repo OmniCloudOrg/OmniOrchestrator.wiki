@@ -33,6 +33,10 @@ For example, with per_page = 10:
 
 ```rust
 pub async fn list_builds_paginated(
+    pool: &Pool<MySql>,
+    per_page: i64,
+    page: i64,
+) -> anyhow::Result<Vec<Build>> {
 ```
 
 ### async fn list_builds_for_app_paginated
@@ -87,6 +91,11 @@ the appropriate offset based on their pagination scheme (typically `page * per_p
 
 ```rust
 pub async fn list_builds_for_app_paginated(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    per_page: i64,
+    offset: i64,
+) -> anyhow::Result<Vec<Build>> {
 ```
 
 ### async fn get_build_by_id
@@ -160,7 +169,7 @@ Returns an error if no build with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build>
+pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
 ```
 
 ### async fn create_build
@@ -266,6 +275,14 @@ consider enhancing this function to accept a transaction parameter.
 
 ```rust
 pub async fn create_build(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    git_commit: &str,
+    git_branch: &str,
+    git_repo: &str,
+    status: &str,
+    build_log: &str,
+) -> anyhow::Result<Vec<Build>> {
 ```
 
 ### async fn update_build
@@ -401,6 +418,11 @@ append to it, and then pass the complete updated log to this function.
 
 ```rust
 pub async fn update_build(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+    build_log: &str,
+) -> anyhow::Result<Build> {
 ```
 
 ### async fn delete_build
@@ -560,7 +582,7 @@ If the build does not exist, the operation will still succeed (as far as SQL is 
 but no rows will be affected.
 
 ```rust
-pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn delete_builds_for_app
@@ -752,6 +774,6 @@ Common scenarios for using this function include:
 If the application has no builds, this operation will succeed but affect zero rows.
 
 ```rust
-pub async fn delete_builds_for_app(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()>
+pub async fn delete_builds_for_app(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
 ```
 

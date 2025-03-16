@@ -30,7 +30,7 @@ Common use cases include:
 - Auditing instance allocation and lifecycle
 
 ```rust
-pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>>
+pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
 ```
 
 ### async fn get_instance_by_id
@@ -79,7 +79,7 @@ Returns an error if no instance with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance>
+pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance> {
 ```
 
 ### async fn create_instance
@@ -158,6 +158,10 @@ These states will be updated as the instance progresses through its lifecycle.
 
 ```rust
 pub async fn create_instance(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    instance_type: &str,
+) -> anyhow::Result<Instance> {
 ```
 
 ### async fn update_instance_status
@@ -266,6 +270,13 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn update_instance_status(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+    instance_status: &str,
+    container_id: Option<&str>,
+    node_name: Option<&str>,
+) -> anyhow::Result<Instance> {
 ```
 
 ### async fn delete_instance
@@ -399,7 +410,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn get_running_instances
@@ -557,6 +568,9 @@ Common use cases include:
 
 ```rust
 pub async fn get_running_instances(
+    pool: &Pool<MySql>,
+    app_id: i64,
+) -> anyhow::Result<Vec<Instance>> {
 ```
 
 ### async fn count_running_instances
@@ -736,7 +750,7 @@ Common use cases include:
 - Billing calculations based on active instance time
 
 ```rust
-pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64>
+pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
 ```
 
 ### async fn terminate_all_instances
@@ -950,6 +964,6 @@ Common scenarios for using this function include:
 - Responding to security incidents requiring isolation
 
 ```rust
-pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()>
+pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
 ```
 

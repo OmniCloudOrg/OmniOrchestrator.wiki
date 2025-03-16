@@ -54,6 +54,13 @@ None
 
 ```rust
 pub async fn create_audit_log(
+    pool: &Pool<MySql>,
+    user_id: Option<i64>,
+    org_id: Option<i64>,
+    action: &str,
+    resource_type: &str,
+    resource_id: Option<String>,
+) -> anyhow::Result<AuditLog> {
 ```
 
 ### async fn list_audit_logs_paginated
@@ -135,6 +142,10 @@ The actual offset is calculated internally as `page * limit`.
 
 ```rust
 pub async fn list_audit_logs_paginated(
+    pool: &Pool<MySql>,
+    limit: i64,
+    page: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
 ```
 
 ### async fn get_audit_logs_by_resource
@@ -250,6 +261,11 @@ let app_history = get_audit_logs_by_resource(
 
 ```rust
 pub async fn get_audit_logs_by_resource(
+    pool: &Pool<MySql>,
+    resource_type: &str,
+    resource_id: &str,
+    limit: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
 ```
 
 ### async fn get_user_audit_logs
@@ -394,6 +410,10 @@ recent actions appear first in the returned list.
 
 ```rust
 pub async fn get_user_audit_logs(
+    pool: &Pool<MySql>,
+    user_id: i64,
+    limit: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
 ```
 
 ### async fn get_org_audit_logs
@@ -573,5 +593,9 @@ that affect the organization but weren't initiated by a specific user.
 
 ```rust
 pub async fn get_org_audit_logs(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    limit: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
 ```
 

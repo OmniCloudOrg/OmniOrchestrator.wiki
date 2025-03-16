@@ -19,7 +19,7 @@ is uniquely identified by its ID, and contains network location information.
 * `address` - The network address of the node for communication
 
 ```rust
-pub struct NodeInfo
+pub struct NodeInfo {
 ```
 
 ### struct ClusterManager 
@@ -55,6 +55,6 @@ node changes can happen at any time.
 * `nodes` - Thread-safe map of all known nodes in the cluster, indexed by their address
 
 ```rust
-pub struct ClusterManager
+pub struct ClusterManager {
 ```
 

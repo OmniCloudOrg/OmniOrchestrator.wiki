@@ -29,7 +29,7 @@ a large number of builds, consider using `get_app_builds` which supports
 pagination.
 
 ```rust
-pub async fn list_builds(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Build>>
+pub async fn list_builds(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Build>> {
 ```
 
 ### async fn get_build_by_id
@@ -77,7 +77,7 @@ Returns an error if no build with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build>
+pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
 ```
 
 ### async fn create_build
@@ -146,6 +146,10 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn create_build(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    source_version: Option<&str>,
+) -> anyhow::Result<Build> {
 ```
 
 ### async fn update_build_status
@@ -244,6 +248,12 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn update_build_status(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+    started_at: Option<DateTime<Utc>>,
+    completed_at: Option<DateTime<Utc>>,
+) -> anyhow::Result<Build> {
 ```
 
 ### async fn get_latest_successful_build
@@ -367,7 +377,7 @@ Common use cases include:
 - Computing time since last successful build for metrics
 
 ```rust
-pub async fn get_latest_successful_build(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Build>
+pub async fn get_latest_successful_build(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Build> {
 ```
 
 ### async fn delete_build
@@ -515,7 +525,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn get_app_builds
@@ -693,6 +703,11 @@ that have a large number of builds, as it allows for efficient pagination.
 
 ```rust
 pub async fn get_app_builds(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    limit: i64,
+    offset: i64,
+) -> anyhow::Result<Vec<Build>> {
 ```
 
 ### async fn list_deployments
@@ -890,7 +905,7 @@ a large number of deployments, consider using `get_app_deployments` which
 supports pagination.
 
 ```rust
-pub async fn list_deployments(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Deployment>>
+pub async fn list_deployments(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Deployment>> {
 ```
 
 ### async fn get_deployment_by_id
@@ -1108,7 +1123,7 @@ Returns an error if no deployment with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_deployment_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Deployment>
+pub async fn get_deployment_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Deployment> {
 ```
 
 ### async fn create_deployment
@@ -1356,6 +1371,10 @@ This allows tracking which version of the application is deployed and when.
 
 ```rust
 pub async fn create_deployment(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    build_id: i64,
+) -> anyhow::Result<Deployment> {
 ```
 
 ### async fn update_deployment_status
@@ -1633,6 +1652,12 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn update_deployment_status(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+    started_at: Option<DateTime<Utc>>,
+    completed_at: Option<DateTime<Utc>>,
+) -> anyhow::Result<Deployment> {
 ```
 
 ### async fn get_latest_deployment
@@ -1936,7 +1961,7 @@ Common use cases include:
 - Computing time since last deployment for metrics
 
 ```rust
-pub async fn get_latest_deployment(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Deployment>
+pub async fn get_latest_deployment(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Deployment> {
 ```
 
 ### async fn get_successful_deployments
@@ -2264,6 +2289,10 @@ Common use cases include:
 
 ```rust
 pub async fn get_successful_deployments(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    limit: i64,
+) -> anyhow::Result<Vec<Deployment>> {
 ```
 
 ### async fn delete_deployment
@@ -2614,7 +2643,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_deployment(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_deployment(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn get_app_deployments
@@ -2995,6 +3024,11 @@ that have a large number of deployments, as it allows for efficient pagination.
 
 ```rust
 pub async fn get_app_deployments(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    limit: i64,
+    offset: i64,
+) -> anyhow::Result<Vec<Deployment>> {
 ```
 
 ### async fn get_deployment_with_build
@@ -3402,5 +3436,8 @@ in a single query, which is more efficient than making two separate database cal
 
 ```rust
 pub async fn get_deployment_with_build(
+    pool: &Pool<MySql>,
+    deployment_id: i64,
+) -> anyhow::Result<(Deployment, Build)> {
 ```
 

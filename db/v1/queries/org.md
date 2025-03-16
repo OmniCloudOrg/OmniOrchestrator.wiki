@@ -29,7 +29,7 @@ Common use cases include:
 - Multi-tenant application management
 
 ```rust
-pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>>
+pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>> {
 ```
 
 ### async fn get_org_by_id
@@ -77,7 +77,7 @@ Returns an error if no organization with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org>
+pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org> {
 ```
 
 ### async fn create_org
@@ -151,7 +151,7 @@ The created organization will have system-generated values for:
 - `updated_at` - Initially same as creation timestamp
 
 ```rust
-pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org>
+pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org> {
 ```
 
 ### async fn update_org
@@ -250,7 +250,7 @@ Returns an error if no organization with the given ID exists or if a database
 error occurs during the update operation.
 
 ```rust
-pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org>
+pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org> {
 ```
 
 ### async fn delete_org
@@ -381,7 +381,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn add_org_member
@@ -541,6 +541,11 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn add_org_member(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+    role: &str,
+) -> anyhow::Result<()> {
 ```
 
 ### async fn remove_org_member
@@ -726,6 +731,10 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn remove_org_member(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+) -> anyhow::Result<()> {
 ```
 
 ### async fn update_org_member_role
@@ -944,5 +953,10 @@ to change roles. Such checks should be implemented in the business logic layer.
 
 ```rust
 pub async fn update_org_member_role(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+    role: &str,
+) -> anyhow::Result<()> {
 ```
 

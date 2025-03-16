@@ -36,6 +36,10 @@ If neither is provided, all regions are returned (with a safety limit of 100).
 
 ```rust
 pub async fn list_regions(
+    pool: &Pool<MySql>,
+    limit: Option<i64>,
+    offset: Option<i64>,
+) -> anyhow::Result<Vec<Region>> {
 ```
 
 ### async fn get_region_by_id
@@ -89,7 +93,7 @@ Returns an error if no region with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region>
+pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region> {
 ```
 
 ### async fn create_region
@@ -175,6 +179,11 @@ Typical region status values include:
 
 ```rust
 pub async fn create_region(
+    pool: &Pool<MySql>,
+    name: &str,
+    provider: &str,
+    status: &str,
+) -> anyhow::Result<Region> {
 ```
 
 ### async fn update_region_status
@@ -289,6 +298,10 @@ Changing a region's status may have significant operational impacts:
 
 ```rust
 pub async fn update_region_status(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+) -> anyhow::Result<Region> {
 ```
 
 ### async fn delete_region
@@ -435,7 +448,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn get_active_regions
@@ -609,6 +622,6 @@ Results are filtered by status="active" and ordered by creation time,
 with the most recently created regions appearing first in the list.
 
 ```rust
-pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>>
+pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>> {
 ```
 

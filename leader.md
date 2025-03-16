@@ -21,6 +21,6 @@ The election process runs periodically to accommodate cluster changes such as
 nodes joining or leaving the system.
 
 ```rust
-pub struct LeaderElection
+pub struct LeaderElection {
 ```
 

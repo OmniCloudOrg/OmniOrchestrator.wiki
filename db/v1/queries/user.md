@@ -29,7 +29,7 @@ Common use cases include:
 - User activity reports and analytics
 
 ```rust
-pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>>
+pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>> {
 ```
 
 ### async fn get_user_by_id
@@ -77,7 +77,7 @@ Returns an error if no user with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User>
+pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User> {
 ```
 
 ### async fn get_user_by_email
@@ -152,7 +152,7 @@ multiple users with the same email, in which case this function would return
 the first match.
 
 ```rust
-pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User>
+pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User> {
 ```
 
 ### async fn create_user
@@ -256,6 +256,12 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn create_user(
+    pool: &Pool<MySql>,
+    email: &str,
+    name: &str,
+    password: &str, // Should be pre-hashed
+    salt: &str,
+) -> anyhow::Result<User> {
 ```
 
 ### async fn update_user
@@ -391,6 +397,12 @@ handled by a dedicated function with appropriate security measures.
 
 ```rust
 pub async fn update_user(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    email: Option<&str>,
+    active: Option<bool>,
+) -> anyhow::Result<User> {
 ```
 
 ### async fn delete_user
@@ -559,7 +571,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn login_user
@@ -761,5 +773,9 @@ This prevents information leakage about existing email addresses.
 
 ```rust
 pub async fn login_user(
+    pool: &Pool<MySql>,
+    email: &str,
+    password: &str, // Should be pre-hashed
+) -> anyhow::Result<User> {
 ```
 

@@ -29,7 +29,7 @@ Common use cases include:
 - System audit and compliance reporting
 
 ```rust
-pub async fn list_roles(pool: &Pool<MySql>) -> anyhow::Result<Vec<Role>>
+pub async fn list_roles(pool: &Pool<MySql>) -> anyhow::Result<Vec<Role>> {
 ```
 
 ### async fn get_role_by_id
@@ -77,7 +77,7 @@ Returns an error if no role with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_role_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Role>
+pub async fn get_role_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Role> {
 ```
 
 ### async fn create_role
@@ -152,6 +152,10 @@ Use `assign_permission_to_role` to associate permissions with the newly created 
 
 ```rust
 pub async fn create_role(
+    pool: &Pool<MySql>,
+    name: &str,
+    description: Option<&str>,
+) -> anyhow::Result<Role> {
 ```
 
 ### async fn update_role
@@ -252,6 +256,11 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn update_role(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    description: Option<&str>,
+) -> anyhow::Result<Role> {
 ```
 
 ### async fn delete_role
@@ -385,7 +394,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_role(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_role(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn list_permissions
@@ -541,7 +550,7 @@ Common use cases include:
 - System audit and compliance reporting
 
 ```rust
-pub async fn list_permissions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Permission>>
+pub async fn list_permissions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Permission>> {
 ```
 
 ### async fn get_permission_by_id
@@ -717,7 +726,7 @@ Returns an error if no permission with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_permission_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Permission>
+pub async fn get_permission_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Permission> {
 ```
 
 ### async fn create_permission
@@ -927,6 +936,11 @@ Use `assign_permission_to_role` to associate the permission with roles.
 
 ```rust
 pub async fn create_permission(
+    pool: &Pool<MySql>,
+    name: &str,
+    description: Option<String>,
+    resource_type: String,
+) -> anyhow::Result<Permission> {
 ```
 
 ### async fn update_permission
@@ -1171,6 +1185,12 @@ especially to the name or resource_type fields.
 
 ```rust
 pub async fn update_permission(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    description: Option<&str>,
+    resource_type: Option<&str>,
+) -> anyhow::Result<Permission> {
 ```
 
 ### async fn delete_permission
@@ -1448,7 +1468,7 @@ This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
-pub async fn delete_permission(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_permission(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn assign_permission_to_role
@@ -1760,6 +1780,10 @@ gain the assigned permission.
 
 ```rust
 pub async fn assign_permission_to_role(
+    pool: &Pool<MySql>,
+    permission_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
 ```
 
 ### async fn remove_permission_from_role
@@ -2097,6 +2121,10 @@ capability granted by this permission, unless they have another role that includ
 
 ```rust
 pub async fn remove_permission_from_role(
+    pool: &Pool<MySql>,
+    permission_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
 ```
 
 ### async fn get_role_permissions
@@ -2454,6 +2482,9 @@ tables to find all permissions associated with the specified role.
 
 ```rust
 pub async fn get_role_permissions(
+    pool: &Pool<MySql>,
+    role_id: i64,
+) -> anyhow::Result<Vec<Permission>> {
 ```
 
 ### async fn assign_role_to_user
@@ -2843,6 +2874,10 @@ the assigned role, as determined by the permissions_role table.
 
 ```rust
 pub async fn assign_role_to_user(
+    pool: &Pool<MySql>,
+    user_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
 ```
 
 ### async fn remove_role_from_user
@@ -3258,6 +3293,10 @@ by this role, unless they have other roles that include the same permissions.
 
 ```rust
 pub async fn remove_role_from_user(
+    pool: &Pool<MySql>,
+    user_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
 ```
 
 ### async fn get_user_roles
@@ -3691,7 +3730,7 @@ This function performs a JOIN operation between the roles and role_user
 tables to find all roles associated with the specified user.
 
 ```rust
-pub async fn get_user_roles(pool: &Pool<MySql>, user_id: i64) -> anyhow::Result<Vec<Role>>
+pub async fn get_user_roles(pool: &Pool<MySql>, user_id: i64) -> anyhow::Result<Vec<Role>> {
 ```
 
 ### async fn get_user_permissions
@@ -4152,5 +4191,8 @@ Consider caching the results when appropriate, especially for frequently accesse
 
 ```rust
 pub async fn get_user_permissions(
+    pool: &Pool<MySql>,
+    user_id: i64,
+) -> anyhow::Result<Vec<Permission>> {
 ```
 

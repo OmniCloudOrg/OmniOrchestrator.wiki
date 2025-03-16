@@ -41,7 +41,7 @@ The metadata table is created with the following schema:
 - `updated_at`: Timestamp of the last update to the record
 
 ```rust
-pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()>
+pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()> {
 ```
 
 ### async fn get_meta_value
@@ -105,7 +105,7 @@ This function doesn't acquire the metadata mutex since it only performs a read
 operation, which doesn't risk data corruption.
 
 ```rust
-pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String>
+pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String> {
 ```
 
 ### async fn set_meta_value
@@ -199,7 +199,7 @@ If any part of this operation fails, the entire transaction is rolled back,
 preserving data consistency.
 
 ```rust
-pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()>
+pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()> {
 ```
 
 ### async fn meta_table_exists
@@ -331,7 +331,7 @@ This function doesn't acquire the metadata mutex since it only performs a read
 operation, which doesn't risk data corruption.
 
 ```rust
-pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool>
+pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool> {
 ```
 
 ### async fn cleanup_duplicate_keys
@@ -515,7 +515,7 @@ This function is useful for:
 - Cleaning up after schema migrations or application upgrades
 
 ```rust
-pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize>
+pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize> {
 ```
 
 ### async fn initialize_metadata_system
@@ -727,7 +727,7 @@ is logged as this could indicate issues with the application's use of the
 metadata API.
 
 ```rust
-pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()>
+pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()> {
 ```
 
 ### struct MetadataCache 
@@ -961,6 +961,6 @@ metadata table directly. Use `refresh_cache` periodically or after expected
 external changes.
 
 ```rust
-pub struct MetadataCache
+pub struct MetadataCache {
 ```
 

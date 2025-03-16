@@ -16,7 +16,7 @@ The configuration can be loaded from a file or generated with default
 values if no configuration file exists.
 
 ```rust
-pub struct ServerConfig
+pub struct ServerConfig {
 ```
 
 ### struct Instance 
@@ -40,7 +40,7 @@ instance that is part of the OmniOrchestrator cluster. It's used for
 peer discovery and communication between cluster nodes.
 
 ```rust
-pub struct Instance
+pub struct Instance {
 ```
 
 ### enum ConfigError 
@@ -75,6 +75,6 @@ This enum represents the various error conditions that might arise
 when reading from or writing to the configuration file.
 
 ```rust
-pub enum ConfigError
+pub enum ConfigError {
 ```
 

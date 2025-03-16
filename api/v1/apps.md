@@ -29,5 +29,10 @@ function, as it is quite extensive.
 
 ```rust
 pub async fn release(
+    app_id: String,
+    release_version: String,
+    content_type: &ContentType,
+    data: Data<'_>,
+) -> Result<Status, Status> {
 ```
 

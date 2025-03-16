@@ -17,7 +17,7 @@ Path: `src/api/v1/regions.rs`
     If you have multiple types of regions, for certain kinds of compute optimization
 
 ```rust
-pub struct UpdateRegionRequest
+pub struct UpdateRegionRequest {
 ```
 
 ### async fn list_regions
@@ -34,5 +34,9 @@ pub struct UpdateRegionRequest
 
 ```rust
 pub async fn list_regions(
+    pool: &State<sqlx::Pool<MySql>>,
+    page: Option<i64>,
+    per_page: Option<i64>,
+) -> Json<Vec<Region>> {
 ```
 

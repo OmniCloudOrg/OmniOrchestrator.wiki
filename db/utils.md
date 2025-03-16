@@ -9,6 +9,6 @@ Path: `src/db/utils.rs`
 Split SQL into individual statements while handling edge cases
 
 ```rust
-pub fn split_sql_statements(sql: &str) -> Vec<String>
+pub fn split_sql_statements(sql: &str) -> Vec<String> {
 ```
 

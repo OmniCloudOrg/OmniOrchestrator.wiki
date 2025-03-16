@@ -30,7 +30,7 @@ let apps = list_apps(&pool, 0, 10).await?; // Get first 10 apps
 ```
 
 ```rust
-pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>>
+pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>> {
 ```
 
 ### async fn get_app_by_id
@@ -78,7 +78,7 @@ Returns an error if no application with the given ID exists or if a database
 error occurs during the query execution.
 
 ```rust
-pub async fn get_app_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<App>
+pub async fn get_app_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<App> {
 ```
 
 ### async fn get_apps_by_org
@@ -145,7 +145,7 @@ to display all applications owned by an organization.
 This function will return an empty vector if the organization exists but has no applications.
 
 ```rust
-pub async fn get_apps_by_org(pool: &Pool<MySql>, org_id: i64) -> anyhow::Result<Vec<App>>
+pub async fn get_apps_by_org(pool: &Pool<MySql>, org_id: i64) -> anyhow::Result<Vec<App>> {
 ```
 
 ### async fn create_app
@@ -238,6 +238,14 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn create_app(
+    pool: &Pool<MySql>,
+    name: &str,
+    org_id: i64,
+    git_repo: Option<&str>,
+    git_branch: Option<&str>,
+    container_image_url: Option<&str>,
+    region_id: Option<i64>,
+) -> anyhow::Result<App> {
 ```
 
 ### async fn update_app
@@ -363,6 +371,15 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn update_app(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    git_repo: Option<&str>,
+    git_branch: Option<&str>,
+    container_image_url: Option<&str>,
+    region_id: Option<i64>,
+    maintenance_mode: Option<bool>,
+) -> anyhow::Result<App> {
 ```
 
 ### async fn delete_app
@@ -512,7 +529,7 @@ If the application does not exist, the operation will still succeed (as far as S
 but no rows will be affected.
 
 ```rust
-pub async fn delete_app(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>
+pub async fn delete_app(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
 ```
 
 ### async fn set_maintenance_mode
@@ -685,5 +702,9 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn set_maintenance_mode(
+    pool: &Pool<MySql>,
+    id: i64,
+    maintenance_mode: bool,
+) -> anyhow::Result<App> {
 ```
 
