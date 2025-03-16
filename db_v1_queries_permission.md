@@ -27,7 +27,7 @@ Path: `src/db/v1/queries/permission.rs`
 ## async fn list_roles
 
 ```rust
-pub async fn list_roles(pool: &Pool<MySql>) -> anyhow::Result<Vec<Role>> {
+pub async fn list_roles(pool: &Pool<MySql>) -> anyhow::Result<Vec<Role>>  {
 ```
 
 Retrieves all roles in the system, ordered by creation time.
@@ -55,7 +55,7 @@ Common use cases include:
 ## async fn get_role_by_id
 
 ```rust
-pub async fn get_role_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Role> {
+pub async fn get_role_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Role>  {
 ```
 
 Retrieves a specific role by its unique identifier.
@@ -157,7 +157,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn delete_role
 
 ```rust
-pub async fn delete_role(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_role(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a role from the system.
@@ -198,7 +198,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn list_permissions
 
 ```rust
-pub async fn list_permissions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Permission>> {
+pub async fn list_permissions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Permission>>  {
 ```
 
 Retrieves all permissions in the system, ordered by ID.
@@ -227,7 +227,7 @@ Common use cases include:
 ## async fn get_permission_by_id
 
 ```rust
-pub async fn get_permission_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Permission> {
+pub async fn get_permission_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Permission>  {
 ```
 
 Retrieves a specific permission by its unique identifier.
@@ -347,7 +347,7 @@ especially to the name or resource_type fields.
 ## async fn delete_permission
 
 ```rust
-pub async fn delete_permission(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_permission(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a permission from the system.
@@ -579,7 +579,7 @@ by this role, unless they have other roles that include the same permissions.
 ## async fn get_user_roles
 
 ```rust
-pub async fn get_user_roles(pool: &Pool<MySql>, user_id: i64) -> anyhow::Result<Vec<Role>> {
+pub async fn get_user_roles(pool: &Pool<MySql>, user_id: i64) -> anyhow::Result<Vec<Role>>  {
 ```
 
 Retrieves all roles assigned to a specific user.

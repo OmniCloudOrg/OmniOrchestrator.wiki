@@ -18,7 +18,7 @@ Path: `src/db/v1/queries/org.rs`
 ## async fn list_orgs
 
 ```rust
-pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>> {
+pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>>  {
 ```
 
 Retrieves all organizations in the system, ordered by creation time.
@@ -46,7 +46,7 @@ Common use cases include:
 ## async fn get_org_by_id
 
 ```rust
-pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org> {
+pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org>  {
 ```
 
 Retrieves a specific organization by its unique identifier.
@@ -73,7 +73,7 @@ error occurs during the query execution.
 ## async fn create_org
 
 ```rust
-pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org> {
+pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org>  {
 ```
 
 Creates a new organization in the system.
@@ -106,7 +106,7 @@ The created organization will have system-generated values for:
 ## async fn update_org
 
 ```rust
-pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org> {
+pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org>  {
 ```
 
 Updates an existing organization's information.
@@ -138,7 +138,7 @@ error occurs during the update operation.
 ## async fn delete_org
 
 ```rust
-pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes an organization from the system.

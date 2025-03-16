@@ -17,7 +17,7 @@ Path: `src/db/v1/queries/metadata.rs`
 ## async fn create_meta_table
 
 ```rust
-pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()> {
+pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()>  {
 ```
 
 Creates the metadata table in the database if it doesn't already exist.
@@ -52,7 +52,7 @@ The metadata table is created with the following schema:
 ## async fn get_meta_value
 
 ```rust
-pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String> {
+pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String>  {
 ```
 
 Retrieves a metadata value by its key.
@@ -83,7 +83,7 @@ operation, which doesn't risk data corruption.
 ## async fn set_meta_value
 
 ```rust
-pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()> {
+pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()>  {
 ```
 
 Sets a metadata value for a specific key.
@@ -120,7 +120,7 @@ preserving data consistency.
 ## async fn meta_table_exists
 
 ```rust
-pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool> {
+pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool>  {
 ```
 
 Checks if the metadata table exists in the database.
@@ -145,7 +145,7 @@ operation, which doesn't risk data corruption.
 ## async fn cleanup_duplicate_keys
 
 ```rust
-pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize> {
+pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize>  {
 ```
 
 Cleans up duplicate metadata keys in a thread-safe manner.
@@ -178,7 +178,7 @@ This function is useful for:
 ## async fn initialize_metadata_system
 
 ```rust
-pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()> {
+pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()>  {
 ```
 
 Initializes the metadata system, ensuring the table exists and is clean.
@@ -213,7 +213,7 @@ metadata API.
 ## struct MetadataCache 
 
 ```rust
-pub struct MetadataCache {
+pub struct MetadataCache  {
 ```
 
 Cache implementation for metadata to reduce database access.

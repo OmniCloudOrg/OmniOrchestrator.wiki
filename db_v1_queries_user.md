@@ -17,7 +17,7 @@ Path: `src/db/v1/queries/user.rs`
 ## async fn list_users
 
 ```rust
-pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>> {
+pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>>  {
 ```
 
 Retrieves all users in the system, ordered by creation time.
@@ -45,7 +45,7 @@ Common use cases include:
 ## async fn get_user_by_id
 
 ```rust
-pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User> {
+pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User>  {
 ```
 
 Retrieves a specific user by their unique identifier.
@@ -72,7 +72,7 @@ error occurs during the query execution.
 ## async fn get_user_by_email
 
 ```rust
-pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User> {
+pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User>  {
 ```
 
 Retrieves a user by their email address.
@@ -192,7 +192,7 @@ handled by a dedicated function with appropriate security measures.
 ## async fn delete_user
 
 ```rust
-pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a user from the system.

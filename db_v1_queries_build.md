@@ -87,7 +87,7 @@ the appropriate offset based on their pagination scheme (typically `page * per_p
 ## async fn get_build_by_id
 
 ```rust
-pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
+pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build>  {
 ```
 
 Retrieves a specific build by its unique identifier.
@@ -202,7 +202,7 @@ append to it, and then pass the complete updated log to this function.
 ## async fn delete_build
 
 ```rust
-pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a specific build record from the database.
@@ -234,7 +234,7 @@ but no rows will be affected.
 ## async fn delete_builds_for_app
 
 ```rust
-pub async fn delete_builds_for_app(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
+pub async fn delete_builds_for_app(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes all build records associated with a specific application.

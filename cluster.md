@@ -12,7 +12,7 @@ Path: `src/cluster.rs`
 ## struct NodeInfo 
 
 ```rust
-pub struct NodeInfo {
+pub struct NodeInfo  {
 ```
 
 Represents a node in the OmniOrchestrator cluster.
@@ -31,7 +31,7 @@ is uniquely identified by its ID, and contains network location information.
 ## struct ClusterManager 
 
 ```rust
-pub struct ClusterManager {
+pub struct ClusterManager  {
 ```
 
 Central manager for cluster operations and node tracking.

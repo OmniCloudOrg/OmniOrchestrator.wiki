@@ -13,7 +13,7 @@ Path: `src/config/mod.rs`
 ## struct ServerConfig 
 
 ```rust
-pub struct ServerConfig {
+pub struct ServerConfig  {
 ```
 
 Configuration for the OmniOrchestrator server application.
@@ -29,7 +29,7 @@ values if no configuration file exists.
 ## struct Instance 
 
 ```rust
-pub struct Instance {
+pub struct Instance  {
 ```
 
 Represents an instance of the server in the cluster.
@@ -42,7 +42,7 @@ peer discovery and communication between cluster nodes.
 ## enum ConfigError 
 
 ```rust
-pub enum ConfigError {
+pub enum ConfigError  {
 ```
 
 Possible errors that can occur during configuration operations.

@@ -26,7 +26,7 @@ Path: `src/db/v1/queries/deployment.rs`
 ## async fn list_builds
 
 ```rust
-pub async fn list_builds(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Build>> {
+pub async fn list_builds(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Build>>  {
 ```
 
 Retrieves all builds for a specific application, ordered by creation time.
@@ -54,7 +54,7 @@ pagination.
 ## async fn get_build_by_id
 
 ```rust
-pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
+pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build>  {
 ```
 
 Retrieves a specific build by its unique identifier.
@@ -155,7 +155,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn get_latest_successful_build
 
 ```rust
-pub async fn get_latest_successful_build(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Build> {
+pub async fn get_latest_successful_build(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Build>  {
 ```
 
 Retrieves the most recent successful build for an application.
@@ -188,7 +188,7 @@ Common use cases include:
 ## async fn delete_build
 
 ```rust
-pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a specific build from the database.
@@ -260,7 +260,7 @@ that have a large number of builds, as it allows for efficient pagination.
 ## async fn list_deployments
 
 ```rust
-pub async fn list_deployments(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Deployment>> {
+pub async fn list_deployments(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Deployment>>  {
 ```
 
 Retrieves all deployments for a specific application, ordered by creation time.
@@ -288,7 +288,7 @@ supports pagination.
 ## async fn get_deployment_by_id
 
 ```rust
-pub async fn get_deployment_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Deployment> {
+pub async fn get_deployment_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Deployment>  {
 ```
 
 Retrieves a specific deployment by its unique identifier.
@@ -398,7 +398,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn get_latest_deployment
 
 ```rust
-pub async fn get_latest_deployment(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Deployment> {
+pub async fn get_latest_deployment(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Deployment>  {
 ```
 
 Retrieves the most recent deployment for an application.
@@ -466,7 +466,7 @@ Common use cases include:
 ## async fn delete_deployment
 
 ```rust
-pub async fn delete_deployment(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_deployment(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a specific deployment from the database.

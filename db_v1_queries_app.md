@@ -17,7 +17,7 @@ Path: `src/db/v1/queries/app.rs`
 ## async fn list_apps
 
 ```rust
-pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>> {
+pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>>  {
 ```
 
 Retrieves a paginated list of applications from the database.
@@ -46,7 +46,7 @@ let apps = list_apps(&pool, 0, 10).await?; // Get first 10 apps
 ## async fn get_app_by_id
 
 ```rust
-pub async fn get_app_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<App> {
+pub async fn get_app_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<App>  {
 ```
 
 Retrieves a specific application by its unique identifier.
@@ -72,7 +72,7 @@ error occurs during the query execution.
 ## async fn get_apps_by_org
 
 ```rust
-pub async fn get_apps_by_org(pool: &Pool<MySql>, org_id: i64) -> anyhow::Result<Vec<App>> {
+pub async fn get_apps_by_org(pool: &Pool<MySql>, org_id: i64) -> anyhow::Result<Vec<App>>  {
 ```
 
 Retrieves all applications belonging to a specific organization.
@@ -187,7 +187,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn delete_app
 
 ```rust
-pub async fn delete_app(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_app(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes an application from the database.

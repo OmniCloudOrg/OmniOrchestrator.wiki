@@ -54,7 +54,7 @@ If neither is provided, all regions are returned (with a safety limit of 100).
 ## async fn get_region_by_id
 
 ```rust
-pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region> {
+pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region>  {
 ```
 
 Retrieves a specific region by its unique identifier.
@@ -164,7 +164,7 @@ Changing a region's status may have significant operational impacts:
 ## async fn delete_region
 
 ```rust
-pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a deployment region from the system.
@@ -204,7 +204,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn get_active_regions
 
 ```rust
-pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>> {
+pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>>  {
 ```
 
 Retrieves all active deployment regions.

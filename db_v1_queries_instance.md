@@ -18,7 +18,7 @@ Path: `src/db/v1/queries/instance.rs`
 ## async fn list_instances
 
 ```rust
-pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
+pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>>  {
 ```
 
 Retrieves all instances for a specific application.
@@ -47,7 +47,7 @@ Common use cases include:
 ## async fn get_instance_by_id
 
 ```rust
-pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance> {
+pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance>  {
 ```
 
 Retrieves a specific instance by its unique identifier.
@@ -158,7 +158,7 @@ If any part of the operation fails, the entire operation is rolled back.
 ## async fn delete_instance
 
 ```rust
-pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()>  {
 ```
 
 Deletes a specific instance from the database.
@@ -224,7 +224,7 @@ Common use cases include:
 ## async fn count_running_instances
 
 ```rust
-pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
+pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64>  {
 ```
 
 Counts the number of running instances for a specific application.
@@ -254,7 +254,7 @@ Common use cases include:
 ## async fn terminate_all_instances
 
 ```rust
-pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
+pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()>  {
 ```
 
 Terminates all running instances for a specific application.

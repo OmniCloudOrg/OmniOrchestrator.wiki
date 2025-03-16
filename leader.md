@@ -11,7 +11,7 @@ Path: `src/leader.rs`
 ## struct LeaderElection 
 
 ```rust
-pub struct LeaderElection {
+pub struct LeaderElection  {
 ```
 
 Manages leader election in the OmniOrchestrator cluster.
