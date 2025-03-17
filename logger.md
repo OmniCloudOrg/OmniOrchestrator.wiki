@@ -2,14 +2,6 @@
 
 Path: `src/logger.rs`
 
-## Table of Contents
+## Public API
 
-
-## Public Items
-
-### struct DynamicLogger
-
-```rust
-pub pub struct DynamicLogger 
-```
-
+### `pub struct DynamicLogger `

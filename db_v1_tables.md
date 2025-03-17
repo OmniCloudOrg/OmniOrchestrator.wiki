@@ -2,68 +2,42 @@
 
 Path: `src/db/v1/tables.rs`
 
-## Table of Contents
+## Public API
+
+### `pub struct User `
 
 
-## Public Items
 
-### struct User
+### `pub struct App `
 
-```rust
-pub pub struct User 
-```
 
-### struct App
 
-```rust
-pub pub struct App 
-```
+### `pub struct Org `
 
-### struct Org
 
-```rust
-pub pub struct Org 
-```
 
-### struct Region
+### `pub struct Region `
 
-```rust
-pub pub struct Region 
-```
 
-### struct Role
 
-```rust
-pub pub struct Role 
-```
+### `pub struct Role `
 
-### struct Permission
 
-```rust
-pub pub struct Permission 
-```
 
-### struct Build
+### `pub struct Permission `
 
-```rust
-pub pub struct Build 
-```
 
-### struct Deployment
 
-```rust
-pub pub struct Deployment 
-```
+### `pub struct Build `
 
-### struct Instance
 
-```rust
-pub pub struct Instance 
-```
 
-### struct AuditLog
+### `pub struct Deployment `
 
-```rust
-pub pub struct AuditLog 
-```
 
+
+### `pub struct Instance `
+
+
+
+### `pub struct AuditLog `

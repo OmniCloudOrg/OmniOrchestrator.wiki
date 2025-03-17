@@ -2,26 +2,14 @@
 
 Path: `src/config/mod.rs`
 
-## Table of Contents
+## Public API
+
+### `pub struct ServerConfig `
 
 
-## Public Items
 
-### struct ServerConfig
+### `pub struct Instance `
 
-```rust
-pub pub struct ServerConfig 
-```
 
-### struct Instance
 
-```rust
-pub pub struct Instance 
-```
-
-### enum ConfigError
-
-```rust
-pub pub enum ConfigError 
-```
-
+### `pub enum ConfigError `

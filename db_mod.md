@@ -2,20 +2,22 @@
 
 Path: `src/db/mod.rs`
 
-## Table of Contents
+## Public API
+
+### `pub mod utils;`
 
 
-## Public Items
 
-### mod utils
+### `pub mod v1;`
 
-```rust
-pub pub mod utils;
-```
 
-### mod v1
 
-```rust
-pub pub mod v1;
-```
+### `pub use v1::tables;`
 
+
+
+### `pub async fn init_schema(version: i64, pool: &sqlx::Pool<MySql>) -> Result<(), sqlx::Error> `
+
+
+
+### `pub async fn sample_data(pool: &sqlx::Pool<MySql>) -> Result<(), sqlx::Error> `

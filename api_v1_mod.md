@@ -2,74 +2,46 @@
 
 Path: `src/api/v1/mod.rs`
 
-## Table of Contents
+## Public API
+
+### `pub mod apps;`
 
 
-## Public Items
 
-### mod apps
+### `pub mod audit_log;`
 
-```rust
-pub pub mod apps;
-```
 
-### mod audit_log
 
-```rust
-pub pub mod audit_log;
-```
+### `pub mod builds;`
 
-### mod builds
 
-```rust
-pub pub mod builds;
-```
 
-### mod deploy
+### `pub mod deploy;`
 
-```rust
-pub pub mod deploy;
-```
 
-### mod helpers
 
-```rust
-pub pub mod helpers;
-```
+### `pub mod helpers;`
 
-### mod instances
 
-```rust
-pub pub mod instances;
-```
 
-### mod metadata
+### `pub mod instances;`
 
-```rust
-pub pub mod metadata;
-```
 
-### mod permissions
 
-```rust
-pub pub mod permissions;
-```
+### `pub mod metadata;`
 
-### mod regions
 
-```rust
-pub pub mod regions;
-```
 
-### mod users
+### `pub mod permissions;`
 
-```rust
-pub pub mod users;
-```
 
-### fn routes
 
-```rust
-pub pub fn routes() -> Vec<rocket::Route> 
-```
+### `pub mod regions;`
 
+
+
+### `pub mod users;`
+
+
+
+### `pub fn routes() -> Vec<rocket::Route> `

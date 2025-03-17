@@ -2,8 +2,6 @@
 
 Path: `src/api/v1/helpers/release.rs`
 
-## Table of Contents
+## Public API
 
-
-## Public Items
-
+### `pub async fn release<'a>(`

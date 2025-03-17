@@ -2,20 +2,10 @@
 
 Path: `src/api/mod.rs`
 
-## Table of Contents
+## Public API
+
+### `pub mod v1;`
 
 
-## Public Items
 
-### mod v1
-
-```rust
-pub pub mod v1;
-```
-
-### mod v2
-
-```rust
-pub pub mod v2;
-```
-
+### `pub mod v2;`

@@ -2,14 +2,6 @@
 
 Path: `src/state.rs`
 
-## Table of Contents
+## Public API
 
-
-## Public Items
-
-### struct SharedState
-
-```rust
-pub pub struct SharedState 
-```
-
+### `pub struct SharedState `

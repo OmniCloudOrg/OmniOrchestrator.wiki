@@ -2,20 +2,10 @@
 
 Path: `src/cluster.rs`
 
-## Table of Contents
+## Public API
+
+### `pub struct NodeInfo `
 
 
-## Public Items
 
-### struct NodeInfo
-
-```rust
-pub pub struct NodeInfo 
-```
-
-### struct ClusterManager
-
-```rust
-pub pub struct ClusterManager 
-```
-
+### `pub struct ClusterManager `

@@ -2,8 +2,10 @@
 
 Path: `src/api/v1/audit_log.rs`
 
-## Table of Contents
+## Public API
+
+### `pub async fn create_audit_log(`
 
 
-## Public Items
 
+### `pub async fn list_audit_logs(`

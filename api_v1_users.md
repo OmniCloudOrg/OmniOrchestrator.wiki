@@ -2,8 +2,10 @@
 
 Path: `src/api/v1/users.rs`
 
-## Table of Contents
+## Public API
+
+### `pub async fn handle_create_user(pool: &State<Pool>, data: String) -> Custom<String> `
 
 
-## Public Items
 
+### `pub async fn handle_login(pool: &State<Pool>, data: String) -> Custom<String> `

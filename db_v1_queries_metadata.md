@@ -2,39 +2,30 @@
 
 Path: `src/db/v1/queries/metadata.rs`
 
-## Table of Contents
+## Public API
 
-* [struct MetadataCache](#metadatacache)
-
-## Public Items
-
-### struct MetadataCache
-
-Cache implementation for metadata to reduce database access.
-
-This cache maintains an in-memory copy of metadata values to minimize
-database queries. It provides methods to get and set values, as well as
-to refresh the entire cache from the database.
-
-# Fields
-
-* `pool` - Database connection pool for executing queries
-* `cache` - In-memory hash map storing key-value pairs
-
-# Thread Safety
-
-This struct is not thread-safe on its own and should either be used from a
-single thread or wrapped in a synchronization primitive like `Arc<Mutex<MetadataCache>>`.
-
-# Performance Considerations
-
-The cache can significantly reduce database load for frequently accessed
-metadata values, but it can become stale if other processes modify the
-metadata table directly. Use `refresh_cache` periodically or after expected
-external changes.
+### `pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()> `
 
 
-```rust
-pub pub struct MetadataCache 
-```
 
+### `pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String> `
+
+
+
+### `pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()> `
+
+
+
+### `pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool> `
+
+
+
+### `pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize> `
+
+
+
+### `pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()> `
+
+
+
+### `pub struct MetadataCache `
