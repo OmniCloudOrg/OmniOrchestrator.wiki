@@ -2,17 +2,9 @@
 
 Path: `src/db/v1/queries/user.rs`
 
-## Table of Contents
+## Public Modules
 
-* [async fn list_users](#list_users)
-* [async fn get_user_by_id](#get_user_by_id)
-* [async fn get_user_by_email](#get_user_by_email)
-* [async fn create_user](#create_user)
-* [async fn update_user](#update_user)
-* [async fn delete_user](#delete_user)
-* [async fn login_user](#login_user)
-
-## Public Items
+## Other Public Items
 
 ### async fn list_users
 
@@ -38,16 +30,7 @@ Common use cases include:
 - User management interfaces
 - User activity reports and analytics
 
-```rust
-pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>> {
-    let users = sqlx::query_as::<_, User>("SELECT * FROM users ORDER BY created_at DESC")
-        .fetch_all(pool)
-        .await
-        .context("Failed to fetch users")?;
 
-    Ok(users)
-}
-```
 
 ### async fn get_user_by_id
 
@@ -72,17 +55,7 @@ for displaying user profiles or performing user-specific operations.
 Returns an error if no user with the given ID exists or if a database
 error occurs during the query execution.
 
-```rust
-pub async fn get_user_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<User> {
-    let user = sqlx::query_as::<_, User>("SELECT * FROM users WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch user")?;
 
-    Ok(user)
-}
-```
 
 ### async fn get_user_by_email
 
@@ -114,17 +87,7 @@ database schema does not enforce this constraint, it's possible to retrieve
 multiple users with the same email, in which case this function would return
 the first match.
 
-```rust
-pub async fn get_user_by_email(pool: &Pool<MySql>, email: &str) -> anyhow::Result<User> {
-    let user = sqlx::query_as::<_, User>("SELECT * FROM users WHERE email = ?")
-        .bind(email)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch user by email")?;
 
-    Ok(user)
-}
-```
 
 ### async fn create_user
 
@@ -157,17 +120,7 @@ by a higher-level security service. Never pass plain text passwords to this func
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn create_user(
-    pool: &Pool<MySql>,
-    email: &str,
-    name: &str,
-    password: &str, // Should be pre-hashed
-    salt: &str,
-) -> anyhow::Result<User> {
-    // ... implementation
-}
-```
+
 
 ### async fn update_user
 
@@ -204,17 +157,7 @@ If any part of the operation fails, the entire operation is rolled back.
 This function does not support updating passwords. Password updates should be
 handled by a dedicated function with appropriate security measures.
 
-```rust
-pub async fn update_user(
-    pool: &Pool<MySql>,
-    id: i64,
-    name: Option<&str>,
-    email: Option<&str>,
-    active: Option<bool>,
-) -> anyhow::Result<User> {
-    // ... implementation
-}
-```
+
 
 ### async fn delete_user
 
@@ -253,27 +196,14 @@ constraints if needed.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn delete_user(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
 
-    sqlx::query("DELETE FROM users WHERE id = ?")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .context("Failed to delete user")?;
-
-    tx.commit().await?;
-    Ok(())
-}
-```
 
 ### async fn login_user
 
 Authenticates a user using email and password.
 
 This function attempts to retrieve a user record with the provided email
-and hashed password combination. It's used during login processes to verify
+and hashed password combination. It's used during login processes to verify 
 user credentials.
 
 # Arguments
@@ -303,13 +233,7 @@ For security reasons, this function provides a generic error message
 regardless of whether the email wasn't found or the password was incorrect.
 This prevents information leakage about existing email addresses.
 
-```rust
-pub async fn login_user(
-    pool: &Pool<MySql>,
-    email: &str,
-    password: &str, // Should be pre-hashed
-) -> anyhow::Result<User> {
-    // ... implementation
-}
-```
+
+
+No public items found in this file.
 

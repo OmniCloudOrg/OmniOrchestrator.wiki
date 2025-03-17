@@ -2,21 +2,9 @@
 
 Path: `src/db/v1/queries/metadata.rs`
 
-## Table of Contents
+## Public Modules
 
-* [async fn create_meta_table](#create_meta_table)
-* [async fn get_meta_value](#get_meta_value)
-* [async fn set_meta_value](#set_meta_value)
-* [async fn meta_table_exists](#meta_table_exists)
-* [async fn cleanup_duplicate_keys](#cleanup_duplicate_keys)
-* [async fn initialize_metadata_system](#initialize_metadata_system)
-* [struct MetadataCache](#metadatacache)
-* [fn new](#new)
-* [async fn get](#get)
-* [async fn set](#set)
-* [async fn refresh_cache](#refresh_cache)
-
-## Public Items
+## Other Public Items
 
 ### async fn create_meta_table
 
@@ -49,26 +37,7 @@ The metadata table is created with the following schema:
 - `created_at`: Timestamp of when the record was created
 - `updated_at`: Timestamp of the last update to the record
 
-```rust
-pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()> {
-    // Acquire a lock to ensure only one thread can modify the metadata table at a time
-    let _lock = METADATA_MUTEX.lock().await;
 
-    // First check if table exists to prevent unnecessary queries
-    if meta_table_exists_internal(pool).await? {
-        return Ok(());
-    }
-
-    // Use stronger uniqueness enforcement in schema
-    let result = sqlx::query(
-        r#"
-        CREATE TABLE IF NOT EXISTS metadata (
-            id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-            `key` VARCHAR(255) NOT NULL,
-            value TEXT NOT NULL,
-    // ... implementation
-}
-```
 
 ### async fn get_meta_value
 
@@ -97,18 +66,7 @@ error occurs during the query execution.
 This function doesn't acquire the metadata mutex since it only performs a read
 operation, which doesn't risk data corruption.
 
-```rust
-pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String> {
-    // No need for mutex here since we're only reading
-    let value = sqlx::query_scalar::<_, String>("SELECT value FROM metadata WHERE `key` = ?")
-        .bind(key)
-        .fetch_one(pool)
-        .await
-        .context(format!("Failed to fetch metadata value for key '{}'", key))?;
 
-    Ok(value)
-}
-```
 
 ### async fn set_meta_value
 
@@ -143,26 +101,7 @@ This function uses a database transaction that:
 If any part of this operation fails, the entire transaction is rolled back,
 preserving data consistency.
 
-```rust
-pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()> {
-    // Acquire a lock to ensure only one thread can modify a key at a time
-    let _lock = METADATA_MUTEX.lock().await;
 
-    // Use a transaction to ensure atomicity
-    let mut tx = pool.begin().await.context("Failed to begin transaction")?;
-
-    // First delete any existing entries with this key to ensure no duplicates
-    sqlx::query("DELETE FROM metadata WHERE `key` = ?")
-        .bind(key)
-        .execute(&mut *tx)
-        .await
-        .context(format!(
-            "Failed to delete existing metadata entry for key '{}'",
-            key
-        ))?;
-    // ... implementation
-}
-```
 
 ### async fn meta_table_exists
 
@@ -185,12 +124,7 @@ has been created in the database.
 This function doesn't acquire the metadata mutex since it only performs a read
 operation, which doesn't risk data corruption.
 
-```rust
-pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool> {
-    // No need for mutex here since we're only reading
-    meta_table_exists_internal(pool).await
-}
-```
+
 
 ### async fn cleanup_duplicate_keys
 
@@ -221,12 +155,7 @@ This function is useful for:
 - Resolving inconsistencies that might have been introduced by bugs
 - Cleaning up after schema migrations or application upgrades
 
-```rust
-pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize> {
-    let _lock = METADATA_MUTEX.lock().await;
-    cleanup_duplicate_keys_internal(pool).await
-}
-```
+
 
 ### async fn initialize_metadata_system
 
@@ -259,26 +188,7 @@ If duplicate keys are found and cleaned up during initialization, an error
 is logged as this could indicate issues with the application's use of the
 metadata API.
 
-```rust
-pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()> {
-    let _lock = METADATA_MUTEX.lock().await;
 
-    // Create table if it doesn't exist
-    if !meta_table_exists_internal(pool).await? {
-        // Use direct query execution to create table
-        sqlx::query(
-            r#"
-            CREATE TABLE IF NOT EXISTS metadata (
-                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                `key` VARCHAR(255) NOT NULL,
-                value TEXT NOT NULL,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                UNIQUE KEY unique_key (`key`),
-                INDEX idx_metadata_key (`key`)
-    // ... implementation
-}
-```
 
 ### struct MetadataCache
 
@@ -305,14 +215,7 @@ metadata values, but it can become stale if other processes modify the
 metadata table directly. Use `refresh_cache` periodically or after expected
 external changes.
 
-```rust
-pub struct MetadataCache {
-    /// Database connection pool for executing queries
-    pool: Pool<MySql>,
-    /// In-memory cache of metadata key-value pairs
-    cache: HashMap<String, String>,
-}
-```
+
 
 ### fn new
 
@@ -326,14 +229,7 @@ Creates a new metadata cache with an empty cache and the provided database pool.
 
 A new `MetadataCache` instance with an empty cache
 
-```rust
-    pub fn new(pool: Pool<MySql>) -> Self {
-        Self {
-            pool,
-            cache: HashMap::new(),
-        }
-    }
-```
+
 
 ### async fn get
 
@@ -359,22 +255,7 @@ This method:
 - Automatically populates the cache with values fetched from the database
 - Does not refresh existing cache entries (use `refresh_cache` for that)
 
-```rust
-    pub async fn get(&mut self, key: &str) -> Result<String> {
-        // Check cache first
-        if let Some(value) = self.cache.get(key) {
-            return Ok(value.clone());
-        }
 
-        // If not in cache, get from database
-        let value = get_meta_value(&self.pool, key).await?;
-
-        // Store in cache
-        self.cache.insert(key.to_string(), value.clone());
-
-        Ok(value)
-    }
-```
 
 ### async fn set
 
@@ -399,17 +280,7 @@ will return the updated value without requiring a database query.
 If the database update fails, the cache is not updated, ensuring
 consistency between the cache and the database.
 
-```rust
-    pub async fn set(&mut self, key: &str, value: &str) -> Result<()> {
-        // Update database
-        set_meta_value(&self.pool, key, value).await?;
 
-        // Update cache
-        self.cache.insert(key.to_string(), value.to_string());
-
-        Ok(())
-    }
-```
 
 ### async fn refresh_cache
 
@@ -432,24 +303,7 @@ This method is particularly useful in scenarios such as:
 - When cache staleness is detected or suspected
 - Periodically in long-running applications to ensure cache freshness
 
-```rust
-    pub async fn refresh_cache(&mut self) -> Result<()> {
-        // Clear cache
-        self.cache.clear();
 
-        // Get all metadata entries
-        let entries = sqlx::query_as::<_, (String, String)>("SELECT `key`, value FROM metadata")
-            .fetch_all(&self.pool)
-            .await
-            .context("Failed to fetch metadata entries for cache refresh")?;
 
-        // Populate cache
-        for (key, value) in entries {
-            self.cache.insert(key, value);
-        }
-
-        Ok(())
-    // ... implementation
-}
-```
+No public items found in this file.
 

@@ -2,18 +2,9 @@
 
 Path: `src/db/v1/queries/instance.rs`
 
-## Table of Contents
+## Public Modules
 
-* [async fn list_instances](#list_instances)
-* [async fn get_instance_by_id](#get_instance_by_id)
-* [async fn create_instance](#create_instance)
-* [async fn update_instance_status](#update_instance_status)
-* [async fn delete_instance](#delete_instance)
-* [async fn get_running_instances](#get_running_instances)
-* [async fn count_running_instances](#count_running_instances)
-* [async fn terminate_all_instances](#terminate_all_instances)
-
-## Public Items
+## Other Public Items
 
 ### async fn list_instances
 
@@ -40,19 +31,7 @@ Common use cases include:
 - Monitoring resource usage across an application
 - Auditing instance allocation and lifecycle
 
-```rust
-pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
-    let instances = sqlx::query_as::<_, Instance>(
-        "SELECT * FROM instances WHERE app_id = ? ORDER BY created_at DESC",
-    )
-    .bind(app_id)
-    .fetch_all(pool)
-    .await
-    .context("Failed to fetch instances")?;
 
-    Ok(instances)
-}
-```
 
 ### async fn get_instance_by_id
 
@@ -77,17 +56,7 @@ for status monitoring or management operations.
 Returns an error if no instance with the given ID exists or if a database
 error occurs during the query execution.
 
-```rust
-pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance> {
-    let instance = sqlx::query_as::<_, Instance>("SELECT * FROM instances WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch instance")?;
 
-    Ok(instance)
-}
-```
 
 ### async fn create_instance
 
@@ -121,15 +90,7 @@ The instance is created with:
 
 These states will be updated as the instance progresses through its lifecycle.
 
-```rust
-pub async fn create_instance(
-    pool: &Pool<MySql>,
-    app_id: i64,
-    instance_type: &str,
-) -> anyhow::Result<Instance> {
-    // ... implementation
-}
-```
+
 
 ### async fn update_instance_status
 
@@ -164,25 +125,14 @@ The instance has two status fields:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn update_instance_status(
-    pool: &Pool<MySql>,
-    id: i64,
-    status: &str,
-    instance_status: &str,
-    container_id: Option<&str>,
-    node_name: Option<&str>,
-) -> anyhow::Result<Instance> {
-    // ... implementation
-}
-```
+
 
 ### async fn delete_instance
 
 Deletes a specific instance from the database.
 
 This function permanently removes an instance record from the database.
-It's typically used for cleanup operations after an instance has been
+It's typically used for cleanup operations after an instance has been 
 terminated, or to remove invalid instances.
 
 # Arguments
@@ -206,20 +156,7 @@ Otherwise, resource leaks may occur.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-```rust
-pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
 
-    sqlx::query("DELETE FROM instances WHERE id = ?")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .context("Failed to delete instance")?;
-
-    tx.commit().await?;
-    Ok(())
-}
-```
 
 ### async fn get_running_instances
 
@@ -247,21 +184,14 @@ Common use cases include:
 - Determining if auto-scaling is necessary
 - Checking application health through instance distribution
 
-```rust
-pub async fn get_running_instances(
-    pool: &Pool<MySql>,
-    app_id: i64,
-) -> anyhow::Result<Vec<Instance>> {
-    // ... implementation
-}
-```
+
 
 ### async fn count_running_instances
 
 Counts the number of running instances for a specific application.
 
 This function returns the total count of instances in the 'running' state
-for an application. It's more efficient than fetching all instances and
+for an application. It's more efficient than fetching all instances and 
 counting them, especially when only the count is needed.
 
 # Arguments
@@ -282,20 +212,7 @@ Common use cases include:
 - Enforcing instance limits based on account tier
 - Billing calculations based on active instance time
 
-```rust
-pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
-    let count = sqlx::query_scalar::<_, i64>(
-        r#"SELECT COUNT(*) FROM instances 
-        WHERE app_id = ? AND instance_status = 'running'"#,
-    )
-    .bind(app_id)
-    .fetch_one(pool)
-    .await
-    .context("Failed to count running instances")?;
 
-    Ok(count)
-}
-```
 
 ### async fn terminate_all_instances
 
@@ -334,24 +251,7 @@ Common scenarios for using this function include:
 - Preparing for maintenance or major version upgrades
 - Responding to security incidents requiring isolation
 
-```rust
-pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
 
-    sqlx::query(
-        r#"UPDATE instances 
-        SET status = 'terminated', 
-            instance_status = 'terminated',
-            updated_at = CURRENT_TIMESTAMP 
-        WHERE app_id = ? AND instance_status = 'running'"#,
-    )
-    .bind(app_id)
-    .execute(&mut *tx)
-    .await
-    .context("Failed to terminate instances")?;
 
-    tx.commit().await?;
-    // ... implementation
-}
-```
+No public items found in this file.
 
