@@ -2,22 +2,8 @@
 
 Path: `src/api/v1/audit_log.rs`
 
+## Table of Contents
+
+
 ## Public Items
-
-* `pub async fn create_audit_log`
-* `pub async fn list_audit_logs`
-
-## Public API Reference
-
-### pub async fn create_audit_log(
-
-```rust
-pub async fn create_audit_log(
-```
-
-### pub async fn list_audit_logs(
-
-```rust
-pub async fn list_audit_logs(
-```
 

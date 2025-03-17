@@ -2,32 +2,20 @@
 
 Path: `src/api/v1/regions.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub struct CreateRegionRequest `
-* `pub struct UpdateRegionRequest `
-* `pub async fn list_regions`
-
-## Public API Reference
-
-### struct CreateRegionRequest {
-    /// The name of t...
+### struct CreateRegionRequest
 
 ```rust
-pub struct CreateRegionRequest { ... }
+pub pub struct CreateRegionRequest 
 ```
 
-### struct UpdateRegionRequest {
-    name: String,
-   ...
+### struct UpdateRegionRequest
 
 ```rust
-pub struct UpdateRegionRequest { ... }
-```
-
-### pub async fn list_regions(
-
-```rust
-pub async fn list_regions(
+pub pub struct UpdateRegionRequest 
 ```
 

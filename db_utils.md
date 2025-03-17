@@ -2,16 +2,18 @@
 
 Path: `src/db/utils.rs`
 
+## Table of Contents
+
+* [fn split_sql_statements](#split_sql_statements)
+
 ## Public Items
 
-* `pub fn split_sql_statements`
+### fn split_sql_statements
 
-## Public API Reference
+Split SQL into individual statements while handling edge cases
 
-### fn split_sql_statements(sql: &str) -> Vec<String> ...
 
 ```rust
-pub fn split_sql_statements(sql: &str) -> Vec<String> {
-    let mut statements = Vec::new();
+pub pub fn split_sql_statements(sql: &str) -> Vec<String> 
 ```
 

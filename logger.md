@@ -2,16 +2,14 @@
 
 Path: `src/logger.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub struct DynamicLogger `
-
-## Public API Reference
-
-### struct DynamicLogger {
-    pub writer: Arc<Mutex<B...
+### struct DynamicLogger
 
 ```rust
-pub struct DynamicLogger { ... }
+pub pub struct DynamicLogger 
 ```
 

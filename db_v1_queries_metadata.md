@@ -2,73 +2,39 @@
 
 Path: `src/db/v1/queries/metadata.rs`
 
+## Table of Contents
+
+* [struct MetadataCache](#metadatacache)
+
 ## Public Items
 
-* `pub async fn create_meta_table`
-* `pub async fn get_meta_value`
-* `pub async fn set_meta_value`
-* `pub async fn meta_table_exists`
-* `pub async fn cleanup_duplicate_keys`
-* `pub async fn initialize_metadata_system`
-* `pub struct MetadataCache `
+### struct MetadataCache
 
-## Public API Reference
+Cache implementation for metadata to reduce database access.
 
-### async fn create_meta_table(pool: &Pool<MySql>) -> ...
+This cache maintains an in-memory copy of metadata values to minimize
+database queries. It provides methods to get and set values, as well as
+to refresh the entire cache from the database.
 
-```rust
-pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()> {
-    // Acquire a lock to ensure only one thread can modify the metadata table at a time
-    let _lock = METADATA_MUTEX.lock().await;
-```
+# Fields
 
-### async fn get_meta_value(pool: &Pool<MySql>, key: &...
+* `pool` - Database connection pool for executing queries
+* `cache` - In-memory hash map storing key-value pairs
 
-```rust
-pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String> {
-    // No need for mutex here since we're only reading
-    let value = sqlx::query_scalar::<_, String>("SELECT value FROM metadata WHERE `key` = ?")
-        .bind(key)
-        .fetch_one(pool)
-        .await
-        .context(format!("Failed to fetch metadata value for key '{}'", key))?;
-```
+# Thread Safety
 
-### async fn set_meta_value(pool: &Pool<MySql>, key: &...
+This struct is not thread-safe on its own and should either be used from a
+single thread or wrapped in a synchronization primitive like `Arc<Mutex<MetadataCache>>`.
+
+# Performance Considerations
+
+The cache can significantly reduce database load for frequently accessed
+metadata values, but it can become stale if other processes modify the
+metadata table directly. Use `refresh_cache` periodically or after expected
+external changes.
+
 
 ```rust
-pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()> {
-    // Acquire a lock to ensure only one thread can modify a key at a time
-    let _lock = METADATA_MUTEX.lock().await;
-```
-
-### async fn meta_table_exists(pool: &Pool<MySql>) -> ...
-
-```rust
-pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool> {
-    // No need for mutex here since we're only reading
-    meta_table_exists_internal(pool).await
-}
-```
-
-### async fn cleanup_duplicate_keys(pool: &Pool<MySql>...
-
-```rust
-pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize> {
-    let _lock = METADATA_MUTEX.lock().await;
-```
-
-### async fn initialize_metadata_system(pool: &Pool<My...
-
-```rust
-pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()> {
-    let _lock = METADATA_MUTEX.lock().await;
-```
-
-### struct MetadataCache {
-    /// Database connection...
-
-```rust
-pub struct MetadataCache { ... }
+pub pub struct MetadataCache 
 ```
 

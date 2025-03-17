@@ -2,8 +2,8 @@
 
 Path: `src/main.rs`
 
+## Table of Contents
+
+
 ## Public Items
-
-
-## Public API Reference
 

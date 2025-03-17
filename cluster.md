@@ -2,24 +2,20 @@
 
 Path: `src/cluster.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub struct NodeInfo `
-* `pub struct ClusterManager `
-
-## Public API Reference
-
-### struct NodeInfo {
-    /// Unique identifier for th...
+### struct NodeInfo
 
 ```rust
-pub struct NodeInfo { ... }
+pub pub struct NodeInfo 
 ```
 
-### struct ClusterManager {
-    /// Shared state conta...
+### struct ClusterManager
 
 ```rust
-pub struct ClusterManager { ... }
+pub pub struct ClusterManager 
 ```
 

@@ -2,78 +2,68 @@
 
 Path: `src/db/v1/queries/mod.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub mod app;`
-* `pub mod audit_log;`
-* `pub mod build;`
-* `pub mod deployment;`
-* `pub mod instance;`
-* `pub mod metadata;`
-* `pub mod org;`
-* `pub mod permission;`
-* `pub mod region;`
-* `pub mod user;`
-
-## Public API Reference
-
-### pub mod app;
+### mod app
 
 ```rust
-pub mod app;
+pub pub mod app;
 ```
 
-### pub mod audit_log;
+### mod audit_log
 
 ```rust
-pub mod audit_log;
+pub pub mod audit_log;
 ```
 
-### pub mod build;
+### mod build
 
 ```rust
-pub mod build;
+pub pub mod build;
 ```
 
-### pub mod deployment;
+### mod deployment
 
 ```rust
-pub mod deployment;
+pub pub mod deployment;
 ```
 
-### pub mod instance;
+### mod instance
 
 ```rust
-pub mod instance;
+pub pub mod instance;
 ```
 
-### pub mod metadata;
+### mod metadata
 
 ```rust
-pub mod metadata;
+pub pub mod metadata;
 ```
 
-### pub mod org;
+### mod org
 
 ```rust
-pub mod org;
+pub pub mod org;
 ```
 
-### pub mod permission;
+### mod permission
 
 ```rust
-pub mod permission;
+pub pub mod permission;
 ```
 
-### pub mod region;
+### mod region
 
 ```rust
-pub mod region;
+pub pub mod region;
 ```
 
-### pub mod user;
+### mod user
 
 ```rust
-pub mod user;
+pub pub mod user;
 ```
 

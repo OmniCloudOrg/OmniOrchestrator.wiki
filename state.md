@@ -2,17 +2,14 @@
 
 Path: `src/state.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub struct SharedState `
-
-## Public API Reference
-
-### struct SharedState {
-    pub node_id: Arc<str>,
-...
+### struct SharedState
 
 ```rust
-pub struct SharedState { ... }
+pub pub struct SharedState 
 ```
 

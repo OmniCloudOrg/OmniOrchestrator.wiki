@@ -2,15 +2,8 @@
 
 Path: `src/api/v1/helpers/release.rs`
 
+## Table of Contents
+
+
 ## Public Items
-
-* `pub async fn release<'a>`
-
-## Public API Reference
-
-### pub async fn release<'a>(
-
-```rust
-pub async fn release<'a>(
-```
 

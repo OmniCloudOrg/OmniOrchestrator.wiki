@@ -2,15 +2,14 @@
 
 Path: `src/api/v1/helpers/mod.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub mod release;`
-
-## Public API Reference
-
-### pub mod release;
+### mod release
 
 ```rust
-pub mod release;
+pub pub mod release;
 ```
 

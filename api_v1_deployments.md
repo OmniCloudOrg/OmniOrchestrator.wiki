@@ -2,42 +2,26 @@
 
 Path: `src/api/v1/deployments.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub struct Deployment `
-* `pub struct DeploymentRequest `
-* `pub struct ScaleRequest `
-* `pub async fn list_deployments`
-
-## Public API Reference
-
-### struct Deployment {
-    id: String,
-    name: Stri...
+### struct Deployment
 
 ```rust
-pub struct Deployment { ... }
+pub pub struct Deployment 
 ```
 
-### struct DeploymentRequest {
-    name: String,
-    m...
+### struct DeploymentRequest
 
 ```rust
-pub struct DeploymentRequest { ... }
+pub pub struct DeploymentRequest 
 ```
 
-### struct ScaleRequest {
-    instances: i32,
-    memo...
+### struct ScaleRequest
 
 ```rust
-pub struct ScaleRequest { ... }
-```
-
-### pub async fn list_deployments(
-
-```rust
-pub async fn list_deployments(
+pub pub struct ScaleRequest 
 ```
 

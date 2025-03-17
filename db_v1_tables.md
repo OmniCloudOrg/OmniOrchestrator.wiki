@@ -2,98 +2,68 @@
 
 Path: `src/db/v1/tables.rs`
 
+## Table of Contents
+
+
 ## Public Items
 
-* `pub struct User `
-* `pub struct App `
-* `pub struct Org `
-* `pub struct Region `
-* `pub struct Role `
-* `pub struct Permission `
-* `pub struct Build `
-* `pub struct Deployment `
-* `pub struct Instance `
-* `pub struct AuditLog `
-
-## Public API Reference
-
-### struct User {
-    pub id: i64,
-    pub name: Strin...
+### struct User
 
 ```rust
-pub struct User { ... }
+pub pub struct User 
 ```
 
-### struct App {
-    pub id: i64,
-    pub name: String...
+### struct App
 
 ```rust
-pub struct App { ... }
+pub pub struct App 
 ```
 
-### struct Org {
-    pub id: i64,
-    pub name: String...
+### struct Org
 
 ```rust
-pub struct Org { ... }
+pub pub struct Org 
 ```
 
-### struct Region {
-    pub id: i64,
-    pub name: Str...
+### struct Region
 
 ```rust
-pub struct Region { ... }
+pub pub struct Region 
 ```
 
-### struct Role {
-    pub id: i64,
-    pub name: Strin...
+### struct Role
 
 ```rust
-pub struct Role { ... }
+pub pub struct Role 
 ```
 
-### struct Permission {
-    pub id: i64,
-    pub name:...
+### struct Permission
 
 ```rust
-pub struct Permission { ... }
+pub pub struct Permission 
 ```
 
-### struct Build {
-    pub id: i64,
-    pub app_id: i6...
+### struct Build
 
 ```rust
-pub struct Build { ... }
+pub pub struct Build 
 ```
 
-### struct Deployment {
-    pub id: i64,
-    pub statu...
+### struct Deployment
 
 ```rust
-pub struct Deployment { ... }
+pub pub struct Deployment 
 ```
 
-### struct Instance {
-    pub id: i64,
-    pub app_id:...
+### struct Instance
 
 ```rust
-pub struct Instance { ... }
+pub pub struct Instance 
 ```
 
-### struct AuditLog {
-    pub id: i64,
-    pub org_id:...
+### struct AuditLog
 
 ```rust
-pub struct AuditLog { ... }
+pub pub struct AuditLog 
 ```
 
