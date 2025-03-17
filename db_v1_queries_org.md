@@ -30,6 +30,7 @@ of all organizations in the system.
 # Returns
 
 * `Ok(Vec<Org>)` - Successfully retrieved list of organizations
+
 * `Err(anyhow::Error)` - Failed to fetch organizations
 
 # Use Cases
@@ -41,12 +42,7 @@ Common use cases include:
 
 ```rust
 pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>> {
-    let orgs = sqlx::query_as::<_, Org>("SELECT * FROM orgs ORDER BY created_at DESC")
-        .fetch_all(pool)
-        .await
-        .context("Failed to fetch organizations")?;
-
-    Ok(orgs)
+    // ... implementation
 }
 ```
 
@@ -61,11 +57,13 @@ for displaying organization profiles or handling organization-specific operation
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the organization to retrieve
 
 # Returns
 
 * `Ok(Org)` - Successfully retrieved organization information
+
 * `Err(anyhow::Error)` - Failed to fetch organization (including if not found)
 
 # Error Handling
@@ -75,13 +73,7 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org> {
-    let org = sqlx::query_as::<_, Org>("SELECT * FROM orgs WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch organization")?;
-
-    Ok(org)
+    // ... implementation
 }
 ```
 
@@ -95,11 +87,13 @@ It uses a transaction to ensure data consistency during the creation process.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `name` - Name of the new organization
 
 # Returns
 
 * `Ok(Org)` - Successfully created organization record
+
 * `Err(anyhow::Error)` - Failed to create organization record
 
 # Transaction Handling
@@ -116,16 +110,7 @@ The created organization will have system-generated values for:
 
 ```rust
 pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org> {
-    let mut tx = pool.begin().await?;
-
-    let org = sqlx::query_as::<_, Org>("INSERT INTO orgs (name) VALUES (?)")
-        .bind(name)
-        .fetch_one(&mut *tx)
-        .await
-        .context("Failed to create organization")?;
-
-    tx.commit().await?;
-    Ok(org)
+    // ... implementation
 }
 ```
 
@@ -139,12 +124,15 @@ It also updates the `updated_at` timestamp to reflect the modification time.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the organization to update
+
 * `name` - New name for the organization
 
 # Returns
 
 * `Ok(Org)` - Successfully updated organization record
+
 * `Err(anyhow::Error)` - Failed to update organization
 
 # Transaction Handling
@@ -159,19 +147,7 @@ error occurs during the update operation.
 
 ```rust
 pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org> {
-    let mut tx = pool.begin().await?;
-
-    let org = sqlx::query_as::<_, Org>(
-        "UPDATE orgs SET name = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
-    )
-    .bind(name)
-    .bind(id)
-    .fetch_one(&mut *tx)
-    .await
-    .context("Failed to update organization")?;
-
-    tx.commit().await?;
-    Ok(org)
+    // ... implementation
 }
 ```
 
@@ -186,11 +162,13 @@ for associated data and user access.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the organization to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the organization
+
 * `Err(anyhow::Error)` - Failed to delete the organization
 
 # Warning
@@ -212,16 +190,7 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
-
-    sqlx::query("DELETE FROM orgs WHERE id = ?")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .context("Failed to delete organization")?;
-
-    tx.commit().await?;
-    Ok(())
+    // ... implementation
 }
 ```
 
@@ -236,13 +205,17 @@ determines the user's permissions and access level within the organization.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `org_id` - Unique identifier of the organization
+
 * `user_id` - Unique identifier of the user to add
+
 * `role` - Role to assign to the user within the organization (e.g., "admin", "member")
 
 # Returns
 
 * `Ok(())` - Successfully added the user to the organization
+
 * `Err(anyhow::Error)` - Failed to add the user to the organization
 
 # Uniqueness
@@ -277,12 +250,15 @@ effectively revoking the user's membership and access to the organization's reso
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `org_id` - Unique identifier of the organization
+
 * `user_id` - Unique identifier of the user to remove
 
 # Returns
 
 * `Ok(())` - Successfully removed the user from the organization
+
 * `Err(anyhow::Error)` - Failed to remove the user from the organization
 
 # Important
@@ -317,13 +293,17 @@ for promoting or demoting users within the organization's hierarchy.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `org_id` - Unique identifier of the organization
+
 * `user_id` - Unique identifier of the user whose role to update
+
 * `role` - New role to assign to the user (e.g., "admin", "member")
 
 # Returns
 
 * `Ok(())` - Successfully updated the user's role
+
 * `Err(anyhow::Error)` - Failed to update the user's role
 
 # Error Handling

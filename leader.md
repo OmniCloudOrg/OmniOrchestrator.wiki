@@ -42,6 +42,14 @@ pub struct LeaderElection {
 }
 ```
 
+#### Fields/Variants
+
+* `node_id: Arc<str>` - Unique identifier for the current node
+* `state: Arc<RwLock<SharedState>>` - Shared state that tracks leadership status and cluster information
+* `last_heartbeat: Arc<RwLock<std::time::Instant>>` - Timestamp of the last heartbeat received
+This can be used for more sophisticated leader election algorithms
+that take into account node responsiveness
+
 ### fn new
 
 Creates a new LeaderElection instance.
@@ -53,6 +61,7 @@ the current time.
 # Arguments
 
 * `node_id` - Unique identifier for the current node
+
 * `state` - Shared state for tracking leadership status
 
 # Returns
@@ -61,12 +70,8 @@ A new LeaderElection instance ready to begin the election process
 
 ```rust
     pub fn new(node_id: Arc<str>, state: Arc<RwLock<SharedState>>) -> Self {
-        Self {
-            node_id,
-            state,
-            last_heartbeat: Arc::new(RwLock::new(std::time::Instant::now())),
-        }
-    }
+    // ... implementation
+}
 ```
 
 ### async fn start
@@ -87,14 +92,7 @@ spawned in its own task or thread.
 
 ```rust
     pub async fn start(&self) {
-        // Create a timer that ticks every 5 seconds
-        let mut interval = time::interval(Duration::from_secs(5));
-
-        // Run the election cycle on each tick
-        loop {
-            interval.tick().await;
-            self.election_cycle().await;
-        }
-    }
+    // ... implementation
+}
 ```
 

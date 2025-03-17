@@ -25,19 +25,20 @@ potentially large numbers of build records without loading them all at once.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `per_page` - Number of builds to return per page
+
 * `page` - Zero-based page number (e.g., 0 for first page, 1 for second page)
 
 # Returns
 
 * `Ok(Vec<Build>)` - Successfully retrieved list of builds for the requested page
+
 * `Err(anyhow::Error)` - Failed to fetch builds
 
 # Pagination
 
-The function calculates the appropriate OFFSET as `page 
-
-* per_page`.
+The function calculates the appropriate OFFSET as `page * per_page`.
 For example, with per_page = 10:
 - page 0 → entries 0-9
 - page 1 → entries 10-19
@@ -64,22 +65,24 @@ with pagination support. Results are ordered by build ID in ascending order
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `app_id` - Unique identifier of the application whose builds to retrieve
+
 * `per_page` - Number of builds to return per page
+
 * `offset` - Number of builds to skip (for pagination)
 
 # Returns
 
 * `Ok(Vec<Build>)` - Successfully retrieved list of builds for the application
+
 * `Err(anyhow::Error)` - Failed to fetch builds
 
 # Note
 
 Unlike `list_builds_paginated`, this function uses a direct offset value
 rather than calculating it from a page number. The caller must calculate
-the appropriate offset based on their pagination scheme (typically `page 
-
-* per_page`).
+the appropriate offset based on their pagination scheme (typically `page * per_page`).
 
 ```rust
 pub async fn list_builds_for_app_paginated(
@@ -103,11 +106,13 @@ viewing build logs or checking build status.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the build to retrieve
 
 # Returns
 
 * `Ok(Build)` - Successfully retrieved build information
+
 * `Err(anyhow::Error)` - Failed to fetch build (including if not found)
 
 # Error Handling
@@ -117,13 +122,7 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
-    let build = sqlx::query_as::<_, Build>("SELECT * FROM builds WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch build")?;
-
-    Ok(build)
+    // ... implementation
 }
 ```
 
@@ -137,16 +136,23 @@ It's typically called when a new build process is initiated for an application.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `app_id` - Identifier of the application this build belongs to
+
 * `git_commit` - Git commit hash or identifier for this build
+
 * `git_branch` - Git branch name used for this build
+
 * `git_repo` - Git repository URL or identifier
+
 * `status` - Initial status of the build (e.g., "pending", "in_progress")
+
 * `build_log` - Initial build log content (may be empty or contain setup information)
 
 # Returns
 
 * `Ok(Vec<Build>)` - Successfully created build record(s)
+
 * `Err(anyhow::Error)` - Failed to create build record
 
 # Note
@@ -186,13 +192,17 @@ update its status and append to the build log.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the build to update
+
 * `status` - New status of the build (e.g., "success", "failed", "in_progress")
+
 * `build_log` - Updated build log content
 
 # Returns
 
 * `Ok(Build)` - Successfully updated build record
+
 * `Err(anyhow::Error)` - Failed to update build
 
 # Use Cases
@@ -229,11 +239,13 @@ It's typically used for cleanup operations or when a build was created erroneous
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the build to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the build
+
 * `Err(anyhow::Error)` - Failed to delete the build
 
 # Warning
@@ -249,13 +261,7 @@ but no rows will be affected.
 
 ```rust
 pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    sqlx::query("DELETE FROM builds WHERE id = ?")
-        .bind(id)
-        .execute(pool)
-        .await
-        .context("Failed to delete build")?;
-
-    Ok(())
+    // ... implementation
 }
 ```
 
@@ -270,11 +276,13 @@ build history reset is desired.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `app_id` - Unique identifier of the application whose builds should be deleted
 
 # Returns
 
 * `Ok(())` - Successfully deleted the builds for the application
+
 * `Err(anyhow::Error)` - Failed to delete the builds
 
 # Warning
@@ -296,13 +304,7 @@ If the application has no builds, this operation will succeed but affect zero ro
 
 ```rust
 pub async fn delete_builds_for_app(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
-    sqlx::query("DELETE FROM builds WHERE app_id = ?")
-        .bind(app_id)
-        .execute(pool)
-        .await
-        .context("Failed to delete builds for app")?;
-
-    Ok(())
+    // ... implementation
 }
 ```
 

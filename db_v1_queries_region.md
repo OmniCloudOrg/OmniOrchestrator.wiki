@@ -23,12 +23,15 @@ Results are ordered by creation time with the most recently created regions firs
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `limit` - Optional maximum number of regions to return (defaults to 100 if not specified)
+
 * `offset` - Optional number of regions to skip (for pagination)
 
 # Returns
 
 * `Ok(Vec<Region>)` - Successfully retrieved list of regions
+
 * `Err(anyhow::Error)` - Failed to fetch regions
 
 # Dynamic Query Building
@@ -64,11 +67,13 @@ for displaying region information or resource allocation.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the region to retrieve
 
 # Returns
 
 * `Ok(Region)` - Successfully retrieved region information
+
 * `Err(anyhow::Error)` - Failed to fetch region (including if not found)
 
 # Error Handling
@@ -78,13 +83,7 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_region_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Region> {
-    let region = sqlx::query_as::<_, Region>("SELECT * FROM regions WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch region")?;
-
-    Ok(region)
+    // ... implementation
 }
 ```
 
@@ -99,13 +98,17 @@ distinct cloud provider environments.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `name` - Name of the region (typically a geographical identifier like "us-east", "eu-west")
+
 * `provider` - Cloud or infrastructure provider (e.g., "aws", "gcp", "azure", "on-prem")
+
 * `status` - Initial status of the region (e.g., "provisioning", "active", "maintenance")
 
 # Returns
 
 * `Ok(Region)` - Successfully created region record
+
 * `Err(anyhow::Error)` - Failed to create region record
 
 # Transaction Handling
@@ -144,12 +147,15 @@ operations that can affect application availability and deployment strategies.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the region to update
+
 * `status` - New status for the region (e.g., "active", "maintenance", "unavailable")
 
 # Returns
 
 * `Ok(Region)` - Successfully updated region record
+
 * `Err(anyhow::Error)` - Failed to update region
 
 # Transaction Handling
@@ -186,11 +192,13 @@ and infrastructure allocation.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the region to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the region
+
 * `Err(anyhow::Error)` - Failed to delete the region
 
 # Warning
@@ -213,16 +221,7 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_region(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
-
-    sqlx::query("DELETE FROM regions WHERE id = ?")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .context("Failed to delete region")?;
-
-    tx.commit().await?;
-    Ok(())
+    // ... implementation
 }
 ```
 
@@ -241,6 +240,7 @@ target selection and region availability displays.
 # Returns
 
 * `Ok(Vec<Region>)` - Successfully retrieved list of active regions
+
 * `Err(anyhow::Error)` - Failed to fetch active regions
 
 # Use Cases
@@ -258,14 +258,7 @@ with the most recently created regions appearing first in the list.
 
 ```rust
 pub async fn get_active_regions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Region>> {
-    let regions = sqlx::query_as::<_, Region>(
-        "SELECT * FROM regions WHERE status = 'active' ORDER BY created_at DESC",
-    )
-    .fetch_all(pool)
-    .await
-    .context("Failed to fetch active regions")?;
-
-    Ok(regions)
+    // ... implementation
 }
 ```
 

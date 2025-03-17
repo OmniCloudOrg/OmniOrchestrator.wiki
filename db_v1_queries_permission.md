@@ -39,6 +39,7 @@ of all roles defined in the system.
 # Returns
 
 * `Ok(Vec<Role>)` - Successfully retrieved list of roles
+
 * `Err(anyhow::Error)` - Failed to fetch roles
 
 # Use Cases
@@ -50,12 +51,7 @@ Common use cases include:
 
 ```rust
 pub async fn list_roles(pool: &Pool<MySql>) -> anyhow::Result<Vec<Role>> {
-    let roles = sqlx::query_as::<_, Role>("SELECT * FROM roles ORDER BY created_at DESC")
-        .fetch_all(pool)
-        .await
-        .context("Failed to fetch roles")?;
-
-    Ok(roles)
+    // ... implementation
 }
 ```
 
@@ -70,11 +66,13 @@ for displaying role information or editing role properties.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the role to retrieve
 
 # Returns
 
 * `Ok(Role)` - Successfully retrieved role information
+
 * `Err(anyhow::Error)` - Failed to fetch role (including if not found)
 
 # Error Handling
@@ -84,13 +82,7 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_role_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Role> {
-    let role = sqlx::query_as::<_, Role>("SELECT * FROM roles WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch role")?;
-
-    Ok(role)
+    // ... implementation
 }
 ```
 
@@ -105,12 +97,15 @@ used to group related permissions and assign them to users.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `name` - Name of the new role (should be unique and descriptive)
+
 * `description` - Optional description explaining the role's purpose
 
 # Returns
 
 * `Ok(Role)` - Successfully created role record
+
 * `Err(anyhow::Error)` - Failed to create role record
 
 # Transaction Handling
@@ -143,13 +138,17 @@ It supports partial updates, allowing you to update only the fields that need ch
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the role to update
+
 * `name` - Optional new name for the role
+
 * `description` - Optional new description for the role
 
 # Returns
 
 * `Ok(Role)` - Successfully updated role record
+
 * `Err(anyhow::Error)` - Failed to update role
 
 # Dynamic Query Building
@@ -184,11 +183,13 @@ may impact system access for users with this role.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the role to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the role
+
 * `Err(anyhow::Error)` - Failed to delete the role
 
 # Warning
@@ -212,16 +213,7 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_role(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
-
-    sqlx::query("DELETE FROM roles WHERE id = ?")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .context("Failed to delete role")?;
-
-    tx.commit().await?;
-    Ok(())
+    // ... implementation
 }
 ```
 
@@ -241,6 +233,7 @@ which permissions were created.
 # Returns
 
 * `Ok(Vec<Permission>)` - Successfully retrieved list of permissions
+
 * `Err(anyhow::Error)` - Failed to fetch permissions
 
 # Use Cases
@@ -252,12 +245,7 @@ Common use cases include:
 
 ```rust
 pub async fn list_permissions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Permission>> {
-    let permissions = sqlx::query_as::<_, Permission>("SELECT * FROM permissions ORDER BY id ASC")
-        .fetch_all(pool)
-        .await
-        .context("Failed to fetch permissions")?;
-
-    Ok(permissions)
+    // ... implementation
 }
 ```
 
@@ -272,11 +260,13 @@ for displaying permission information or checking permission properties.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the permission to retrieve
 
 # Returns
 
 * `Ok(Permission)` - Successfully retrieved permission information
+
 * `Err(anyhow::Error)` - Failed to fetch permission (including if not found)
 
 # Error Handling
@@ -286,13 +276,7 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_permission_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Permission> {
-    let permission = sqlx::query_as::<_, Permission>("SELECT * FROM permissions WHERE id = ?")
-        .bind(id)
-        .fetch_one(pool)
-        .await
-        .context("Failed to fetch permission")?;
-
-    Ok(permission)
+    // ... implementation
 }
 ```
 
@@ -308,13 +292,17 @@ actions that can be performed on system resources.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `name` - Name of the new permission (should be unique and descriptive)
+
 * `description` - Optional description explaining the permission's purpose
+
 * `resource_type` - Type of resource this permission applies to (e.g., "app", "user", "deployment")
 
 # Returns
 
 * `Ok(Permission)` - Successfully created permission record
+
 * `Err(anyhow::Error)` - Failed to create permission record
 
 # Permission Naming
@@ -354,14 +342,19 @@ allowing you to update only the fields that need changing.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the permission to update
+
 * `name` - Optional new name for the permission
+
 * `description` - Optional new description for the permission
+
 * `resource_type` - Optional new resource type for the permission
 
 # Returns
 
 * `Ok(Permission)` - Successfully updated permission record
+
 * `Err(anyhow::Error)` - Failed to update permission
 
 # Dynamic Query Building
@@ -404,11 +397,13 @@ may impact system access control.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `id` - Unique identifier of the permission to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the permission
+
 * `Err(anyhow::Error)` - Failed to delete the permission
 
 # Warning
@@ -432,16 +427,7 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_permission(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    let mut tx = pool.begin().await?;
-
-    sqlx::query("DELETE FROM permissions WHERE id = ?")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .context("Failed to delete permission")?;
-
-    tx.commit().await?;
-    Ok(())
+    // ... implementation
 }
 ```
 
@@ -457,12 +443,15 @@ building role capabilities.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `permission_id` - Unique identifier of the permission to assign
+
 * `role_id` - Unique identifier of the role to receive the permission
 
 # Returns
 
 * `Ok(())` - Successfully assigned the permission to the role
+
 * `Err(anyhow::Error)` - Failed to assign the permission
 
 # Uniqueness
@@ -502,12 +491,15 @@ the specified role. This is used to adjust role capabilities in the RBAC system.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `permission_id` - Unique identifier of the permission to remove
+
 * `role_id` - Unique identifier of the role from which to remove the permission
 
 # Returns
 
 * `Ok(())` - Successfully removed the permission from the role
+
 * `Err(anyhow::Error)` - Failed to remove the permission
 
 # Transaction Handling
@@ -541,11 +533,13 @@ permissions granted by a particular role.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `role_id` - Unique identifier of the role whose permissions to retrieve
 
 # Returns
 
 * `Ok(Vec<Permission>)` - Successfully retrieved list of permissions for the role
+
 * `Err(anyhow::Error)` - Failed to fetch role permissions
 
 # Query Details
@@ -573,12 +567,15 @@ This is a core operation in the RBAC system for controlling user access.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `user_id` - Unique identifier of the user to receive the role
+
 * `role_id` - Unique identifier of the role to assign
 
 # Returns
 
 * `Ok(())` - Successfully assigned the role to the user
+
 * `Err(anyhow::Error)` - Failed to assign the role
 
 # Uniqueness
@@ -618,12 +615,15 @@ This is used to adjust user access in the RBAC system.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `user_id` - Unique identifier of the user from whom to remove the role
+
 * `role_id` - Unique identifier of the role to remove
 
 # Returns
 
 * `Ok(())` - Successfully removed the role from the user
+
 * `Err(anyhow::Error)` - Failed to remove the role
 
 # Transaction Handling
@@ -656,11 +656,13 @@ It's useful for displaying user roles or checking role-based access control.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `user_id` - Unique identifier of the user whose roles to retrieve
 
 # Returns
 
 * `Ok(Vec<Role>)` - Successfully retrieved list of roles for the user
+
 * `Err(anyhow::Error)` - Failed to fetch user roles
 
 # Query Details
@@ -670,18 +672,7 @@ tables to find all roles associated with the specified user.
 
 ```rust
 pub async fn get_user_roles(pool: &Pool<MySql>, user_id: i64) -> anyhow::Result<Vec<Role>> {
-    let roles = sqlx::query_as::<_, Role>(
-        r#"SELECT r.* FROM roles r
-        JOIN role_user ru ON r.id = ru.role_id
-        WHERE ru.user_id = ?
-        ORDER BY r.created_at DESC"#,
-    )
-    .bind(user_id)
-    .fetch_all(pool)
-    .await
-    .context("Failed to fetch user roles")?;
-
-    Ok(roles)
+    // ... implementation
 }
 ```
 
@@ -696,11 +687,13 @@ has multiple roles that grant the same permission.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
+
 * `user_id` - Unique identifier of the user whose permissions to retrieve
 
 # Returns
 
 * `Ok(Vec<Permission>)` - Successfully retrieved list of user permissions
+
 * `Err(anyhow::Error)` - Failed to fetch user permissions
 
 # Query Details
