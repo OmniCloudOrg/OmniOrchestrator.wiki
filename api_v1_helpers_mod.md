@@ -2,3 +2,15 @@
 
 Path: `src/api/v1/helpers/mod.rs`
 
+## Table of Contents
+
+* [mod release](#mod-release)
+
+## Public Items
+
+### mod release
+
+
+
+No public items found in this file.
+
