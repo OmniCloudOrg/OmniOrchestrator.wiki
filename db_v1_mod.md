@@ -11,11 +11,17 @@ Path: `src/db/v1/mod.rs`
 
 ### mod queries
 
+#### Definition
 
+```rust
+pub mod queries;
+```
 
 ### mod tables
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub mod tables;
+```
 

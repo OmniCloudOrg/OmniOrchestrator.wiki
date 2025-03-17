@@ -20,47 +20,112 @@ Path: `src/api/v1/mod.rs`
 
 ### mod apps
 
+#### Definition
 
+```rust
+pub mod apps;
+```
 
 ### mod audit_log
 
+#### Definition
 
+```rust
+pub mod audit_log;
+```
 
 ### mod builds
 
+#### Definition
 
+```rust
+pub mod builds;
+```
 
 ### mod deploy
 
+#### Definition
 
+```rust
+pub mod deploy;
+```
 
 ### mod helpers
 
+#### Definition
 
+```rust
+pub mod helpers;
+```
 
 ### mod instances
 
+#### Definition
 
+```rust
+pub mod instances;
+```
 
 ### mod metadata
 
+#### Definition
 
+```rust
+pub mod metadata;
+```
 
 ### mod permissions
 
+#### Definition
 
+```rust
+pub mod permissions;
+```
 
 ### mod regions
 
+#### Definition
 
+```rust
+pub mod regions;
+```
 
 ### mod users
 
+#### Definition
 
+```rust
+pub mod users;
+```
 
 ### fn routes
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub fn routes() -> Vec<rocket::Route> {
+    routes![
+        // apps
+        get_app,
+        list_apps,
+        create_app,
+        release,
+        delete_app,
+        scale_app,
+        start_app,
+        stop_app,
+        get_app_stats,
+        update_app,
+        // instances
+        list_instances,
+        get_instance,
+        // deploy
+        deploy_permissions,
+        // users
+        handle_create_user,
+        handle_login,
+    // ... function definition continues
+    // ... function body
+}
+```
 

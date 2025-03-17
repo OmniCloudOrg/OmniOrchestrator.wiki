@@ -11,11 +11,28 @@ Path: `src/api/v1/audit_log.rs`
 
 ### async fn create_audit_log
 
+#### Definition
 
+```rust
+pub async fn create_audit_log(
+    pool: &State<sqlx::Pool<MySql>>,
+    audit_log: Json<crate::db::v1::tables::AuditLog>,
+) -> Json<crate::db::v1::tables::AuditLog> {
+    // ... function body
+}
+```
 
 ### async fn list_audit_logs
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub async fn list_audit_logs(
+    pool: &State<sqlx::Pool<MySql>>,
+    page: Option<u32>,
+    per_page: Option<u32>,
+) -> Json<Vec<crate::db::v1::tables::AuditLog>> {
+    // ... function body
+}
+```
 

@@ -10,7 +10,9 @@ Path: `src/api/v1/helpers/mod.rs`
 
 ### mod release
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub mod release;
+```
 

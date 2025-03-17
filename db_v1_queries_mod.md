@@ -19,43 +19,81 @@ Path: `src/db/v1/queries/mod.rs`
 
 ### mod app
 
+#### Definition
 
+```rust
+pub mod app;
+```
 
 ### mod audit_log
 
+#### Definition
 
+```rust
+pub mod audit_log;
+```
 
 ### mod build
 
+#### Definition
 
+```rust
+pub mod build;
+```
 
 ### mod deployment
 
+#### Definition
 
+```rust
+pub mod deployment;
+```
 
 ### mod instance
 
+#### Definition
 
+```rust
+pub mod instance;
+```
 
 ### mod metadata
 
+#### Definition
 
+```rust
+pub mod metadata;
+```
 
 ### mod org
 
+#### Definition
 
+```rust
+pub mod org;
+```
 
 ### mod permission
 
+#### Definition
 
+```rust
+pub mod permission;
+```
 
 ### mod region
 
+#### Definition
 
+```rust
+pub mod region;
+```
 
 ### mod user
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub mod user;
+```
 

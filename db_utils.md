@@ -10,9 +10,14 @@ Path: `src/db/utils.rs`
 
 ### fn split_sql_statements
 
+#### Definition
 
+```rust
+pub fn split_sql_statements(sql: &str) -> Vec<String> {
+    let mut statements = Vec::new();
+```
+
+#### Documentation
 
 Split SQL into individual statements while handling edge cases
-
-No public items found in this file.
 

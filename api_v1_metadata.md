@@ -11,11 +11,28 @@ Path: `src/api/v1/metadata.rs`
 
 ### async fn get_meta_value
 
+#### Definition
 
+```rust
+pub async fn get_meta_value(
+    pool: &State<sqlx::Pool<MySql>>,
+    key: String,
+) -> (rocket::http::Status, String) {
+    // ... function body
+}
+```
 
 ### async fn set_meta_value
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub async fn set_meta_value(
+    pool: &State<sqlx::Pool<MySql>>,
+    key: String,
+    value: String,
+) -> (rocket::http::Status, String) {
+    // ... function body
+}
+```
 

@@ -13,19 +13,56 @@ Path: `src/api/v1/deployments.rs`
 
 ### struct Deployment
 
+#### Definition
 
+```rust
+pub struct Deployment {
+    id: String,
+    name: String,
+    owner: String,
+    instances: i64,
+    memory: i64, // in MB
+    status: String,
+    created_at: chrono::DateTime<chrono::Utc>,
+    updated_at: chrono::DateTime<chrono::Utc>,
+}
+```
 
 ### struct DeploymentRequest
 
+#### Definition
 
+```rust
+pub struct DeploymentRequest {
+    name: String,
+    memory: i64,
+    instances: i64,
+    org_id: i64,
+}
+```
 
 ### struct ScaleRequest
 
+#### Definition
 
+```rust
+pub struct ScaleRequest {
+    instances: i32,
+    memory: i32,
+}
+```
 
 ### async fn list_deployments
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub async fn list_deployments(
+    page: i64,
+    per_page: i64,
+    pool: &State<sqlx::MySqlPool>,
+) -> Result<Json<Vec<Deployment>>, Status> {
+    // ... function body
+}
+```
 

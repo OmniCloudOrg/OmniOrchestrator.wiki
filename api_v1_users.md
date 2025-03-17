@@ -11,11 +11,23 @@ Path: `src/api/v1/users.rs`
 
 ### async fn handle_create_user
 
+#### Definition
 
+```rust
+pub async fn handle_create_user(pool: &State<Pool>, data: String) -> Custom<String> {
+    let data = match serde_json::from_str::<serde_json::Value>(&data) {
+    // ... function body
+}
+```
 
 ### async fn handle_login
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub async fn handle_login(pool: &State<Pool>, data: String) -> Custom<String> {
+    let data = match serde_json::from_str::<serde_json::Value>(&data) {
+    // ... function body
+}
+```
 

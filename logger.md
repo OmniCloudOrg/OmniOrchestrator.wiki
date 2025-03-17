@@ -13,19 +13,44 @@ Path: `src/logger.rs`
 
 ### struct DynamicLogger
 
+#### Definition
 
+```rust
+pub struct DynamicLogger {
+    pub writer: Arc<Mutex<Box<dyn Write + Send>>>,
+}
+```
 
 ### fn new
 
+#### Definition
 
+```rust
+    pub fn new() -> Self {
+        Self {
+    // ... function body
+}
+```
 
 ### fn write_to_file
 
+#### Definition
 
+```rust
+    pub fn write_to_file(&self, file_path: &str) {
+        let file = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(file_path)
+            .expect("Failed to open log file");
+```
 
 ### fn write_to_stdout
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+    pub fn write_to_stdout(&self) {
+        *self.writer.lock() = Box::new(io::stdout());
+```
 

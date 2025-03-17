@@ -13,19 +13,35 @@ Path: `src/db/mod.rs`
 
 ### mod utils
 
+#### Definition
 
+```rust
+pub mod utils;
+```
 
 ### mod v1
 
+#### Definition
 
+```rust
+pub mod v1;
+```
 
 ### async fn init_schema
 
+#### Definition
 
+```rust
+pub async fn init_schema(version: i64, pool: &sqlx::Pool<MySql>) -> Result<(), sqlx::Error> {
+    println!("Initializing schema version {}", version);
+```
 
 ### async fn sample_data
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub async fn sample_data(pool: &sqlx::Pool<MySql>) -> Result<(), sqlx::Error> {
+    let mut conn = pool.acquire().await?;
+```
 

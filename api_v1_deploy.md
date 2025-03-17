@@ -11,11 +11,23 @@ Path: `src/api/v1/deploy.rs`
 
 ### struct DeployPermissions
 
+#### Definition
 
+```rust
+pub struct DeployPermissions {
+    max_file_count: u64,
+}
+```
 
 ### fn deploy_permissions
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub fn deploy_permissions() -> Result<rocket::serde::json::Json<DeployPermissions>, Status> {
+    Ok(rocket::serde::json::Json(DeployPermissions::default()))
+}
+    // ... function body
+}
+```
 

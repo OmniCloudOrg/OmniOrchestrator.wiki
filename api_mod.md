@@ -11,11 +11,17 @@ Path: `src/api/mod.rs`
 
 ### mod v1
 
+#### Definition
 
+```rust
+pub mod v1;
+```
 
 ### mod v2
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub mod v2;
+```
 

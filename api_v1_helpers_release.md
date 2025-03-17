@@ -10,7 +10,16 @@ Path: `src/api/v1/helpers/release.rs`
 
 ### async fn release
 
+#### Definition
 
-
-No public items found in this file.
+```rust
+pub async fn release<'a>(
+    app_id: String,
+    release_version: String,
+    content_type: &ContentType,
+    data: Data<'a>,
+) -> Result<Status, Status> {
+    // ... function body
+}
+```
 
