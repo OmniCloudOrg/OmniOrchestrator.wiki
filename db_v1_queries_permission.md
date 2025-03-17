@@ -2,9 +2,27 @@
 
 Path: `src/db/v1/queries/permission.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [async fn list_roles](#list_roles)
+* [async fn get_role_by_id](#get_role_by_id)
+* [async fn create_role](#create_role)
+* [async fn update_role](#update_role)
+* [async fn delete_role](#delete_role)
+* [async fn list_permissions](#list_permissions)
+* [async fn get_permission_by_id](#get_permission_by_id)
+* [async fn create_permission](#create_permission)
+* [async fn update_permission](#update_permission)
+* [async fn delete_permission](#delete_permission)
+* [async fn assign_permission_to_role](#assign_permission_to_role)
+* [async fn remove_permission_from_role](#remove_permission_from_role)
+* [async fn get_role_permissions](#get_role_permissions)
+* [async fn assign_role_to_user](#assign_role_to_user)
+* [async fn remove_role_from_user](#remove_role_from_user)
+* [async fn get_user_roles](#get_user_roles)
+* [async fn get_user_permissions](#get_user_permissions)
+
+## Public Items
 
 ### async fn list_roles
 
@@ -30,7 +48,16 @@ Common use cases include:
 - Role selection dropdowns in user management interfaces
 - System audit and compliance reporting
 
+```rust
+pub async fn list_roles(pool: &Pool<MySql>) -> anyhow::Result<Vec<Role>> {
+    let roles = sqlx::query_as::<_, Role>("SELECT * FROM roles ORDER BY created_at DESC")
+        .fetch_all(pool)
+        .await
+        .context("Failed to fetch roles")?;
 
+    Ok(roles)
+}
+```
 
 ### async fn get_role_by_id
 
@@ -55,7 +82,17 @@ for displaying role information or editing role properties.
 Returns an error if no role with the given ID exists or if a database
 error occurs during the query execution.
 
+```rust
+pub async fn get_role_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Role> {
+    let role = sqlx::query_as::<_, Role>("SELECT * FROM roles WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch role")?;
 
+    Ok(role)
+}
+```
 
 ### async fn create_role
 
@@ -86,7 +123,15 @@ If any part of the operation fails, the entire operation is rolled back.
 Creating a role doesn't automatically assign any permissions to it.
 Use `assign_permission_to_role` to associate permissions with the newly created role.
 
-
+```rust
+pub async fn create_role(
+    pool: &Pool<MySql>,
+    name: &str,
+    description: Option<&str>,
+) -> anyhow::Result<Role> {
+    // ... implementation
+}
+```
 
 ### async fn update_role
 
@@ -117,7 +162,16 @@ Only the fields specified with Some values will be updated, while None values ar
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn update_role(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    description: Option<&str>,
+) -> anyhow::Result<Role> {
+    // ... implementation
+}
+```
 
 ### async fn delete_role
 
@@ -156,7 +210,20 @@ Depending on the database schema, this operation may:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+```rust
+pub async fn delete_role(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
 
+    sqlx::query("DELETE FROM roles WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete role")?;
+
+    tx.commit().await?;
+    Ok(())
+}
+```
 
 ### async fn list_permissions
 
@@ -183,7 +250,16 @@ Common use cases include:
 - Permission assignment interfaces when configuring roles
 - System audit and compliance reporting
 
+```rust
+pub async fn list_permissions(pool: &Pool<MySql>) -> anyhow::Result<Vec<Permission>> {
+    let permissions = sqlx::query_as::<_, Permission>("SELECT * FROM permissions ORDER BY id ASC")
+        .fetch_all(pool)
+        .await
+        .context("Failed to fetch permissions")?;
 
+    Ok(permissions)
+}
+```
 
 ### async fn get_permission_by_id
 
@@ -208,7 +284,17 @@ for displaying permission information or checking permission properties.
 Returns an error if no permission with the given ID exists or if a database
 error occurs during the query execution.
 
+```rust
+pub async fn get_permission_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Permission> {
+    let permission = sqlx::query_as::<_, Permission>("SELECT * FROM permissions WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch permission")?;
 
+    Ok(permission)
+}
+```
 
 ### async fn create_permission
 
@@ -246,7 +332,16 @@ If any part of the operation fails, the entire operation is rolled back.
 Creating a permission doesn't automatically assign it to any roles.
 Use `assign_permission_to_role` to associate the permission with roles.
 
-
+```rust
+pub async fn create_permission(
+    pool: &Pool<MySql>,
+    name: &str,
+    description: Option<String>,
+    resource_type: String,
+) -> anyhow::Result<Permission> {
+    // ... implementation
+}
+```
 
 ### async fn update_permission
 
@@ -286,7 +381,17 @@ Changing a permission's properties may affect the behavior of the RBAC system.
 Consider the impact on existing roles and users before making changes,
 especially to the name or resource_type fields.
 
-
+```rust
+pub async fn update_permission(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    description: Option<&str>,
+    resource_type: Option<&str>,
+) -> anyhow::Result<Permission> {
+    // ... implementation
+}
+```
 
 ### async fn delete_permission
 
@@ -325,7 +430,20 @@ Depending on the database schema, this operation may:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+```rust
+pub async fn delete_permission(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
 
+    sqlx::query("DELETE FROM permissions WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete permission")?;
+
+    tx.commit().await?;
+    Ok(())
+}
+```
 
 ### async fn assign_permission_to_role
 
@@ -363,7 +481,15 @@ If any part of the operation fails, the entire operation is rolled back.
 After this operation, all users who have the specified role will effectively
 gain the assigned permission.
 
-
+```rust
+pub async fn assign_permission_to_role(
+    pool: &Pool<MySql>,
+    permission_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 
 ### async fn remove_permission_from_role
 
@@ -394,7 +520,15 @@ If any part of the operation fails, the entire operation is rolled back.
 After this operation, users who have the specified role will no longer have the
 capability granted by this permission, unless they have another role that includes it.
 
-
+```rust
+pub async fn remove_permission_from_role(
+    pool: &Pool<MySql>,
+    permission_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 
 ### async fn get_role_permissions
 
@@ -419,7 +553,14 @@ permissions granted by a particular role.
 This function performs a JOIN operation between the permissions and permissions_role
 tables to find all permissions associated with the specified role.
 
-
+```rust
+pub async fn get_role_permissions(
+    pool: &Pool<MySql>,
+    role_id: i64,
+) -> anyhow::Result<Vec<Permission>> {
+    // ... implementation
+}
+```
 
 ### async fn assign_role_to_user
 
@@ -456,7 +597,15 @@ If any part of the operation fails, the entire operation is rolled back.
 After this operation, the user will have all permissions associated with
 the assigned role, as determined by the permissions_role table.
 
-
+```rust
+pub async fn assign_role_to_user(
+    pool: &Pool<MySql>,
+    user_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 
 ### async fn remove_role_from_user
 
@@ -487,7 +636,15 @@ If any part of the operation fails, the entire operation is rolled back.
 After this operation, the user will no longer have the permissions granted
 by this role, unless they have other roles that include the same permissions.
 
-
+```rust
+pub async fn remove_role_from_user(
+    pool: &Pool<MySql>,
+    user_id: i64,
+    role_id: i64,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 
 ### async fn get_user_roles
 
@@ -511,7 +668,22 @@ It's useful for displaying user roles or checking role-based access control.
 This function performs a JOIN operation between the roles and role_user
 tables to find all roles associated with the specified user.
 
+```rust
+pub async fn get_user_roles(pool: &Pool<MySql>, user_id: i64) -> anyhow::Result<Vec<Role>> {
+    let roles = sqlx::query_as::<_, Role>(
+        r#"SELECT r.* FROM roles r
+        JOIN role_user ru ON r.id = ru.role_id
+        WHERE ru.user_id = ?
+        ORDER BY r.created_at DESC"#,
+    )
+    .bind(user_id)
+    .fetch_all(pool)
+    .await
+    .context("Failed to fetch user roles")?;
 
+    Ok(roles)
+}
+```
 
 ### async fn get_user_permissions
 
@@ -542,7 +714,12 @@ for a user based on all their assigned roles.
 This query can be relatively expensive in systems with many roles and permissions.
 Consider caching the results when appropriate, especially for frequently accessed users.
 
-
-
-No public items found in this file.
+```rust
+pub async fn get_user_permissions(
+    pool: &Pool<MySql>,
+    user_id: i64,
+) -> anyhow::Result<Vec<Permission>> {
+    // ... implementation
+}
+```
 

@@ -2,9 +2,11 @@
 
 Path: `src/main.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [async fn discover_peers](#discover_peers)
+
+## Public Items
 
 ### async fn discover_peers
 
@@ -19,7 +21,24 @@ Discovers and connects to peer nodes in the cluster
 
 Result indicating success or failure of the discovery process
 
+```rust
+    pub async fn discover_peers(&self, config: &ServerConfig, my_port: u16) -> Result<()> {
+        let client = Client::new();
 
+        for instance in &config.instances {
+            let string = format!("{:#?}", instance);
+            println!("discovered: {}", string.blue().bold());
+            if instance.port == my_port {
+                continue;
+            }
 
-No public items found in this file.
+            let node_address: Arc<str> = format!("{}:{}", instance.address, instance.port).into();
+            let node_uri = format!("{}", node_address);
+
+            match self.connect_to_peer(&client, &node_uri.clone()).await {
+                Ok(_) => log::info!("Successfully connected to peer: {}", node_uri),
+                Err(e) => {
+    // ... implementation
+}
+```
 

@@ -2,41 +2,13 @@
 
 Path: `src/config/mod.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [fn read](#read)
+* [fn write](#write)
+* [fn write_default](#write_default)
 
-### struct ServerConfig
-
-Configuration for the OmniOrchestrator server application.
-
-This structure defines all the configurable parameters for the server,
-including network settings and behavior options. It supports serialization 
-to and deserialization from JSON for persistent configuration.
-
-The configuration can be loaded from a file or generated with default
-values if no configuration file exists.
-
-
-
-### struct Instance
-
-Represents an instance of the server in the cluster.
-
-This structure contains the network location information for a server
-instance that is part of the OmniOrchestrator cluster. It's used for
-peer discovery and communication between cluster nodes.
-
-
-
-### enum ConfigError
-
-Possible errors that can occur during configuration operations.
-
-This enum represents the various error conditions that might arise
-when reading from or writing to the configuration file.
-
-
+## Public Items
 
 ### fn read
 
@@ -56,7 +28,26 @@ configuration file with default values and returns those defaults.
 - If the file doesn't exist, creates a default configuration
 - If the file exists but can't be parsed, returns a ParseError
 
-
+```rust
+    pub fn read() -> Result<Self, ConfigError> {
+        let config_path = "config.json";
+        let config_content = match std::fs::read_to_string(config_path) {
+            Ok(content) => content,
+            Err(_) => {
+                // If file doesn't exist, create a default configuration
+                Self::write_default().expect("Failed to write default config");
+                return Ok(ServerConfig::default());
+            }
+        };
+        
+        // Parse the configuration from JSON
+        let config: ServerConfig = match serde_json::from_str(&config_content) {
+            Ok(config) => config,
+            Err(_) => return Err(ConfigError::ParseError),
+        };
+    // ... implementation
+}
+```
 
 ### fn write
 
@@ -76,7 +67,23 @@ across server restarts.
 - Returns ParseError if serialization to JSON fails
 - Returns FailedToWrite if writing to the file fails
 
-
+```rust
+    pub fn write(&self) -> Result<(), ConfigError> {
+        let config_path = "config.json";
+        
+        // Serialize the configuration to pretty-printed JSON
+        let config_content = match serde_json::to_string_pretty(&self) {
+            Ok(content) => content,
+            Err(_) => return Err(ConfigError::ParseError),
+        };
+        
+        // Write the JSON to the configuration file
+        match std::fs::write(config_path, config_content) {
+            Ok(_) => Ok(()),
+            Err(_) => Err(ConfigError::FailedToWrite),
+        }
+    }
+```
 
 ### fn write_default
 
@@ -91,7 +98,10 @@ when no configuration file exists yet.
 * `Ok(())` - Successfully wrote default configuration to file
 * `Err(ConfigError)` - Failed to write default configuration
 
-
-
-No public items found in this file.
+```rust
+    pub fn write_default() -> Result<(), ConfigError> {
+        let config = ServerConfig::default();
+        config.write()
+    }
+```
 

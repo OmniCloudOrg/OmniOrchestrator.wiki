@@ -2,9 +2,26 @@
 
 Path: `src/db/v1/queries/deployment.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [async fn list_builds](#list_builds)
+* [async fn get_build_by_id](#get_build_by_id)
+* [async fn create_build](#create_build)
+* [async fn update_build_status](#update_build_status)
+* [async fn get_latest_successful_build](#get_latest_successful_build)
+* [async fn delete_build](#delete_build)
+* [async fn get_app_builds](#get_app_builds)
+* [async fn list_deployments](#list_deployments)
+* [async fn get_deployment_by_id](#get_deployment_by_id)
+* [async fn create_deployment](#create_deployment)
+* [async fn update_deployment_status](#update_deployment_status)
+* [async fn get_latest_deployment](#get_latest_deployment)
+* [async fn get_successful_deployments](#get_successful_deployments)
+* [async fn delete_deployment](#delete_deployment)
+* [async fn get_app_deployments](#get_app_deployments)
+* [async fn get_deployment_with_build](#get_deployment_with_build)
+
+## Public Items
 
 ### async fn list_builds
 
@@ -30,7 +47,19 @@ This function returns all builds without pagination. For applications with
 a large number of builds, consider using `get_app_builds` which supports
 pagination.
 
+```rust
+pub async fn list_builds(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Build>> {
+    let builds = sqlx::query_as::<_, Build>(
+        "SELECT * FROM builds WHERE app_id = ? ORDER BY created_at DESC",
+    )
+    .bind(app_id)
+    .fetch_all(pool)
+    .await
+    .context("Failed to fetch builds")?;
 
+    Ok(builds)
+}
+```
 
 ### async fn get_build_by_id
 
@@ -55,7 +84,17 @@ for displaying build details or for triggering a deployment based on a build.
 Returns an error if no build with the given ID exists or if a database
 error occurs during the query execution.
 
+```rust
+pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
+    let build = sqlx::query_as::<_, Build>("SELECT * FROM builds WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch build")?;
 
+    Ok(build)
+}
+```
 
 ### async fn create_build
 
@@ -80,7 +119,15 @@ The build starts in a 'pending' status and can be updated as the build process p
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn create_build(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    source_version: Option<&str>,
+) -> anyhow::Result<Build> {
+    // ... implementation
+}
+```
 
 ### async fn update_build_status
 
@@ -115,7 +162,17 @@ A typical build status lifecycle might be:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn update_build_status(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+    started_at: Option<DateTime<Utc>>,
+    completed_at: Option<DateTime<Utc>>,
+) -> anyhow::Result<Build> {
+    // ... implementation
+}
+```
 
 ### async fn get_latest_successful_build
 
@@ -146,7 +203,21 @@ Common use cases include:
 - Showing the latest valid build in the application dashboard
 - Computing time since last successful build for metrics
 
+```rust
+pub async fn get_latest_successful_build(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Build> {
+    let build = sqlx::query_as::<_, Build>(
+        r#"SELECT * FROM builds 
+        WHERE app_id = ? AND status = 'succeeded'
+        ORDER BY created_at DESC LIMIT 1"#,
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to fetch latest successful build")?;
 
+    Ok(build)
+}
+```
 
 ### async fn delete_build
 
@@ -175,7 +246,20 @@ especially if they're referenced by deployments or other records.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+```rust
+pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
 
+    sqlx::query("DELETE FROM builds WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete build")?;
+
+    tx.commit().await?;
+    Ok(())
+}
+```
 
 ### async fn get_app_builds
 
@@ -209,7 +293,16 @@ The offset-based pagination works as follows:
 This function is preferred over `list_builds` when dealing with applications
 that have a large number of builds, as it allows for efficient pagination.
 
-
+```rust
+pub async fn get_app_builds(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    limit: i64,
+    offset: i64,
+) -> anyhow::Result<Vec<Build>> {
+    // ... implementation
+}
+```
 
 ### async fn list_deployments
 
@@ -235,7 +328,19 @@ This function returns all deployments without pagination. For applications with
 a large number of deployments, consider using `get_app_deployments` which
 supports pagination.
 
+```rust
+pub async fn list_deployments(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Deployment>> {
+    let deployments = sqlx::query_as::<_, Deployment>(
+        "SELECT * FROM deployments WHERE app_id = ? ORDER BY created_at DESC",
+    )
+    .bind(app_id)
+    .fetch_all(pool)
+    .await
+    .context("Failed to fetch deployments")?;
 
+    Ok(deployments)
+}
+```
 
 ### async fn get_deployment_by_id
 
@@ -260,7 +365,17 @@ for displaying deployment details or checking deployment status.
 Returns an error if no deployment with the given ID exists or if a database
 error occurs during the query execution.
 
+```rust
+pub async fn get_deployment_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Deployment> {
+    let deployment = sqlx::query_as::<_, Deployment>("SELECT * FROM deployments WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch deployment")?;
 
+    Ok(deployment)
+}
+```
 
 ### async fn create_deployment
 
@@ -294,7 +409,15 @@ Each deployment is associated with:
 
 This allows tracking which version of the application is deployed and when.
 
-
+```rust
+pub async fn create_deployment(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    build_id: i64,
+) -> anyhow::Result<Deployment> {
+    // ... implementation
+}
+```
 
 ### async fn update_deployment_status
 
@@ -329,7 +452,17 @@ A typical deployment status lifecycle might be:
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn update_deployment_status(
+    pool: &Pool<MySql>,
+    id: i64,
+    status: &str,
+    started_at: Option<DateTime<Utc>>,
+    completed_at: Option<DateTime<Utc>>,
+) -> anyhow::Result<Deployment> {
+    // ... implementation
+}
+```
 
 ### async fn get_latest_deployment
 
@@ -361,7 +494,22 @@ Common use cases include:
 - Determining if a deployment is in progress
 - Computing time since last deployment for metrics
 
+```rust
+pub async fn get_latest_deployment(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Deployment> {
+    let deployment = sqlx::query_as::<_, Deployment>(
+        r#"SELECT * FROM deployments 
+        WHERE app_id = ? 
+        ORDER BY created_at DESC 
+        LIMIT 1"#,
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to fetch latest deployment")?;
 
+    Ok(deployment)
+}
+```
 
 ### async fn get_successful_deployments
 
@@ -389,7 +537,15 @@ Common use cases include:
 - Showing deployment history in application dashboards
 - Tracking successful deployment frequency for metrics
 
-
+```rust
+pub async fn get_successful_deployments(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    limit: i64,
+) -> anyhow::Result<Vec<Deployment>> {
+    // ... implementation
+}
+```
 
 ### async fn delete_deployment
 
@@ -418,7 +574,20 @@ especially for applications in production environments.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+```rust
+pub async fn delete_deployment(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
 
+    sqlx::query("DELETE FROM deployments WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete deployment")?;
+
+    tx.commit().await?;
+    Ok(())
+}
+```
 
 ### async fn get_app_deployments
 
@@ -452,7 +621,16 @@ The offset-based pagination works as follows:
 This function is preferred over `list_deployments` when dealing with applications
 that have a large number of deployments, as it allows for efficient pagination.
 
-
+```rust
+pub async fn get_app_deployments(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    limit: i64,
+    offset: i64,
+) -> anyhow::Result<Vec<Deployment>> {
+    // ... implementation
+}
+```
 
 ### async fn get_deployment_with_build
 
@@ -484,7 +662,12 @@ Common use cases include:
 This function performs a JOIN operation to fetch both deployment and build data
 in a single query, which is more efficient than making two separate database calls.
 
-
-
-No public items found in this file.
+```rust
+pub async fn get_deployment_with_build(
+    pool: &Pool<MySql>,
+    deployment_id: i64,
+) -> anyhow::Result<(Deployment, Build)> {
+    // ... implementation
+}
+```
 

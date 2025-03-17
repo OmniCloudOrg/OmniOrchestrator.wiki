@@ -2,9 +2,17 @@
 
 Path: `src/db/v1/queries/app.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [async fn list_apps](#list_apps)
+* [async fn get_app_by_id](#get_app_by_id)
+* [async fn get_apps_by_org](#get_apps_by_org)
+* [async fn create_app](#create_app)
+* [async fn update_app](#update_app)
+* [async fn delete_app](#delete_app)
+* [async fn set_maintenance_mode](#set_maintenance_mode)
+
+## Public Items
 
 ### async fn list_apps
 
@@ -31,7 +39,26 @@ datasets by retrieving only a specific "page" of results.
 let apps = list_apps(&pool, 0, 10).await?; // Get first 10 apps
 ```
 
+```rust
+pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>> {
+    println!("Attempting to fetch apps from database...");
 
+    let result = sqlx::query_as::<_, App>("SELECT * FROM apps ORDER BY id ASC LIMIT ? OFFSET ?")
+        .bind(per_page)
+        .bind(page * per_page)
+        .fetch_all(pool)
+        .await;
+
+    match result {
+        Ok(apps) => {
+            println!("Successfully fetched {} apps", apps.len());
+            Ok(apps)
+        }
+        Err(e) => {
+            eprintln!("Error fetching apps: {:#?}", e);
+    // ... implementation
+}
+```
 
 ### async fn get_app_by_id
 
@@ -55,7 +82,17 @@ It's typically used for retrieving detailed information about a specific applica
 Returns an error if no application with the given ID exists or if a database
 error occurs during the query execution.
 
+```rust
+pub async fn get_app_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<App> {
+    let app = sqlx::query_as::<_, App>("SELECT * FROM apps WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch app")?;
 
+    Ok(app)
+}
+```
 
 ### async fn get_apps_by_org
 
@@ -79,7 +116,18 @@ to display all applications owned by an organization.
 
 This function will return an empty vector if the organization exists but has no applications.
 
+```rust
+pub async fn get_apps_by_org(pool: &Pool<MySql>, org_id: i64) -> anyhow::Result<Vec<App>> {
+    let apps =
+        sqlx::query_as::<_, App>("SELECT * FROM apps WHERE org_id = ? ORDER BY created_at DESC")
+            .bind(org_id)
+            .fetch_all(pool)
+            .await
+            .context("Failed to fetch org apps")?;
 
+    Ok(apps)
+}
+```
 
 ### async fn create_app
 
@@ -109,7 +157,19 @@ The application is created with maintenance mode disabled by default.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn create_app(
+    pool: &Pool<MySql>,
+    name: &str,
+    org_id: i64,
+    git_repo: Option<&str>,
+    git_branch: Option<&str>,
+    container_image_url: Option<&str>,
+    region_id: Option<i64>,
+) -> anyhow::Result<App> {
+    // ... implementation
+}
+```
 
 ### async fn update_app
 
@@ -147,7 +207,20 @@ need to change, improving efficiency and reducing the risk of unintended changes
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn update_app(
+    pool: &Pool<MySql>,
+    id: i64,
+    name: Option<&str>,
+    git_repo: Option<&str>,
+    git_branch: Option<&str>,
+    container_image_url: Option<&str>,
+    region_id: Option<i64>,
+    maintenance_mode: Option<bool>,
+) -> anyhow::Result<App> {
+    // ... implementation
+}
+```
 
 ### async fn delete_app
 
@@ -177,14 +250,27 @@ This function does not verify if the application exists before attempting deleti
 If the application does not exist, the operation will still succeed (as far as SQL is concerned),
 but no rows will be affected.
 
+```rust
+pub async fn delete_app(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
 
+    sqlx::query("DELETE FROM apps WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete app")?;
+
+    tx.commit().await?;
+    Ok(())
+}
+```
 
 ### async fn set_maintenance_mode
 
 Sets the maintenance mode status for an application.
 
 This function updates only the maintenance_mode field of an application,
-making it a more efficient alternative to update_app when only this field 
+making it a more efficient alternative to update_app when only this field
 needs to change. When an application is in maintenance mode, it typically
 displays a maintenance page to users instead of normal operation.
 
@@ -204,7 +290,13 @@ displays a maintenance page to users instead of normal operation.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
-
-No public items found in this file.
+```rust
+pub async fn set_maintenance_mode(
+    pool: &Pool<MySql>,
+    id: i64,
+    maintenance_mode: bool,
+) -> anyhow::Result<App> {
+    // ... implementation
+}
+```
 

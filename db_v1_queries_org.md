@@ -2,9 +2,18 @@
 
 Path: `src/db/v1/queries/org.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [async fn list_orgs](#list_orgs)
+* [async fn get_org_by_id](#get_org_by_id)
+* [async fn create_org](#create_org)
+* [async fn update_org](#update_org)
+* [async fn delete_org](#delete_org)
+* [async fn add_org_member](#add_org_member)
+* [async fn remove_org_member](#remove_org_member)
+* [async fn update_org_member_role](#update_org_member_role)
+
+## Public Items
 
 ### async fn list_orgs
 
@@ -30,7 +39,16 @@ Common use cases include:
 - System-wide reports and analytics
 - Multi-tenant application management
 
+```rust
+pub async fn list_orgs(pool: &Pool<MySql>) -> anyhow::Result<Vec<Org>> {
+    let orgs = sqlx::query_as::<_, Org>("SELECT * FROM orgs ORDER BY created_at DESC")
+        .fetch_all(pool)
+        .await
+        .context("Failed to fetch organizations")?;
 
+    Ok(orgs)
+}
+```
 
 ### async fn get_org_by_id
 
@@ -55,7 +73,17 @@ for displaying organization profiles or handling organization-specific operation
 Returns an error if no organization with the given ID exists or if a database
 error occurs during the query execution.
 
+```rust
+pub async fn get_org_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Org> {
+    let org = sqlx::query_as::<_, Org>("SELECT * FROM orgs WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch organization")?;
 
+    Ok(org)
+}
+```
 
 ### async fn create_org
 
@@ -86,7 +114,20 @@ The created organization will have system-generated values for:
 - `created_at` - Timestamp of creation
 - `updated_at` - Initially same as creation timestamp
 
+```rust
+pub async fn create_org(pool: &Pool<MySql>, name: &str) -> anyhow::Result<Org> {
+    let mut tx = pool.begin().await?;
 
+    let org = sqlx::query_as::<_, Org>("INSERT INTO orgs (name) VALUES (?)")
+        .bind(name)
+        .fetch_one(&mut *tx)
+        .await
+        .context("Failed to create organization")?;
+
+    tx.commit().await?;
+    Ok(org)
+}
+```
 
 ### async fn update_org
 
@@ -116,7 +157,23 @@ If any part of the operation fails, the entire operation is rolled back.
 Returns an error if no organization with the given ID exists or if a database
 error occurs during the update operation.
 
+```rust
+pub async fn update_org(pool: &Pool<MySql>, id: i64, name: &str) -> anyhow::Result<Org> {
+    let mut tx = pool.begin().await?;
 
+    let org = sqlx::query_as::<_, Org>(
+        "UPDATE orgs SET name = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+    )
+    .bind(name)
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .context("Failed to update organization")?;
+
+    tx.commit().await?;
+    Ok(org)
+}
+```
 
 ### async fn delete_org
 
@@ -153,7 +210,20 @@ delete logic or foreign key constraints if needed.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
+```rust
+pub async fn delete_org(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
 
+    sqlx::query("DELETE FROM orgs WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete organization")?;
+
+    tx.commit().await?;
+    Ok(())
+}
+```
 
 ### async fn add_org_member
 
@@ -186,7 +256,16 @@ of the organization, the operation will fail with a unique constraint violation.
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn add_org_member(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+    role: &str,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 
 ### async fn remove_org_member
 
@@ -217,7 +296,15 @@ Additional logic may be needed to handle resource ownership transfer or deletion
 This function uses a database transaction to ensure atomicity of the operation.
 If any part of the operation fails, the entire operation is rolled back.
 
-
+```rust
+pub async fn remove_org_member(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 
 ### async fn update_org_member_role
 
@@ -255,7 +342,14 @@ This function only performs the database operation to update a role. It does not
 implement any authorization logic to determine if the requesting user has permission
 to change roles. Such checks should be implemented in the business logic layer.
 
-
-
-No public items found in this file.
+```rust
+pub async fn update_org_member_role(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    user_id: i64,
+    role: &str,
+) -> anyhow::Result<()> {
+    // ... implementation
+}
+```
 

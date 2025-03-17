@@ -2,9 +2,13 @@
 
 Path: `src/leader.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [struct LeaderElection](#leaderelection)
+* [fn new](#new)
+* [async fn start](#start)
+
+## Public Items
 
 ### struct LeaderElection
 
@@ -22,7 +26,21 @@ Leader election is a critical component in distributed systems that ensures:
 The election process runs periodically to accommodate cluster changes such as
 nodes joining or leaving the system.
 
-
+```rust
+pub struct LeaderElection {
+    /// Unique identifier for the current node
+    node_id: Arc<str>,
+    
+    /// Shared state that tracks leadership status and cluster information
+    state: Arc<RwLock<SharedState>>,
+    
+    /// Timestamp of the last heartbeat received
+    /// This can be used for more sophisticated leader election algorithms
+    /// that take into account node responsiveness
+    #[allow(unused)]
+    last_heartbeat: Arc<RwLock<std::time::Instant>>,
+}
+```
 
 ### fn new
 
@@ -41,7 +59,15 @@ the current time.
 
 A new LeaderElection instance ready to begin the election process
 
-
+```rust
+    pub fn new(node_id: Arc<str>, state: Arc<RwLock<SharedState>>) -> Self {
+        Self {
+            node_id,
+            state,
+            last_heartbeat: Arc::new(RwLock::new(std::time::Instant::now())),
+        }
+    }
+```
 
 ### async fn start
 
@@ -59,7 +85,16 @@ responsiveness to cluster changes and system overhead.
 This method runs indefinitely in a loop and should typically be
 spawned in its own task or thread.
 
+```rust
+    pub async fn start(&self) {
+        // Create a timer that ticks every 5 seconds
+        let mut interval = time::interval(Duration::from_secs(5));
 
-
-No public items found in this file.
+        // Run the election cycle on each tick
+        loop {
+            interval.tick().await;
+            self.election_cycle().await;
+        }
+    }
+```
 

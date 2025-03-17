@@ -2,9 +2,15 @@
 
 Path: `src/db/v1/queries/audit_log.rs`
 
-## Public Modules
+## Table of Contents
 
-## Other Public Items
+* [async fn create_audit_log](#create_audit_log)
+* [async fn list_audit_logs_paginated](#list_audit_logs_paginated)
+* [async fn get_audit_logs_by_resource](#get_audit_logs_by_resource)
+* [async fn get_user_audit_logs](#get_user_audit_logs)
+* [async fn get_org_audit_logs](#get_org_audit_logs)
+
+## Public Items
 
 ### async fn create_audit_log
 
@@ -35,26 +41,37 @@ system changes.
 ```
 // Log a user creating an application
 create_audit_log(
-&pool,
-Some(user_id),
-Some(org_id),
-"create",
-"app",
-Some(app_id.to_string())
+    &pool,
+    Some(user_id),
+    Some(org_id),
+    "create",
+    "app",
+    Some(app_id.to_string())
 ).await?;
 
 // Log a system maintenance action
 create_audit_log(
-&pool,
-None,
-None,
-"maintenance",
-"system",
-None
+    &pool,
+    None,
+    None,
+    "maintenance",
+    "system",
+    None
 ).await?;
 ```
 
-
+```rust
+pub async fn create_audit_log(
+    pool: &Pool<MySql>,
+    user_id: Option<i64>,
+    org_id: Option<i64>,
+    action: &str,
+    resource_type: &str,
+    resource_id: Option<String>,
+) -> anyhow::Result<AuditLog> {
+    // ... implementation
+}
+```
 
 ### async fn list_audit_logs_paginated
 
@@ -86,9 +103,19 @@ For example, with a limit of 10:
 # Notes
 
 The page parameter in this function represents the page number, not the offset value.
-The actual offset is calculated internally as `page * limit`.
+The actual offset is calculated internally as `page 
 
+* limit`.
 
+```rust
+pub async fn list_audit_logs_paginated(
+    pool: &Pool<MySql>,
+    limit: i64,
+    page: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
+    // ... implementation
+}
+```
 
 ### async fn get_audit_logs_by_resource
 
@@ -120,14 +147,23 @@ recent actions appear first in the returned list.
 ```
 // Get the most recent 20 actions on an application
 let app_history = get_audit_logs_by_resource(
-&pool, 
-"app", 
-&app_id.to_string(), 
-20
+    &pool,
+    "app",
+    &app_id.to_string(),
+    20
 ).await?;
 ```
 
-
+```rust
+pub async fn get_audit_logs_by_resource(
+    pool: &Pool<MySql>,
+    resource_type: &str,
+    resource_id: &str,
+    limit: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
+    // ... implementation
+}
+```
 
 ### async fn get_user_audit_logs
 
@@ -161,7 +197,15 @@ Common use cases for this function include:
 Results are ordered by creation time in descending order, so the most
 recent actions appear first in the returned list.
 
-
+```rust
+pub async fn get_user_audit_logs(
+    pool: &Pool<MySql>,
+    user_id: i64,
+    limit: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
+    // ... implementation
+}
+```
 
 ### async fn get_org_audit_logs
 
@@ -201,7 +245,13 @@ This function retrieves all actions associated with the organization,
 regardless of which user performed them. This includes system actions
 that affect the organization but weren't initiated by a specific user.
 
-
-
-No public items found in this file.
+```rust
+pub async fn get_org_audit_logs(
+    pool: &Pool<MySql>,
+    org_id: i64,
+    limit: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
+    // ... implementation
+}
+```
 
