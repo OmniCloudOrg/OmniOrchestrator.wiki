@@ -33,7 +33,6 @@ simultaneously, and includes schema optimizations like indices and uniqueness co
 # Returns
 
 * `Ok(())` - Table was successfully created or already existed
-
 * `Err(anyhow::Error)` - Failed to create the table
 
 # Concurrency
@@ -52,6 +51,21 @@ The metadata table is created with the following schema:
 
 ```rust
 pub async fn create_meta_table(pool: &Pool<MySql>) -> Result<()> {
+    // Acquire a lock to ensure only one thread can modify the metadata table at a time
+    let _lock = METADATA_MUTEX.lock().await;
+
+    // First check if table exists to prevent unnecessary queries
+    if meta_table_exists_internal(pool).await? {
+        return Ok(());
+    }
+
+    // Use stronger uniqueness enforcement in schema
+    let result = sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS metadata (
+            id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            `key` VARCHAR(255) NOT NULL,
+            value TEXT NOT NULL,
     // ... implementation
 }
 ```
@@ -66,13 +80,11 @@ the value associated with the provided key.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `key` - The unique key whose value to retrieve
 
 # Returns
 
 * `Ok(String)` - Successfully retrieved the value for the key
-
 * `Err(anyhow::Error)` - Failed to fetch the value or key doesn't exist
 
 # Error Handling
@@ -87,7 +99,14 @@ operation, which doesn't risk data corruption.
 
 ```rust
 pub async fn get_meta_value(pool: &Pool<MySql>, key: &str) -> Result<String> {
-    // ... implementation
+    // No need for mutex here since we're only reading
+    let value = sqlx::query_scalar::<_, String>("SELECT value FROM metadata WHERE `key` = ?")
+        .bind(key)
+        .fetch_one(pool)
+        .await
+        .context(format!("Failed to fetch metadata value for key '{}'", key))?;
+
+    Ok(value)
 }
 ```
 
@@ -102,15 +121,12 @@ transaction and is protected by a mutex to prevent concurrent modifications.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `key` - The unique key to associate with the value
-
 * `value` - The value to store
 
 # Returns
 
 * `Ok(())` - Successfully stored the key-value pair
-
 * `Err(anyhow::Error)` - Failed to store the key-value pair
 
 # Concurrency
@@ -129,6 +145,21 @@ preserving data consistency.
 
 ```rust
 pub async fn set_meta_value(pool: &Pool<MySql>, key: &str, value: &str) -> Result<()> {
+    // Acquire a lock to ensure only one thread can modify a key at a time
+    let _lock = METADATA_MUTEX.lock().await;
+
+    // Use a transaction to ensure atomicity
+    let mut tx = pool.begin().await.context("Failed to begin transaction")?;
+
+    // First delete any existing entries with this key to ensure no duplicates
+    sqlx::query("DELETE FROM metadata WHERE `key` = ?")
+        .bind(key)
+        .execute(&mut *tx)
+        .await
+        .context(format!(
+            "Failed to delete existing metadata entry for key '{}'",
+            key
+        ))?;
     // ... implementation
 }
 ```
@@ -147,7 +178,6 @@ has been created in the database.
 # Returns
 
 * `Ok(bool)` - True if the table exists, false otherwise
-
 * `Err(anyhow::Error)` - Failed to check if the table exists
 
 # Concurrency
@@ -157,7 +187,8 @@ operation, which doesn't risk data corruption.
 
 ```rust
 pub async fn meta_table_exists(pool: &Pool<MySql>) -> Result<bool> {
-    // ... implementation
+    // No need for mutex here since we're only reading
+    meta_table_exists_internal(pool).await
 }
 ```
 
@@ -176,7 +207,6 @@ can perform this operation at a time.
 # Returns
 
 * `Ok(usize)` - Number of duplicate entries that were removed
-
 * `Err(anyhow::Error)` - Failed to clean up duplicate keys
 
 # Concurrency
@@ -193,7 +223,8 @@ This function is useful for:
 
 ```rust
 pub async fn cleanup_duplicate_keys(pool: &Pool<MySql>) -> Result<usize> {
-    // ... implementation
+    let _lock = METADATA_MUTEX.lock().await;
+    cleanup_duplicate_keys_internal(pool).await
 }
 ```
 
@@ -215,7 +246,6 @@ system is in a consistent state before it's used.
 # Returns
 
 * `Ok(())` - Successfully initialized the metadata system
-
 * `Err(anyhow::Error)` - Failed to initialize the metadata system
 
 # Concurrency
@@ -231,6 +261,21 @@ metadata API.
 
 ```rust
 pub async fn initialize_metadata_system(pool: &Pool<MySql>) -> Result<()> {
+    let _lock = METADATA_MUTEX.lock().await;
+
+    // Create table if it doesn't exist
+    if !meta_table_exists_internal(pool).await? {
+        // Use direct query execution to create table
+        sqlx::query(
+            r#"
+            CREATE TABLE IF NOT EXISTS metadata (
+                id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `key` VARCHAR(255) NOT NULL,
+                value TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                UNIQUE KEY unique_key (`key`),
+                INDEX idx_metadata_key (`key`)
     // ... implementation
 }
 ```
@@ -246,7 +291,6 @@ to refresh the entire cache from the database.
 # Fields
 
 * `pool` - Database connection pool for executing queries
-
 * `cache` - In-memory hash map storing key-value pairs
 
 # Thread Safety
@@ -270,11 +314,6 @@ pub struct MetadataCache {
 }
 ```
 
-#### Fields/Variants
-
-* `pool: Pool<MySql>` - Database connection pool for executing queries
-* `cache: HashMap<String` - In-memory cache of metadata key-value pairs
-
 ### fn new
 
 Creates a new metadata cache with an empty cache and the provided database pool.
@@ -289,8 +328,11 @@ A new `MetadataCache` instance with an empty cache
 
 ```rust
     pub fn new(pool: Pool<MySql>) -> Self {
-    // ... implementation
-}
+        Self {
+            pool,
+            cache: HashMap::new(),
+        }
+    }
 ```
 
 ### async fn get
@@ -308,7 +350,6 @@ updates the cache with the result.
 # Returns
 
 * `Ok(String)` - Successfully retrieved the value for the key
-
 * `Err(anyhow::Error)` - Failed to fetch the value or key doesn't exist
 
 # Cache Behavior
@@ -320,8 +361,19 @@ This method:
 
 ```rust
     pub async fn get(&mut self, key: &str) -> Result<String> {
-    // ... implementation
-}
+        // Check cache first
+        if let Some(value) = self.cache.get(key) {
+            return Ok(value.clone());
+        }
+
+        // If not in cache, get from database
+        let value = get_meta_value(&self.pool, key).await?;
+
+        // Store in cache
+        self.cache.insert(key.to_string(), value.clone());
+
+        Ok(value)
+    }
 ```
 
 ### async fn set
@@ -335,13 +387,11 @@ will return the updated value without requiring a database query.
 # Arguments
 
 * `key` - The unique key to associate with the value
-
 * `value` - The value to store
 
 # Returns
 
 * `Ok(())` - Successfully stored the key-value pair
-
 * `Err(anyhow::Error)` - Failed to store the key-value pair
 
 # Error Handling
@@ -351,8 +401,14 @@ consistency between the cache and the database.
 
 ```rust
     pub async fn set(&mut self, key: &str, value: &str) -> Result<()> {
-    // ... implementation
-}
+        // Update database
+        set_meta_value(&self.pool, key, value).await?;
+
+        // Update cache
+        self.cache.insert(key.to_string(), value.to_string());
+
+        Ok(())
+    }
 ```
 
 ### async fn refresh_cache
@@ -366,7 +422,6 @@ external changes to the metadata table.
 # Returns
 
 * `Ok(())` - Successfully refreshed the cache
-
 * `Err(anyhow::Error)` - Failed to refresh the cache
 
 # Use Cases
@@ -379,6 +434,21 @@ This method is particularly useful in scenarios such as:
 
 ```rust
     pub async fn refresh_cache(&mut self) -> Result<()> {
+        // Clear cache
+        self.cache.clear();
+
+        // Get all metadata entries
+        let entries = sqlx::query_as::<_, (String, String)>("SELECT `key`, value FROM metadata")
+            .fetch_all(&self.pool)
+            .await
+            .context("Failed to fetch metadata entries for cache refresh")?;
+
+        // Populate cache
+        for (key, value) in entries {
+            self.cache.insert(key, value);
+        }
+
+        Ok(())
     // ... implementation
 }
 ```

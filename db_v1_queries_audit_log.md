@@ -25,21 +25,15 @@ system changes.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `user_id` - Optional ID of the user who performed the action (None for system actions)
-
 * `org_id` - Optional ID of the organization in which the action occurred
-
 * `action` - Description of the action performed (e.g., "create", "update", "delete")
-
 * `resource_type` - Type of resource affected (e.g., "app", "deployment", "user")
-
 * `resource_id` - Optional identifier of the specific resource affected
 
 # Returns
 
 * `Ok(AuditLog)` - Successfully created audit log entry with all database-assigned fields
-
 * `Err(anyhow::Error)` - Failed to create the audit log entry
 
 # Examples
@@ -90,15 +84,12 @@ The most recent logs are returned first.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `limit` - Maximum number of logs to retrieve in this page
-
 * `page` - Zero-based page offset (e.g., 0 for first page, 1 for second page)
 
 # Returns
 
 * `Ok(Vec<AuditLog>)` - Successfully retrieved audit logs for the requested page
-
 * `Err(anyhow::Error)` - Failed to fetch the audit logs
 
 # Pagination
@@ -112,7 +103,9 @@ For example, with a limit of 10:
 # Notes
 
 The page parameter in this function represents the page number, not the offset value.
-The actual offset is calculated internally as `page * limit`.
+The actual offset is calculated internally as `page 
+
+* limit`.
 
 ```rust
 pub async fn list_audit_logs_paginated(
@@ -135,17 +128,13 @@ on a specific entity in the system.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `resource_type` - Type of resource to filter by (e.g., "app", "deployment")
-
 * `resource_id` - Identifier of the specific resource to get logs for
-
 * `limit` - Maximum number of logs to retrieve
 
 # Returns
 
 * `Ok(Vec<AuditLog>)` - Successfully retrieved audit logs for the resource
-
 * `Err(anyhow::Error)` - Failed to fetch the resource audit logs
 
 # Ordering
@@ -187,15 +176,12 @@ security auditing, or providing users with a history of their actions.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `user_id` - Unique identifier of the user whose logs to retrieve
-
 * `limit` - Maximum number of logs to retrieve
 
 # Returns
 
 * `Ok(Vec<AuditLog>)` - Successfully retrieved audit logs for the user
-
 * `Err(anyhow::Error)` - Failed to fetch the user audit logs
 
 # Use Cases
@@ -232,15 +218,12 @@ for organizational-level auditing, compliance reporting, and activity monitoring
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `org_id` - Unique identifier of the organization whose logs to retrieve
-
 * `limit` - Maximum number of logs to retrieve
 
 # Returns
 
 * `Ok(Vec<AuditLog>)` - Successfully retrieved audit logs for the organization
-
 * `Err(anyhow::Error)` - Failed to fetch the organization audit logs
 
 # Use Cases

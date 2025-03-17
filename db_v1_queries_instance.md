@@ -26,13 +26,11 @@ compute resources allocated to an application.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose instances to retrieve
 
 # Returns
 
 * `Ok(Vec<Instance>)` - Successfully retrieved list of instances
-
 * `Err(anyhow::Error)` - Failed to fetch instances
 
 # Use Cases
@@ -44,7 +42,15 @@ Common use cases include:
 
 ```rust
 pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
-    // ... implementation
+    let instances = sqlx::query_as::<_, Instance>(
+        "SELECT * FROM instances WHERE app_id = ? ORDER BY created_at DESC",
+    )
+    .bind(app_id)
+    .fetch_all(pool)
+    .await
+    .context("Failed to fetch instances")?;
+
+    Ok(instances)
 }
 ```
 
@@ -59,13 +65,11 @@ for status monitoring or management operations.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the instance to retrieve
 
 # Returns
 
 * `Ok(Instance)` - Successfully retrieved instance information
-
 * `Err(anyhow::Error)` - Failed to fetch instance (including if not found)
 
 # Error Handling
@@ -75,7 +79,13 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_instance_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Instance> {
-    // ... implementation
+    let instance = sqlx::query_as::<_, Instance>("SELECT * FROM instances WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch instance")?;
+
+    Ok(instance)
 }
 ```
 
@@ -90,15 +100,12 @@ status and 'running' instance_status.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Identifier of the application this instance belongs to
-
 * `instance_type` - Type of instance to create (e.g., 'small', 'medium', 'large')
 
 # Returns
 
 * `Ok(Instance)` - Successfully created instance record
-
 * `Err(anyhow::Error)` - Failed to create instance record
 
 # Transaction Handling
@@ -135,21 +142,15 @@ lifecycle as it changes state or is assigned to specific infrastructure.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the instance to update
-
 * `status` - New provisioning status (e.g., 'provisioning', 'running', 'failed')
-
 * `instance_status` - New operational status (e.g., 'running', 'stopped', 'terminated')
-
 * `container_id` - Optional identifier of the container running the instance
-
 * `node_name` - Optional name of the node hosting the instance
 
 # Returns
 
 * `Ok(Instance)` - Successfully updated instance record
-
 * `Err(anyhow::Error)` - Failed to update instance
 
 # Status Model
@@ -187,13 +188,11 @@ terminated, or to remove invalid instances.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the instance to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the instance
-
 * `Err(anyhow::Error)` - Failed to delete the instance
 
 # Warning
@@ -209,7 +208,16 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_instance(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    // ... implementation
+    let mut tx = pool.begin().await?;
+
+    sqlx::query("DELETE FROM instances WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete instance")?;
+
+    tx.commit().await?;
+    Ok(())
 }
 ```
 
@@ -224,13 +232,11 @@ active compute resources and managing application scaling.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose running instances to retrieve
 
 # Returns
 
 * `Ok(Vec<Instance>)` - Successfully retrieved list of running instances
-
 * `Err(anyhow::Error)` - Failed to fetch running instances
 
 # Use Cases
@@ -261,13 +267,11 @@ counting them, especially when only the count is needed.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application
 
 # Returns
 
 * `Ok(i64)` - Successfully retrieved count of running instances
-
 * `Err(anyhow::Error)` - Failed to count running instances
 
 # Use Cases
@@ -280,7 +284,16 @@ Common use cases include:
 
 ```rust
 pub async fn count_running_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
-    // ... implementation
+    let count = sqlx::query_scalar::<_, i64>(
+        r#"SELECT COUNT(*) FROM instances 
+        WHERE app_id = ? AND instance_status = 'running'"#,
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to count running instances")?;
+
+    Ok(count)
 }
 ```
 
@@ -295,13 +308,11 @@ scenarios when all compute resources need to be released.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose instances to terminate
 
 # Returns
 
 * `Ok(())` - Successfully marked instances as terminated
-
 * `Err(anyhow::Error)` - Failed to terminate instances
 
 # Important
@@ -325,6 +336,21 @@ Common scenarios for using this function include:
 
 ```rust
 pub async fn terminate_all_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
+
+    sqlx::query(
+        r#"UPDATE instances 
+        SET status = 'terminated', 
+            instance_status = 'terminated',
+            updated_at = CURRENT_TIMESTAMP 
+        WHERE app_id = ? AND instance_status = 'running'"#,
+    )
+    .bind(app_id)
+    .execute(&mut *tx)
+    .await
+    .context("Failed to terminate instances")?;
+
+    tx.commit().await?;
     // ... implementation
 }
 ```

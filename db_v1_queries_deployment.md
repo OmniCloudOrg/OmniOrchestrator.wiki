@@ -34,13 +34,11 @@ and history of an application.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose builds to retrieve
 
 # Returns
 
 * `Ok(Vec<Build>)` - Successfully retrieved list of builds for the application
-
 * `Err(anyhow::Error)` - Failed to fetch builds
 
 # Note
@@ -51,7 +49,15 @@ pagination.
 
 ```rust
 pub async fn list_builds(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Build>> {
-    // ... implementation
+    let builds = sqlx::query_as::<_, Build>(
+        "SELECT * FROM builds WHERE app_id = ? ORDER BY created_at DESC",
+    )
+    .bind(app_id)
+    .fetch_all(pool)
+    .await
+    .context("Failed to fetch builds")?;
+
+    Ok(builds)
 }
 ```
 
@@ -66,13 +72,11 @@ for displaying build details or for triggering a deployment based on a build.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the build to retrieve
 
 # Returns
 
 * `Ok(Build)` - Successfully retrieved build information
-
 * `Err(anyhow::Error)` - Failed to fetch build (including if not found)
 
 # Error Handling
@@ -82,7 +86,13 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_build_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Build> {
-    // ... implementation
+    let build = sqlx::query_as::<_, Build>("SELECT * FROM builds WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch build")?;
+
+    Ok(build)
 }
 ```
 
@@ -96,15 +106,12 @@ The build starts in a 'pending' status and can be updated as the build process p
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Identifier of the application this build belongs to
-
 * `source_version` - Optional source version identifier (e.g., git commit hash or tag)
 
 # Returns
 
 * `Ok(Build)` - Successfully created build record
-
 * `Err(anyhow::Error)` - Failed to create build record
 
 # Transaction Handling
@@ -133,19 +140,14 @@ to 'in_progress' to 'succeeded' or 'failed', along with appropriate timestamps.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the build to update
-
 * `status` - New status of the build (e.g., 'pending', 'in_progress', 'succeeded', 'failed')
-
 * `started_at` - Optional timestamp when the build process started
-
 * `completed_at` - Optional timestamp when the build process completed
 
 # Returns
 
 * `Ok(Build)` - Successfully updated build record
-
 * `Err(anyhow::Error)` - Failed to update build
 
 # Status Lifecycle
@@ -182,13 +184,11 @@ It's commonly used for initiating deployments or for reporting the latest succes
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application
 
 # Returns
 
 * `Ok(Build)` - Successfully retrieved the latest successful build
-
 * `Err(anyhow::Error)` - Failed to fetch build or no successful build exists
 
 # Error Handling
@@ -205,7 +205,17 @@ Common use cases include:
 
 ```rust
 pub async fn get_latest_successful_build(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Build> {
-    // ... implementation
+    let build = sqlx::query_as::<_, Build>(
+        r#"SELECT * FROM builds 
+        WHERE app_id = ? AND status = 'succeeded'
+        ORDER BY created_at DESC LIMIT 1"#,
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to fetch latest successful build")?;
+
+    Ok(build)
 }
 ```
 
@@ -219,13 +229,11 @@ It's typically used for cleanup operations or removing invalid builds.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the build to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the build
-
 * `Err(anyhow::Error)` - Failed to delete the build
 
 # Warning
@@ -240,7 +248,16 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_build(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    // ... implementation
+    let mut tx = pool.begin().await?;
+
+    sqlx::query("DELETE FROM builds WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete build")?;
+
+    tx.commit().await?;
+    Ok(())
 }
 ```
 
@@ -255,17 +272,13 @@ with pagination support. Results are ordered by creation time in descending orde
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose builds to retrieve
-
 * `limit` - Maximum number of builds to return
-
 * `offset` - Number of builds to skip (for pagination)
 
 # Returns
 
 * `Ok(Vec<Build>)` - Successfully retrieved paginated list of builds
-
 * `Err(anyhow::Error)` - Failed to fetch builds
 
 # Pagination
@@ -302,13 +315,11 @@ deployment timeline and history of an application.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose deployments to retrieve
 
 # Returns
 
 * `Ok(Vec<Deployment>)` - Successfully retrieved list of deployments
-
 * `Err(anyhow::Error)` - Failed to fetch deployments
 
 # Note
@@ -319,7 +330,15 @@ supports pagination.
 
 ```rust
 pub async fn list_deployments(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Deployment>> {
-    // ... implementation
+    let deployments = sqlx::query_as::<_, Deployment>(
+        "SELECT * FROM deployments WHERE app_id = ? ORDER BY created_at DESC",
+    )
+    .bind(app_id)
+    .fetch_all(pool)
+    .await
+    .context("Failed to fetch deployments")?;
+
+    Ok(deployments)
 }
 ```
 
@@ -334,13 +353,11 @@ for displaying deployment details or checking deployment status.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the deployment to retrieve
 
 # Returns
 
 * `Ok(Deployment)` - Successfully retrieved deployment information
-
 * `Err(anyhow::Error)` - Failed to fetch deployment (including if not found)
 
 # Error Handling
@@ -350,7 +367,13 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_deployment_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<Deployment> {
-    // ... implementation
+    let deployment = sqlx::query_as::<_, Deployment>("SELECT * FROM deployments WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch deployment")?;
+
+    Ok(deployment)
 }
 ```
 
@@ -365,15 +388,12 @@ updated as the deployment process progresses.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Identifier of the application this deployment belongs to
-
 * `build_id` - Identifier of the build to deploy
 
 # Returns
 
 * `Ok(Deployment)` - Successfully created deployment record
-
 * `Err(anyhow::Error)` - Failed to create deployment record
 
 # Transaction Handling
@@ -410,19 +430,14 @@ to 'in_progress' to 'deployed' or 'failed', along with appropriate timestamps.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the deployment to update
-
 * `status` - New status of the deployment (e.g., 'pending', 'in_progress', 'deployed', 'failed')
-
 * `started_at` - Optional timestamp when the deployment process started
-
 * `completed_at` - Optional timestamp when the deployment process completed
 
 # Returns
 
 * `Ok(Deployment)` - Successfully updated deployment record
-
 * `Err(anyhow::Error)` - Failed to update deployment
 
 # Status Lifecycle
@@ -460,13 +475,11 @@ or for display in application dashboards.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application
 
 # Returns
 
 * `Ok(Deployment)` - Successfully retrieved the latest deployment
-
 * `Err(anyhow::Error)` - Failed to fetch deployment or no deployments exist
 
 # Error Handling
@@ -483,7 +496,18 @@ Common use cases include:
 
 ```rust
 pub async fn get_latest_deployment(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Deployment> {
-    // ... implementation
+    let deployment = sqlx::query_as::<_, Deployment>(
+        r#"SELECT * FROM deployments 
+        WHERE app_id = ? 
+        ORDER BY created_at DESC 
+        LIMIT 1"#,
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to fetch latest deployment")?;
+
+    Ok(deployment)
 }
 ```
 
@@ -498,15 +522,12 @@ It's useful for displaying deployment history or for rollback operations.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application
-
 * `limit` - Maximum number of successful deployments to retrieve
 
 # Returns
 
 * `Ok(Vec<Deployment>)` - Successfully retrieved list of deployments
-
 * `Err(anyhow::Error)` - Failed to fetch deployments
 
 # Use Cases
@@ -536,13 +557,11 @@ It's typically used for cleanup operations or removing invalid deployments.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the deployment to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the deployment
-
 * `Err(anyhow::Error)` - Failed to delete the deployment
 
 # Warning
@@ -557,7 +576,16 @@ If any part of the operation fails, the entire operation is rolled back.
 
 ```rust
 pub async fn delete_deployment(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    // ... implementation
+    let mut tx = pool.begin().await?;
+
+    sqlx::query("DELETE FROM deployments WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete deployment")?;
+
+    tx.commit().await?;
+    Ok(())
 }
 ```
 
@@ -572,17 +600,13 @@ with pagination support. Results are ordered by creation time in descending orde
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `app_id` - Unique identifier of the application whose deployments to retrieve
-
 * `limit` - Maximum number of deployments to return
-
 * `offset` - Number of deployments to skip (for pagination)
 
 # Returns
 
 * `Ok(Vec<Deployment>)` - Successfully retrieved paginated list of deployments
-
 * `Err(anyhow::Error)` - Failed to fetch deployments
 
 # Pagination
@@ -619,13 +643,11 @@ than making separate queries for deployment and build information.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `deployment_id` - Unique identifier of the deployment to retrieve
 
 # Returns
 
 * `Ok((Deployment, Build))` - Successfully retrieved deployment and build information
-
 * `Err(anyhow::Error)` - Failed to fetch data (including if not found)
 
 # Use Cases

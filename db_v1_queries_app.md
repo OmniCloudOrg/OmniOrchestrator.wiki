@@ -25,15 +25,12 @@ datasets by retrieving only a specific "page" of results.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `page` - Zero-based page number (e.g., 0 for first page, 1 for second page)
-
 * `per_page` - Number of records to fetch per page
 
 # Returns
 
 * `Ok(Vec<App>)` - Successfully retrieved list of applications
-
 * `Err(anyhow::Error)` - Failed to fetch applications, with context
 
 # Examples
@@ -44,6 +41,21 @@ let apps = list_apps(&pool, 0, 10).await?; // Get first 10 apps
 
 ```rust
 pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>> {
+    println!("Attempting to fetch apps from database...");
+
+    let result = sqlx::query_as::<_, App>("SELECT * FROM apps ORDER BY id ASC LIMIT ? OFFSET ?")
+        .bind(per_page)
+        .bind(page * per_page)
+        .fetch_all(pool)
+        .await;
+
+    match result {
+        Ok(apps) => {
+            println!("Successfully fetched {} apps", apps.len());
+            Ok(apps)
+        }
+        Err(e) => {
+            eprintln!("Error fetching apps: {:#?}", e);
     // ... implementation
 }
 ```
@@ -58,13 +70,11 @@ It's typically used for retrieving detailed information about a specific applica
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the application to retrieve
 
 # Returns
 
 * `Ok(App)` - Successfully retrieved application
-
 * `Err(anyhow::Error)` - Failed to fetch application (including if not found)
 
 # Error Handling
@@ -74,7 +84,13 @@ error occurs during the query execution.
 
 ```rust
 pub async fn get_app_by_id(pool: &Pool<MySql>, id: i64) -> anyhow::Result<App> {
-    // ... implementation
+    let app = sqlx::query_as::<_, App>("SELECT * FROM apps WHERE id = ?")
+        .bind(id)
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch app")?;
+
+    Ok(app)
 }
 ```
 
@@ -89,13 +105,11 @@ to display all applications owned by an organization.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `org_id` - Organization identifier to filter applications by
 
 # Returns
 
 * `Ok(Vec<App>)` - Successfully retrieved list of applications for the organization
-
 * `Err(anyhow::Error)` - Failed to fetch applications
 
 # Note
@@ -104,7 +118,14 @@ This function will return an empty vector if the organization exists but has no 
 
 ```rust
 pub async fn get_apps_by_org(pool: &Pool<MySql>, org_id: i64) -> anyhow::Result<Vec<App>> {
-    // ... implementation
+    let apps =
+        sqlx::query_as::<_, App>("SELECT * FROM apps WHERE org_id = ? ORDER BY created_at DESC")
+            .bind(org_id)
+            .fetch_all(pool)
+            .await
+            .context("Failed to fetch org apps")?;
+
+    Ok(apps)
 }
 ```
 
@@ -119,23 +140,16 @@ The application is created with maintenance mode disabled by default.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `name` - Name of the application
-
 * `org_id` - Organization ID that the application belongs to
-
 * `git_repo` - Optional URL of the Git repository for the application
-
 * `git_branch` - Optional branch name in the Git repository
-
 * `container_image_url` - Optional URL for a container image
-
 * `region_id` - Optional ID of the deployment region
 
 # Returns
 
 * `Ok(App)` - Successfully created application, including database-assigned fields
-
 * `Err(anyhow::Error)` - Failed to create application
 
 # Transaction Handling
@@ -169,25 +183,17 @@ to reflect the modification time.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the application to update
-
 * `name` - Optional new name for the application
-
 * `git_repo` - Optional new Git repository URL
-
 * `git_branch` - Optional new Git branch
-
 * `container_image_url` - Optional new container image URL
-
 * `region_id` - Optional new region ID
-
 * `maintenance_mode` - Optional new maintenance mode status
 
 # Returns
 
 * `Ok(App)` - Successfully updated application with all current values
-
 * `Err(anyhow::Error)` - Failed to update application
 
 # Dynamic Query Building
@@ -226,13 +232,11 @@ The operation is performed within a transaction to ensure data consistency.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the application to delete
 
 # Returns
 
 * `Ok(())` - Successfully deleted the application
-
 * `Err(anyhow::Error)` - Failed to delete the application
 
 # Warning
@@ -248,7 +252,16 @@ but no rows will be affected.
 
 ```rust
 pub async fn delete_app(pool: &Pool<MySql>, id: i64) -> anyhow::Result<()> {
-    // ... implementation
+    let mut tx = pool.begin().await?;
+
+    sqlx::query("DELETE FROM apps WHERE id = ?")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .context("Failed to delete app")?;
+
+    tx.commit().await?;
+    Ok(())
 }
 ```
 
@@ -264,15 +277,12 @@ displays a maintenance page to users instead of normal operation.
 # Arguments
 
 * `pool` - Database connection pool for executing the query
-
 * `id` - Unique identifier of the application to update
-
 * `maintenance_mode` - Whether maintenance mode should be enabled (true) or disabled (false)
 
 # Returns
 
 * `Ok(App)` - Successfully updated application with the new maintenance mode status
-
 * `Err(anyhow::Error)` - Failed to update maintenance mode
 
 # Transaction Handling

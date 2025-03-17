@@ -4,77 +4,11 @@ Path: `src/config/mod.rs`
 
 ## Table of Contents
 
-* [struct ServerConfig](#serverconfig)
-* [struct Instance](#instance)
-* [enum ConfigError](#configerror)
 * [fn read](#read)
 * [fn write](#write)
 * [fn write_default](#write_default)
 
 ## Public Items
-
-### struct ServerConfig
-
-```rust
-pub struct ServerConfig {
-    /// The port number on which the server will listen
-    pub port: u16,
-    
-    /// The IP address to which the server will bind
-    pub address: String,
-    
-    /// Whether to apply syntax highlighting to SQL logs
-    pub highlight_sql: bool,
-    
-    /// List of other server instances in the cluster
-    pub instances: Vec<Instance>,
-}
-```
-
-#### Fields/Variants
-
-* `port: u16` - The port number on which the server will listen
-* `address: String` - The IP address to which the server will bind
-* `highlight_sql: bool` - Whether to apply syntax highlighting to SQL logs
-* `instances: Vec<Instance>` - List of other server instances in the cluster
-
-### struct Instance
-
-```rust
-pub struct Instance {
-    /// The port number on which the instance is listening
-    pub port: u16,
-    
-    /// The hostname or IP address of the instance
-    pub address: String,
-}
-```
-
-#### Fields/Variants
-
-* `port: u16` - The port number on which the instance is listening
-* `address: String` - The hostname or IP address of the instance
-
-### enum ConfigError
-
-```rust
-pub enum ConfigError {
-    /// Indicates that the configuration file could not be found
-    FileNotFound,
-    
-    /// Indicates that writing to the configuration file failed
-    FailedToWrite,
-    
-    /// Indicates that parsing the configuration file content failed
-    ParseError,
-}
-```
-
-#### Fields/Variants
-
-* `FileNotFound` - Indicates that the configuration file could not be found
-* `FailedToWrite` - Indicates that writing to the configuration file failed
-* `ParseError` - Indicates that parsing the configuration file content failed
 
 ### fn read
 
@@ -87,7 +21,6 @@ configuration file with default values and returns those defaults.
 # Returns
 
 * `Ok(ServerConfig)` - Successfully loaded or created configuration
-
 * `Err(ConfigError)` - Failed to parse existing configuration
 
 # Error Handling
@@ -97,6 +30,21 @@ configuration file with default values and returns those defaults.
 
 ```rust
     pub fn read() -> Result<Self, ConfigError> {
+        let config_path = "config.json";
+        let config_content = match std::fs::read_to_string(config_path) {
+            Ok(content) => content,
+            Err(_) => {
+                // If file doesn't exist, create a default configuration
+                Self::write_default().expect("Failed to write default config");
+                return Ok(ServerConfig::default());
+            }
+        };
+        
+        // Parse the configuration from JSON
+        let config: ServerConfig = match serde_json::from_str(&config_content) {
+            Ok(config) => config,
+            Err(_) => return Err(ConfigError::ParseError),
+        };
     // ... implementation
 }
 ```
@@ -112,7 +60,6 @@ across server restarts.
 # Returns
 
 * `Ok(())` - Successfully wrote configuration to file
-
 * `Err(ConfigError)` - Failed to serialize or write configuration
 
 # Error Handling
@@ -122,8 +69,20 @@ across server restarts.
 
 ```rust
     pub fn write(&self) -> Result<(), ConfigError> {
-    // ... implementation
-}
+        let config_path = "config.json";
+        
+        // Serialize the configuration to pretty-printed JSON
+        let config_content = match serde_json::to_string_pretty(&self) {
+            Ok(content) => content,
+            Err(_) => return Err(ConfigError::ParseError),
+        };
+        
+        // Write the JSON to the configuration file
+        match std::fs::write(config_path, config_content) {
+            Ok(_) => Ok(()),
+            Err(_) => Err(ConfigError::FailedToWrite),
+        }
+    }
 ```
 
 ### fn write_default
@@ -137,12 +96,12 @@ when no configuration file exists yet.
 # Returns
 
 * `Ok(())` - Successfully wrote default configuration to file
-
 * `Err(ConfigError)` - Failed to write default configuration
 
 ```rust
     pub fn write_default() -> Result<(), ConfigError> {
-    // ... implementation
-}
+        let config = ServerConfig::default();
+        config.write()
+    }
 ```
 
