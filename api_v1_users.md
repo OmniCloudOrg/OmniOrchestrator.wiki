@@ -9,23 +9,3 @@ Path: `src/api/v1/users.rs`
 
 ## Public Items
 
-## All Public Items
-
-### async fn handle_create_user
-
-```rust
-pub async fn handle_create_user(pool: &State<Pool>, data: String) -> Custom<String> {
-    let data = match serde_json::from_str::<serde_json::Value>(&data) {
-    // ... implementation
-}
-```
-
-### async fn handle_login
-
-```rust
-pub async fn handle_login(pool: &State<Pool>, data: String) -> Custom<String> {
-    let data = match serde_json::from_str::<serde_json::Value>(&data) {
-    // ... implementation
-}
-```
-

@@ -17,12 +17,3 @@ Discovers and connects to peer nodes in the cluster# Arguments* `config` - Serve
         let client = Client::new();
 ```
 
-## All Public Items
-
-### async fn discover_peers
-
-```rust
-    pub async fn discover_peers(&self, config: &ServerConfig, my_port: u16) -> Result<()> {
-        let client = Client::new();
-```
-

@@ -9,17 +9,3 @@ Path: `src/db/v1/mod.rs`
 
 ## Public Items
 
-## All Public Items
-
-### mod queries
-
-```rust
-pub mod queries;
-```
-
-### mod tables
-
-```rust
-pub mod tables;
-```
-

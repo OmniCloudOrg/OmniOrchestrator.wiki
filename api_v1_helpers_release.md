@@ -8,18 +8,3 @@ Path: `src/api/v1/helpers/release.rs`
 
 ## Public Items
 
-## All Public Items
-
-### async fn release
-
-```rust
-pub async fn release<'a>(
-    app_id: String,
-    release_version: String,
-    content_type: &ContentType,
-    data: Data<'a>,
-) -> Result<Status, Status> {
-    // ... implementation
-}
-```
-

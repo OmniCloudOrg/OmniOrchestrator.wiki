@@ -17,12 +17,3 @@ pub fn split_sql_statements(sql: &str) -> Vec<String> {
     let mut statements = Vec::new();
 ```
 
-## All Public Items
-
-### fn split_sql_statements
-
-```rust
-pub fn split_sql_statements(sql: &str) -> Vec<String> {
-    let mut statements = Vec::new();
-```
-
