@@ -1,6 +1,4 @@
----
-
-**Documentation**
+# Documentation
 
 This documentation is auto-generated from source code comments using GitHub Actions. Last updated: <!-- TIMESTAMP -->
 
