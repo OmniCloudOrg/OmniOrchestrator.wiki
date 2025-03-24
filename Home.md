@@ -23,6 +23,8 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [api_v1_permissions](api_v1_permissions)
 * [api_v1_deployments](api_v1_deployments)
 * [api_v2_mod](api_v2_mod)
+* [types_mod](types_mod)
+* [types_volume](types_volume)
 * [leader](leader)
 * [logger](logger)
 * [db_mod](db_mod)
