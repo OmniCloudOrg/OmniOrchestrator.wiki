@@ -15,7 +15,7 @@ Path: `src/api/v1/users.rs`
 
 ```rust
 pub async fn handle_create_user(pool: &State<Pool>, data: String) -> Custom<String> {
-    let data = match serde_json::from_str::<serde_json::Value>(&data) {
+    let data = match serde_json5::from_str::<serde_json5::Value>(&data) {
     // ... function body
 }
 ```
@@ -26,7 +26,7 @@ pub async fn handle_create_user(pool: &State<Pool>, data: String) -> Custom<Stri
 
 ```rust
 pub async fn handle_login(pool: &State<Pool>, data: String) -> Custom<String> {
-    let data = match serde_json::from_str::<serde_json::Value>(&data) {
+    let data = match serde_json5::from_str::<serde_json5::Value>(&data) {
     // ... function body
 }
 ```
