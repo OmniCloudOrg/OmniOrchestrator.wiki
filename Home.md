@@ -20,6 +20,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [api_v1_helpers_mod](api_v1_helpers_mod)
 * [api_v1_helpers_release](api_v1_helpers_release)
 * [api_v1_audit_log](api_v1_audit_log)
+* [api_v1_platforms](api_v1_platforms)
 * [api_v1_permissions](api_v1_permissions)
 * [api_v1_deployments](api_v1_deployments)
 * [api_v2_mod](api_v2_mod)
