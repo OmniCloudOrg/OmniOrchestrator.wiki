@@ -13,9 +13,13 @@ Path: `src/api/v1/platforms.rs`
 #### Definition
 
 ```rust
-pub fn recieve_cloud_config(data: Json<String>) {
+pub fn recieve_cloud_config(data: Json<serde_json::Value>) -> Json<serde_json::Value> {
     println!("Received data: {:#?}", data);
-}
+    
+    Json(serde_json::json!({
+        "status": "success",
+        "message": "Configuration received successfully"
+    }))
     // ... function body
 }
 ```
