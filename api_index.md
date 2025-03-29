@@ -177,8 +177,8 @@ pub fn collect_routes(rocket: &Rocket<Build>) {
 pub fn routes_ui() -> content::RawHtml<String> {
     let routes_collection = ROUTES_COLLECTION.lock().unwrap();
     let routes = routes_collection.get_routes();
-    
-    // Start building the HTML for the table
+
+    // Collect unique versions dynamically
     // ... function definition continues
     // ... function body
 }
@@ -192,24 +192,25 @@ pub fn routes_ui() -> content::RawHtml<String> {
 pub fn routes_ui() -> content::RawHtml<String> {
     let routes_collection = ROUTES_COLLECTION.lock().unwrap();
     let routes = routes_collection.get_routes();
-    
-    // Start building the HTML for the table
-    let mut route_rows = String::new();
-    
-    // First sort the routes for better presentation
-    let mut sorted_routes = routes.clone();
-    sorted_routes.sort_by(|a, b| a.path.cmp(&b.path));
-    
-    // Create table rows
-    for route in sorted_routes {
-        // Sort methods for consistency
-        let mut methods = route.methods.clone();
-        methods.sort();
-        
-        for method in methods {
-            let method_class = method.to_lowercase();
-            // Escape angle brackets in the path to prevent HTML interpretation
-            let escaped_path = escape_html_in_path(&route.path);
+
+    // Collect unique versions dynamically
+    let mut versions: Vec<String> = routes
+        .iter()
+        .filter_map(|route| {
+            let path = &route.path;
+            if let Some(start) = path.find("/api/v") {
+                let rest = &path[start + 6..];
+                let end = rest.find('/').unwrap_or(rest.len());
+                let version = &rest[..end];
+                if version.chars().all(|c| c.is_numeric()) {
+                    Some(format!("v{}", version))
+                } else {
+                    None
+                }
+            } else {
+                None
+            }
+    // ... function definition continues
     // ... function body
 }
 ```
