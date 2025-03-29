@@ -9,6 +9,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [cluster](cluster)
 * [state](state)
 * [api_mod](api_mod)
+* [api_index](api_index)
 * [api_v1_instances](api_v1_instances)
 * [api_v1_builds](api_v1_builds)
 * [api_v1_mod](api_v1_mod)
