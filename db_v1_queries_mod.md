@@ -14,6 +14,7 @@ Path: `src/db/v1/queries/mod.rs`
 * [mod permission](#mod-permission)
 * [mod region](#mod-region)
 * [mod user](#mod-user)
+* [mod worker](#mod-worker)
 
 ## Public Items
 
@@ -95,5 +96,13 @@ pub mod region;
 
 ```rust
 pub mod user;
+```
+
+### mod worker
+
+#### Definition
+
+```rust
+pub mod worker;
 ```
 

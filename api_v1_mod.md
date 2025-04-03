@@ -15,6 +15,7 @@ Path: `src/api/v1/mod.rs`
 * [mod regions](#mod-regions)
 * [mod users](#mod-users)
 * [mod platforms](#mod-platforms)
+* [mod workers](#mod-workers)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -105,6 +106,14 @@ pub mod users;
 
 ```rust
 pub mod platforms;
+```
+
+### mod workers
+
+#### Definition
+
+```rust
+pub mod workers;
 ```
 
 ### fn routes
