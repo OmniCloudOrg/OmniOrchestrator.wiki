@@ -5,7 +5,14 @@ This wiki contains automatically generated documentation from the Rust codebase.
 ## Modules
 
 * [config_mod](config_mod)
+* [worker_autoscaler_director](worker_autoscaler_director)
+* [worker_autoscaler_worker_autoscaler](worker_autoscaler_worker_autoscaler)
 * [worker_autoscaler_mod](worker_autoscaler_mod)
+* [worker_autoscaler_node_types](worker_autoscaler_node_types)
+* [worker_autoscaler_policy](worker_autoscaler_policy)
+* [worker_autoscaler_metrics](worker_autoscaler_metrics)
+* [worker_autoscaler_vm](worker_autoscaler_vm)
+* [worker_autoscaler_error](worker_autoscaler_error)
 * [main](main)
 * [cluster](cluster)
 * [state](state)
