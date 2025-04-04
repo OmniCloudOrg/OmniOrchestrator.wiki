@@ -14,8 +14,8 @@ Path: `src/db/v1/tables.rs`
 * [struct Deployment](#struct-Deployment)
 * [struct Instance](#struct-Instance)
 * [struct AuditLog](#struct-AuditLog)
-* [struct Worker](#struct-Worker)
 * [enum WorkerStatus](#enum-WorkerStatus)
+* [struct Worker](#struct-Worker)
 
 ## Public Items
 
@@ -208,6 +208,22 @@ pub struct AuditLog {
 }
 ```
 
+### enum WorkerStatus
+
+#### Definition
+
+```rust
+pub enum WorkerStatus {
+    Active,
+    Provisioning,
+    Maintenance,
+    PoweredOff,
+    Unreachable,
+    Degraded,
+    Decommissioning,
+}
+```
+
 ### struct Worker
 
 #### Definition
@@ -219,8 +235,7 @@ pub struct Worker {
     pub name: String,
     pub provider_id: Option<String>,
     pub instance_type: Option<String>,
-    #[serde(default = "default_status")]
-    pub status: WorkerStatus,
+    pub status: String,
     pub cpu_total: f64,
     pub cpu_available: f64,
     #[serde(default)]
@@ -241,28 +256,11 @@ pub struct Worker {
     pub ssh_port: i32,
     pub ssh_user: Option<String>,
     pub ssh_key: Option<String>,
-    pub labels: Option<Value>,
-    pub taints: Option<Value>,
-    pub annotations: Option<Value>,
+    pub labels: Option<Json<serde_json::Value>>,
+    pub taints: Option<Json<serde_json::Value>>,
+    pub annotations: Option<Json<serde_json::Value>>,
     pub last_heartbeat: Option<DateTime<Utc>>,
     pub created_at: Option<DateTime<Utc>>,
     pub updated_at: Option<DateTime<Utc>>,
-}
-```
-
-### enum WorkerStatus
-
-#### Definition
-
-```rust
-pub enum WorkerStatus {
-    Active,
-    Provisioning,
-    Maintenance,
-    PoweredOff,
-    Unreachable,
-    Degraded,
-    Decommissioning,
-}
 ```
 

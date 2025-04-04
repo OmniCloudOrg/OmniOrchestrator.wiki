@@ -5,6 +5,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 ## Modules
 
 * [config_mod](config_mod)
+* [worker_autoscaler_mod](worker_autoscaler_mod)
 * [main](main)
 * [cluster](cluster)
 * [state](state)

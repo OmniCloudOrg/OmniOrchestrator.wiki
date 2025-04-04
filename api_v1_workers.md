@@ -18,6 +18,7 @@ This module provides a REST API for managing workers, including:
 ## Table of Contents
 
 * [async fn list_workers](#async-fn-list_workers)
+* [async fn get_worker_by_id](#async-fn-get_worker_by_id)
 
 ## Public Items
 
@@ -33,6 +34,16 @@ pub async fn list_workers(
 ) -> Result<Json<Vec<Worker>>, Status> {
     let workers = db::worker::list_workers(pool, page, per_page).await.map_err(|_| Status::InternalServerError)?;
     Ok(Json(workers))
+}
+
+/// Get a worker by its ID.
+#[get("/workers/<worker_id>")]
+pub async fn get_worker_by_id(
+    worker_id: i64,
+    pool: &State<sqlx::Pool<MySql>>,
+) -> Result<Json<Worker>, Status> {
+    let worker = db::worker::get_worker_by_id(pool, worker_id).await.map_err(|_| Status::NotFound)?;
+    Ok(Json(worker))
     // ... function body
 }
 ```
@@ -40,4 +51,23 @@ pub async fn list_workers(
 #### Documentation
 
 List all workers with pagination support.
+
+### async fn get_worker_by_id
+
+#### Definition
+
+```rust
+pub async fn get_worker_by_id(
+    worker_id: i64,
+    pool: &State<sqlx::Pool<MySql>>,
+) -> Result<Json<Worker>, Status> {
+    let worker = db::worker::get_worker_by_id(pool, worker_id).await.map_err(|_| Status::NotFound)?;
+    Ok(Json(worker))
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get a worker by its ID.
 
