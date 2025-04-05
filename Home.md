@@ -53,7 +53,6 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [api_v1_deployments](api_v1_deployments)
 * [api_v2_mod](api_v2_mod)
 * [leader](leader)
-* [logger](logger)
 * [db_mod](db_mod)
 * [db_v1_tables](db_v1_tables)
 * [db_v1_mod](db_v1_mod)
