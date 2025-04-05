@@ -11,7 +11,7 @@ Path: `src/app_autoscaler/app_autoscaler.rs`
 * [fn set_app_template](#fn-set_app_template)
 * [fn set_preferred_node_type](#fn-set_preferred_node_type)
 * [async fn discover_nodes](#async-fn-discover_nodes)
-* [async fn discover_instances](#async-fn-discover_instances)
+* [async fn discover_app_instances](#async-fn-discover_app_instances)
 * [async fn scale_up](#async-fn-scale_up)
 * [async fn scale_down](#async-fn-scale_down)
 * [fn get_scaling_history](#fn-get_scaling_history)
@@ -160,12 +160,12 @@ Queries all registered agents to discover available nodes.  Updates the internal
 ##### Returns
 
 * `Result<(), AutoscalerError>` - Success or error if discovery fails
-### async fn discover_instances
+### async fn discover_app_instances
 
 #### Definition
 
 ```rust
-    pub async fn discover_instances(&mut self) -> Result<(), AutoscalerError> {
+    pub async fn discover_app_instances(&mut self) -> Result<(), AutoscalerError> {
         info!("Discovering app instances from all agents");
 ```
 
