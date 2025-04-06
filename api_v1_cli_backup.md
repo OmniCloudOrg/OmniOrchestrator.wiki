@@ -5,6 +5,8 @@ Path: `src/api/v1/cli/backup.rs`
 ## Table of Contents
 
 * [async fn list_backups](#async-fn-list_backups)
+* [async fn list_backups_by_app_id](#async-fn-list_backups_by_app_id)
+* [async fn get_backup](#async-fn-get_backup)
 
 ## Public Items
 
@@ -13,15 +15,28 @@ Path: `src/api/v1/cli/backup.rs`
 #### Definition
 
 ```rust
-pub async fn list_backups(pool: &State<sqlx::Pool<MySql>>, app_id: &str, page: Option<i64>, page_size: Option<i64>) -> Json<Vec<Backup>> {
-    let app_id = app_id.parse::<i64>().unwrap_or(0);
+pub async fn list_backups(pool: &State<sqlx::Pool<MySql>>, page: Option<i64>, page_size: Option<i64>) -> Json<Vec<Backup>> {
     let page = page.unwrap_or(1);
     let page_size = page_size.unwrap_or(10);
-    let backups = db::backup::list_backups_paginated(pool, app_id, page, page_size).await.unwrap_or_else(|_| vec![]);
+    let backups = db::backup::list_backups_paginated(pool, page, page_size).await.unwrap_or_else(|_| vec![]);
 
     Json(backups)
 }
 
+/// List backups by app_id
+#[get("/apps/<app_id>/backups?<page>&<page_size>")]
+pub async fn list_backups_by_app_id(pool: &State<sqlx::Pool<MySql>>, app_id: &str, page: Option<i64>, page_size: Option<i64>) -> Json<Vec<Backup>> {
+    let app_id = app_id.parse::<i64>().unwrap_or(0);
+    let page = page.unwrap_or(1);
+    let page_size = page_size.unwrap_or(10);
+    let backups = db::backup::list_backups_by_app_id(pool, app_id, page, page_size).await.unwrap_or_else(|_| vec![]);
+
+    Json(backups)
+}
+
+/// Get a backup by ID
+#[get("/backups/<backup_id>")]
+    // ... function definition continues
     // ... function body
 }
 ```
@@ -29,4 +44,51 @@ pub async fn list_backups(pool: &State<sqlx::Pool<MySql>>, app_id: &str, page: O
 #### Documentation
 
 List all backups
+
+### async fn list_backups_by_app_id
+
+#### Definition
+
+```rust
+pub async fn list_backups_by_app_id(pool: &State<sqlx::Pool<MySql>>, app_id: &str, page: Option<i64>, page_size: Option<i64>) -> Json<Vec<Backup>> {
+    let app_id = app_id.parse::<i64>().unwrap_or(0);
+    let page = page.unwrap_or(1);
+    let page_size = page_size.unwrap_or(10);
+    let backups = db::backup::list_backups_by_app_id(pool, app_id, page, page_size).await.unwrap_or_else(|_| vec![]);
+
+    Json(backups)
+}
+
+/// Get a backup by ID
+#[get("/backups/<backup_id>")]
+pub async fn get_backup(pool: &State<sqlx::Pool<MySql>>, backup_id: &str) -> Json<Option<Backup>> {
+    let backup_id = backup_id.parse::<i64>().unwrap_or(0);
+    let backup = db::backup::get_backup_by_id(pool, backup_id).await.unwrap_or(None);
+
+    Json(backup)
+    // ... function body
+}
+```
+
+#### Documentation
+
+List backups by app_id
+
+### async fn get_backup
+
+#### Definition
+
+```rust
+pub async fn get_backup(pool: &State<sqlx::Pool<MySql>>, backup_id: &str) -> Json<Option<Backup>> {
+    let backup_id = backup_id.parse::<i64>().unwrap_or(0);
+    let backup = db::backup::get_backup_by_id(pool, backup_id).await.unwrap_or(None);
+
+    Json(backup)
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get a backup by ID
 
