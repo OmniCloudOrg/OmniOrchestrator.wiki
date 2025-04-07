@@ -20,22 +20,22 @@ pub async fn list_backups_paginated(
     page: i64,
     page_size: i64,
 ) -> Result<Vec<Backup>, sqlx::Error> {
-    let backups = sqlx::query_as::<_, Backup>(
-        "SELECT * FROM backups LIMIT ? OFFSET ?",
+    tracing::info!(
+        page = page,
+        page_size = page_size,
+        "Fetching paginated backups"
+    );
+    
+    // Add simple plain text logs
+    tracing::info!("About to execute SQL query");
+    
+    // Use match to explicitly handle success vs error
+    match sqlx::query_as::<_, Backup>(
+        "SELECT * FROM backups LIMIT ? OFFSET ?"
     )
     .bind(page_size)
     .bind((page - 1) * page_size)
     .fetch_all(&**pool)
-    .await?;
-    println!("Found {} backups", backups.len());
-    println!("Returning {} backups", backups.len());
-
-    Ok(backups)
-}
-
-/// Paginated backups list by app_id
-pub async fn list_backups_by_app_id(
-    pool: &State<sqlx::Pool<MySql>>,
     // ... function definition continues
     // ... function body
 }
@@ -98,6 +98,12 @@ pub async fn get_backup_by_id(
     println!("Found backup: {:?}", backup);
 
     Ok(backup)
+}
+
+// Create a new backup
+// This function creates a new app backup in the database
+//
+
     // ... function body
 }
 ```
