@@ -7,6 +7,7 @@ Path: `src/api/v1/cli/backup.rs`
 * [async fn list_backups](#async-fn-list_backups)
 * [async fn list_backups_by_app_id](#async-fn-list_backups_by_app_id)
 * [async fn get_backup](#async-fn-get_backup)
+* [async fn create_backup](#async-fn-create_backup)
 
 ## Public Items
 
@@ -66,6 +67,12 @@ pub async fn get_backup(pool: &State<sqlx::Pool<MySql>>, backup_id: &str) -> Jso
     let backup = db::backup::get_backup_by_id(pool, backup_id).await.unwrap_or(None);
 
     Json(backup)
+}
+
+/// Create a new backup
+#[post("/backups", format = "json", data = "<new_backup>")]
+pub async fn create_backup(
+    // ... function definition continues
     // ... function body
 }
 ```
@@ -84,6 +91,23 @@ pub async fn get_backup(pool: &State<sqlx::Pool<MySql>>, backup_id: &str) -> Jso
     let backup = db::backup::get_backup_by_id(pool, backup_id).await.unwrap_or(None);
 
     Json(backup)
+}
+
+/// Create a new backup
+#[post("/backups", format = "json", data = "<new_backup>")]
+pub async fn create_backup(
+    pool: &State<sqlx::Pool<MySql>>,
+    new_backup: Json<Backup>,
+) -> Result<Json<Backup>, rocket::http::Status> {
+    let mut backup = Backup::new(); // Create a new instance of Backup to ensure defaults are set
+
+    let metadata = new_backup.0.metadata.clone().unwrap_or_default();
+    backup.update_metadata(metadata); // Update the metadata with provided or default value
+    match db::backup::create_backup(pool, &backup).await {
+        Ok(inserted_backup) => Ok(Json(inserted_backup)),
+        Err(_) => {
+            // Return a 500 Internal Server Error if the database operation fails
+    // ... function definition continues
     // ... function body
 }
 ```
@@ -91,4 +115,32 @@ pub async fn get_backup(pool: &State<sqlx::Pool<MySql>>, backup_id: &str) -> Jso
 #### Documentation
 
 Get a backup by ID
+
+### async fn create_backup
+
+#### Definition
+
+```rust
+pub async fn create_backup(
+    pool: &State<sqlx::Pool<MySql>>,
+    new_backup: Json<Backup>,
+) -> Result<Json<Backup>, rocket::http::Status> {
+    let mut backup = Backup::new(); // Create a new instance of Backup to ensure defaults are set
+
+    let metadata = new_backup.0.metadata.clone().unwrap_or_default();
+    backup.update_metadata(metadata); // Update the metadata with provided or default value
+    match db::backup::create_backup(pool, &backup).await {
+        Ok(inserted_backup) => Ok(Json(inserted_backup)),
+        Err(_) => {
+            // Return a 500 Internal Server Error if the database operation fails
+            Err(rocket::http::Status::InternalServerError)
+        }
+    }
+    // ... function body
+}
+```
+
+#### Documentation
+
+Create a new backup
 
