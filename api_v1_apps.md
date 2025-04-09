@@ -153,10 +153,10 @@ Request data for updating an existing application.
 
 ```rust
 pub async fn list_apps(
-    page: i64,
-    per_page: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
     pool: &State<sqlx::Pool<MySql>>,
-) -> Json<Vec<App>> {
+) -> Result<Json<Vec<App>>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -167,14 +167,14 @@ List all applications with pagination support.
 
 ##### Arguments
 
-* `page` - Page number for pagination
-* `per_page` - Number of items per page
+* `page` - Required page number for pagination
+* `per_page` - Required number of items per page
 * `pool` - Database connection pool
  
 
 ##### Returns
 
- A JSON array of applications
+ A JSON array of applications or an error if pagination parameters are missing
 
 ### async fn get_app
 
