@@ -24,6 +24,7 @@ This module provides a REST API for managing applications, including:
 * [struct CreateAppRequest](#struct-CreateAppRequest)
 * [struct UpdateAppRequest](#struct-UpdateAppRequest)
 * [async fn list_apps](#async-fn-list_apps)
+* [async fn count_apps](#async-fn-count_apps)
 * [async fn get_app](#async-fn-get_app)
 * [async fn create_app](#async-fn-create_app)
 * [async fn update_app](#async-fn-update_app)
@@ -175,6 +176,19 @@ List all applications with pagination support.
 ##### Returns
 
  A JSON array of applications or an error if pagination parameters are missing
+
+### async fn count_apps
+
+#### Definition
+
+```rust
+pub async fn count_apps(pool: &State<sqlx::Pool<MySql>>) -> Json<i64> {
+    let count = db::app::count_apps(pool).await.unwrap();
+```
+
+#### Documentation
+
+Count the total number of applications.
 
 ### async fn get_app
 

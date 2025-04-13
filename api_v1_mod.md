@@ -134,6 +134,7 @@ pub fn routes() -> Vec<rocket::Route> {
     routes![
         // apps
         get_app,
+        count_apps,
         list_apps,
         create_app,
         release,
@@ -150,7 +151,6 @@ pub fn routes() -> Vec<rocket::Route> {
         deploy_permissions,
         // users
         handle_create_user,
-        handle_login,
     // ... function definition continues
     // ... function body
 }

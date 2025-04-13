@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/app.rs`
 ## Table of Contents
 
 * [async fn list_apps](#async-fn-list_apps)
+* [async fn count_apps](#async-fn-count_apps)
 * [async fn get_app_by_id](#async-fn-get_app_by_id)
 * [async fn get_apps_by_org](#async-fn-get_apps_by_org)
 * [async fn create_app](#async-fn-create_app)
@@ -43,6 +44,22 @@ Retrieves a paginated list of applications from the database.  This function fet
 ##### Examples
 
  ``` let apps = list_apps(&pool, 0, 10).await?; // Get first 10 apps ```
+
+### async fn count_apps
+
+#### Definition
+
+```rust
+pub async fn count_apps(pool: &Pool<MySql>) -> anyhow::Result<i64> {
+    let count = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM apps")
+        .fetch_one(pool)
+        .await
+        .context("Failed to count apps")?;
+```
+
+#### Documentation
+
+Counts the total number of applications in the database.  This function retrieves the total count of applications, which can be useful for pagination or reporting purposes.
 
 ### async fn get_app_by_id
 
