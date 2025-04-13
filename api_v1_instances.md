@@ -5,6 +5,7 @@ Path: `src/api/v1/instances.rs`
 ## Table of Contents
 
 * [async fn list_instances](#async-fn-list_instances)
+* [async fn count_instances](#async-fn-count_instances)
 * [async fn get_instance](#async-fn-get_instance)
 
 ## Public Items
@@ -17,6 +18,19 @@ Path: `src/api/v1/instances.rs`
 pub async fn list_instances(pool: &State<sqlx::Pool<MySql>>, app_id: i64) -> Json<Vec<Instance>> {
     let instances = db::instance::list_instances(pool, app_id).await.unwrap();
 ```
+
+### async fn count_instances
+
+#### Definition
+
+```rust
+pub async fn count_instances(pool: &State<sqlx::Pool<MySql>>) -> Json<i64> {
+    let count = db::instance::count_instances(pool).await.unwrap();
+```
+
+#### Documentation
+
+Count all instances across all applications
 
 ### async fn get_instance
 

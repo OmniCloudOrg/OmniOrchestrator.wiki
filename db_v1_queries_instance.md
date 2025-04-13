@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/instance.rs`
 ## Table of Contents
 
 * [async fn list_instances](#async-fn-list_instances)
+* [async fn count_instances](#async-fn-count_instances)
 * [async fn get_instance_by_id](#async-fn-get_instance_by_id)
 * [async fn create_instance](#async-fn-create_instance)
 * [async fn update_instance_status](#async-fn-update_instance_status)
@@ -49,6 +50,22 @@ Retrieves all instances for a specific application.  This function fetches all i
 ##### Use Cases
 
  Common use cases include: - Displaying all instances in an application dashboard - Monitoring resource usage across an application - Auditing instance allocation and lifecycle
+
+### async fn count_instances
+
+#### Definition
+
+```rust
+pub async fn count_instances(pool: &Pool<MySql>) -> anyhow::Result<i64> {
+    let count = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM instances")
+        .fetch_one(pool)
+        .await
+        .context("Failed to count instances")?;
+```
+
+#### Documentation
+
+Counts the total number of instances across all applications.  This function returns the total count of instances in the database. It's useful for monitoring overall resource allocation and usage.
 
 ### async fn get_instance_by_id
 
