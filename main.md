@@ -4,9 +4,18 @@ Path: `src/main.rs`
 
 ## Table of Contents
 
+* [struct CORS](#struct-CORS)
 * [async fn discover_peers](#async-fn-discover_peers)
 
 ## Public Items
+
+### struct CORS
+
+#### Definition
+
+```rust
+pub struct CORS;
+```
 
 ### async fn discover_peers
 

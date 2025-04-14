@@ -8,6 +8,7 @@ Path: `src/db/v1/tables.rs`
 * [struct App](#struct-App)
 * [struct Org](#struct-Org)
 * [struct Region](#struct-Region)
+* [struct ProviderRegion](#struct-ProviderRegion)
 * [struct Role](#struct-Role)
 * [struct Permission](#struct-Permission)
 * [struct Build](#struct-Build)
@@ -79,11 +80,27 @@ pub struct Org {
 pub struct Region {
     pub id: i64,
     pub name: String,
-    pub provider: String, // enum in DB: 'kubernetes' or 'custom'
-    pub status: String,   // enum in DB: 'active', 'maintenance', 'offline'
+    pub provider: i64, // enum in DB: 'kubernetes' or 'custom'
     pub created_at: DateTime<Utc>,
 }
 ```
+
+### struct ProviderRegion
+
+#### Definition
+
+```rust
+pub struct ProviderRegion {
+    #[sqlx(flatten)]
+    region: Region,
+    provider_name: String,
+    binding_status: String,
+}
+```
+
+#### Documentation
+
+List provider-regions.  This function fetches all regions from the database, paired with their providers and their binding table data.
 
 ### struct Role
 

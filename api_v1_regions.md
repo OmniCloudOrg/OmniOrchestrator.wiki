@@ -7,6 +7,7 @@ Path: `src/api/v1/regions.rs`
 * [struct CreateRegionRequest](#struct-CreateRegionRequest)
 * [struct UpdateRegionRequest](#struct-UpdateRegionRequest)
 * [async fn list_regions](#async-fn-list_regions)
+* [async fn list_provider_regions](#async-fn-list_provider_regions)
 
 ## Public Items
 
@@ -60,6 +61,18 @@ pub async fn list_regions(
     page: Option<i64>,
     per_page: Option<i64>,
 ) -> Json<Vec<Region>> {
+    // ... function body
+}
+```
+
+### async fn list_provider_regions
+
+#### Definition
+
+```rust
+pub async fn list_provider_regions(
+    pool: &State<sqlx::Pool<MySql>>,
+) -> Json<Vec<ProviderRegion>> {
     // ... function body
 }
 ```

@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/region.rs`
 ## Table of Contents
 
 * [async fn list_regions](#async-fn-list_regions)
+* [async fn list_provider_regions](#async-fn-list_provider_regions)
 * [async fn get_region_by_id](#async-fn-get_region_by_id)
 * [async fn create_region](#async-fn-create_region)
 * [async fn update_region_status](#async-fn-update_region_status)
@@ -51,6 +52,18 @@ Retrieves a paginated list of deployment regions.  This function fetches regions
 ##### Pagination
 
  When both `limit` and `offset` are provided, standard SQL pagination is applied. If only `limit` is provided, just the first N records are returned. If neither is provided, all regions are returned (with a safety limit of 100).
+
+### async fn list_provider_regions
+
+#### Definition
+
+```rust
+pub async fn list_provider_regions(
+    pool: &Pool<MySql>,
+) -> anyhow::Result<Vec<ProviderRegion>> {
+    // ... function body
+}
+```
 
 ### async fn get_region_by_id
 
