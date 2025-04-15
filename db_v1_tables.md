@@ -12,6 +12,7 @@ Path: `src/db/v1/tables.rs`
 * [struct Role](#struct-Role)
 * [struct Permission](#struct-Permission)
 * [struct Build](#struct-Build)
+* [struct Metric](#struct-Metric)
 * [struct Deployment](#struct-Deployment)
 * [struct Instance](#struct-Instance)
 * [struct AuditLog](#struct-AuditLog)
@@ -158,6 +159,21 @@ pub struct Build {
     pub completed_at: Option<DateTime<Utc>>,
     pub build_duration: Option<i32>, // in seconds
     pub created_at: DateTime<Utc>,
+}
+```
+
+### struct Metric
+
+#### Definition
+
+```rust
+pub struct Metric {
+    pub id: i64,
+    pub instance_id: Option<i64>,
+    pub metric_name: String,
+    pub metric_value: f64,
+    pub labels: Option<JsonValue>,
+    pub timestamp: Option<NaiveDateTime>,
 }
 ```
 

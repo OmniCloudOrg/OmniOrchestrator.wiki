@@ -17,6 +17,7 @@ Path: `src/api/v1/mod.rs`
 * [mod platforms](#mod-platforms)
 * [mod workers](#mod-workers)
 * [mod control](#mod-control)
+* [mod metrics](#mod-metrics)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -123,6 +124,14 @@ pub mod workers;
 
 ```rust
 pub mod control;
+```
+
+### mod metrics
+
+#### Definition
+
+```rust
+pub mod metrics;
 ```
 
 ### fn routes

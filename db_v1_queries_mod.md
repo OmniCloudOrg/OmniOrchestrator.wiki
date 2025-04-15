@@ -16,6 +16,7 @@ Path: `src/db/v1/queries/mod.rs`
 * [mod user](#mod-user)
 * [mod worker](#mod-worker)
 * [mod backup](#mod-backup)
+* [mod metrics](#mod-metrics)
 
 ## Public Items
 
@@ -113,5 +114,13 @@ pub mod worker;
 
 ```rust
 pub mod backup;
+```
+
+### mod metrics
+
+#### Definition
+
+```rust
+pub mod metrics;
 ```
 
