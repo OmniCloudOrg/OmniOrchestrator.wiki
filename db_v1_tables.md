@@ -6,10 +6,11 @@ Path: `src/db/v1/tables.rs`
 
 * [struct User](#struct-User)
 * [struct App](#struct-App)
+* [struct AppWithInstanceCount](#struct-AppWithInstanceCount)
+* [struct AppWithInstances](#struct-AppWithInstances)
 * [struct Org](#struct-Org)
 * [struct Region](#struct-Region)
 * [struct ProviderRegion](#struct-ProviderRegion)
-* [struct AppWithInstanceCount](#struct-AppWithInstanceCount)
 * [struct Role](#struct-Role)
 * [struct Permission](#struct-Permission)
 * [struct Build](#struct-Build)
@@ -61,6 +62,30 @@ pub struct App {
 }
 ```
 
+### struct AppWithInstanceCount
+
+#### Definition
+
+```rust
+pub struct AppWithInstanceCount {
+    #[serde(flatten)]
+    app_data: App,
+    instance_count: i64,
+}
+```
+
+### struct AppWithInstances
+
+#### Definition
+
+```rust
+pub struct AppWithInstances {
+    #[serde(flatten)]
+    pub app: App,
+    pub instances: Vec<Instance>,
+}
+```
+
 ### struct Org
 
 #### Definition
@@ -103,18 +128,6 @@ pub struct ProviderRegion {
 #### Documentation
 
 List provider-regions.  This function fetches all regions from the database, paired with their providers and their binding table data.
-
-### struct AppWithInstanceCount
-
-#### Definition
-
-```rust
-pub struct AppWithInstanceCount {
-    #[serde(flatten)]
-    app_data: App,
-    instance_count: i64,
-}
-```
 
 ### struct Role
 

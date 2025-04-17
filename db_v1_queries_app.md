@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/app.rs`
 ## Table of Contents
 
 * [async fn list_apps](#async-fn-list_apps)
+* [async fn get_app_with_instances](#async-fn-get_app_with_instances)
 * [async fn count_apps](#async-fn-count_apps)
 * [async fn get_app_by_id](#async-fn-get_app_by_id)
 * [async fn get_apps_by_org](#async-fn-get_apps_by_org)
@@ -45,6 +46,36 @@ Retrieves a paginated list of applications from the database.  This function fet
 
  ``` let apps = list_apps(&pool, 0, 10).await?; // Get first 10 apps ```
 
+### async fn get_app_with_instances
+
+#### Definition
+
+```rust
+pub async fn get_app_with_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<AppWithInstances> {
+    // First fetch the app data
+    let app = sqlx::query_as::<_, App>(
+        "SELECT * FROM apps WHERE id = ?",
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to fetch app")?;
+```
+
+#### Documentation
+
+Retrieves a specific application along with its associated instances.  This function fetches an application by its ID and also retrieves all instances associated with that application. The results are combined into a single structure for easier access. 
+
+##### Arguments
+
+* `pool` - Database connection pool for executing the query
+* `app_id` - Unique identifier of the application to retrieve
+ 
+
+##### Returns
+
+* `Ok(AppWithInstances)` - Successfully retrieved application and its instances
+* `Err(anyhow::Error)` - Failed to fetch application or instances, with context
 ### async fn count_apps
 
 #### Definition

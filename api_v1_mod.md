@@ -153,13 +153,13 @@ pub fn routes() -> Vec<rocket::Route> {
         stop_app,
         get_app_stats,
         update_app,
+        get_app_with_instances,
         // instances
         list_instances,
         count_instances,
         get_instance,
         // deploy
         deploy_permissions,
-        // users
     // ... function definition continues
     // ... function body
 }
