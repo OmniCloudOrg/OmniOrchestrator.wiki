@@ -20,8 +20,8 @@ Path: `src/db/v1/queries/app.rs`
 #### Definition
 
 ```rust
-pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<App>> {
-    println!("Attempting to fetch apps from database...");
+pub async fn list_apps(pool: &Pool<MySql>, page: i64, per_page: i64) -> anyhow::Result<Vec<AppWithInstanceCount>> {
+    println!("Attempting to fetch apps with instance counts from database...");
 ```
 
 #### Documentation

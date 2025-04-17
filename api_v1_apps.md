@@ -157,7 +157,7 @@ pub async fn list_apps(
     page: Option<i64>,
     per_page: Option<i64>,
     pool: &State<sqlx::Pool<MySql>>,
-) -> Result<Json<Vec<App>>, (Status, Json<Value>)> {
+) -> Result<Json<Vec<AppWithInstanceCount>>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
