@@ -5,6 +5,7 @@ Path: `src/api/v1/mod.rs`
 ## Table of Contents
 
 * [mod apps](#mod-apps)
+* [mod alerts](#mod-alerts)
 * [mod audit_log](#mod-audit_log)
 * [mod builds](#mod-builds)
 * [mod deploy](#mod-deploy)
@@ -28,6 +29,14 @@ Path: `src/api/v1/mod.rs`
 
 ```rust
 pub mod apps;
+```
+
+### mod alerts
+
+#### Definition
+
+```rust
+pub mod alerts;
 ```
 
 ### mod audit_log
@@ -154,12 +163,12 @@ pub fn routes() -> Vec<rocket::Route> {
         get_app_stats,
         update_app,
         get_app_with_instances,
+        // alerts
+        list_alerts,
         // instances
         list_instances,
         count_instances,
         get_instance,
-        // deploy
-        deploy_permissions,
     // ... function definition continues
     // ... function body
 }

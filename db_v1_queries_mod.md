@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/mod.rs`
 ## Table of Contents
 
 * [mod app](#mod-app)
+* [mod alert](#mod-alert)
 * [mod audit_log](#mod-audit_log)
 * [mod build](#mod-build)
 * [mod deployment](#mod-deployment)
@@ -26,6 +27,14 @@ Path: `src/db/v1/queries/mod.rs`
 
 ```rust
 pub mod app;
+```
+
+### mod alert
+
+#### Definition
+
+```rust
+pub mod alert;
 ```
 
 ### mod audit_log
