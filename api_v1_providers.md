@@ -14,6 +14,7 @@ The resulting database table is read at runtime by the various directories to de
 ## Table of Contents
 
 * [async fn list_providers](#async-fn-list_providers)
+* [async fn get_provider_audit_logs_paginated](#async-fn-get_provider_audit_logs_paginated)
 
 ## Public Items
 
@@ -43,4 +44,23 @@ List all providers in the system with pagination support.
 ##### Returns
 
 A JSON response containing the list of providers and pagination information.
+
+### async fn get_provider_audit_logs_paginated
+
+#### Definition
+
+```rust
+pub async fn get_provider_audit_logs_paginated(
+    provider_id: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
+    pool: &rocket::State<sqlx::Pool<sqlx::MySql>>,
+) -> Result<Json<Value>, Status> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves a pagnated list of audit logs for a specific provider.
 

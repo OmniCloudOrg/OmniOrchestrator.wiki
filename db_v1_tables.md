@@ -11,6 +11,7 @@ Path: `src/db/v1/tables.rs`
 * [struct Org](#struct-Org)
 * [struct Region](#struct-Region)
 * [struct Provider](#struct-Provider)
+* [struct ProviderAuditLog](#struct-ProviderAuditLog)
 * [struct ProviderRegion](#struct-ProviderRegion)
 * [struct Role](#struct-Role)
 * [struct Permission](#struct-Permission)
@@ -131,6 +132,21 @@ pub struct Provider {
     pub display_name: String,
     pub provider_type: String, // enum in DB: 'kubernetes' or 'custom'
     pub status: String, // enum in DB: 'active', 'inactive', 'maintenance'
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+```
+
+### struct ProviderAuditLog
+
+#### Definition
+
+```rust
+pub struct ProviderAuditLog {
+    pub id: i64,
+    pub provider_id: i64,
+    pub action: String,
+    pub details: Option<String>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }

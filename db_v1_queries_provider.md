@@ -6,6 +6,8 @@ Path: `src/db/v1/queries/provider.rs`
 
 * [async fn get_providers_paginated](#async-fn-get_providers_paginated)
 * [async fn get_provider_count](#async-fn-get_provider_count)
+* [async fn get_provider_audit_logs_paginated](#async-fn-get_provider_audit_logs_paginated)
+* [async fn get_provider_audit_log_count](#async-fn-get_provider_audit_log_count)
 
 ## Public Items
 
@@ -39,4 +41,50 @@ pub async fn get_provider_count(pool: &Pool<MySql>) -> anyhow::Result<i64> {
 #### Documentation
 
 Counts the total number of providers in the database.
+
+### async fn get_provider_audit_logs_paginated
+
+#### Definition
+
+```rust
+pub async fn get_provider_audit_logs_paginated(
+    pool: &Pool<MySql>,
+    provider_id: i64,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<Vec<ProviderAuditLog>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves a pagnated list of audit logs for a specific provider. 
+
+##### Arguments
+
+* `pool` - The database connection pool.
+* `provider_id` - The ID of the provider to retrieve audit logs for.
+* `page` - The page number to retrieve.
+* `per_page` - The number of audit logs to retrieve per page.
+##### Returns
+
+A JSON response containing the list of audit logs and pagination information.
+
+### async fn get_provider_audit_log_count
+
+#### Definition
+
+```rust
+pub async fn get_provider_audit_log_count(
+    pool: &Pool<MySql>,
+    provider_id: i64,
+) -> anyhow::Result<i64> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Counts the total number of audit logs for a given provider.
 
