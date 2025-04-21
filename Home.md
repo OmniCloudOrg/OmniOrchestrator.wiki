@@ -88,6 +88,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [db_v1_tables](db_v1_tables)
 * [db_v1_mod](db_v1_mod)
 * [db_v1_queries_instance](db_v1_queries_instance)
+* [db_v1_queries_provider](db_v1_queries_provider)
 * [db_v1_queries_mod](db_v1_queries_mod)
 * [db_v1_queries_metadata](db_v1_queries_metadata)
 * [db_v1_queries_app](db_v1_queries_app)
