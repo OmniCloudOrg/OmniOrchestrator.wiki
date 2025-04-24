@@ -15,6 +15,7 @@ The resulting database table is read at runtime by the various directories to de
 
 * [async fn list_providers](#async-fn-list_providers)
 * [async fn get_provider_audit_logs_paginated](#async-fn-get_provider_audit_logs_paginated)
+* [async fn get_provider_instances](#async-fn-get_provider_instances)
 
 ## Public Items
 
@@ -63,4 +64,23 @@ pub async fn get_provider_audit_logs_paginated(
 #### Documentation
 
 Retrieves a pagnated list of audit logs for a specific provider.
+
+### async fn get_provider_instances
+
+#### Definition
+
+```rust
+pub async fn get_provider_instances(
+    provider_id: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
+    pool: &rocket::State<sqlx::Pool<sqlx::MySql>>,
+) -> Result<Json<Value>, Status> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Fetch all instances for a given provider.
 

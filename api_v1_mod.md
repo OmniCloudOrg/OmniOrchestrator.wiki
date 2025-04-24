@@ -176,8 +176,8 @@ pub fn routes() -> Vec<rocket::Route> {
         list_alerts,
         // instances
         list_instances,
+        list_instances_by_region,
         count_instances,
-        get_instance,
     // ... function definition continues
     // ... function body
 }

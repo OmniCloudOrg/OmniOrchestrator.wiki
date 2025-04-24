@@ -8,6 +8,8 @@ Path: `src/db/v1/queries/provider.rs`
 * [async fn get_provider_count](#async-fn-get_provider_count)
 * [async fn get_provider_audit_logs_paginated](#async-fn-get_provider_audit_logs_paginated)
 * [async fn get_provider_audit_log_count](#async-fn-get_provider_audit_log_count)
+* [async fn get_provider_instances](#async-fn-get_provider_instances)
+* [async fn get_provider_instance_count](#async-fn-get_provider_instance_count)
 
 ## Public Items
 
@@ -87,4 +89,40 @@ pub async fn get_provider_audit_log_count(
 #### Documentation
 
 Counts the total number of audit logs for a given provider.
+
+### async fn get_provider_instances
+
+#### Definition
+
+```rust
+pub async fn get_provider_instances(
+    pool: &Pool<MySql>,
+    provider_id: i64,
+    page: i64,
+    page_size: i64,
+) -> anyhow::Result<Vec<Instance>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Fetch all the instances a provider is responsible for via the regions table between them, with pagination
+
+### async fn get_provider_instance_count
+
+#### Definition
+
+```rust
+pub async fn get_provider_instance_count(
+    pool: &Pool<MySql>,
+    provider_id: i64,
+) -> anyhow::Result<i64> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Counts the total number of instances associated with a provider.
 

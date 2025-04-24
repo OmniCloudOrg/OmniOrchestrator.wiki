@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/instance.rs`
 ## Table of Contents
 
 * [async fn list_instances](#async-fn-list_instances)
+* [async fn list_instances_by_region](#async-fn-list_instances_by_region)
 * [async fn count_instances](#async-fn-count_instances)
 * [async fn get_instance_by_id](#async-fn-get_instance_by_id)
 * [async fn create_instance](#async-fn-create_instance)
@@ -50,6 +51,26 @@ Retrieves all instances for a specific application.  This function fetches all i
 ##### Use Cases
 
  Common use cases include: - Displaying all instances in an application dashboard - Monitoring resource usage across an application - Auditing instance allocation and lifecycle
+
+### async fn list_instances_by_region
+
+#### Definition
+
+```rust
+pub async fn list_instances_by_region(
+    pool: &Pool<MySql>,
+    region_id: i64,
+    app_id: i64,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<Vec<Instance>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+List instances by `region_id` and `app_id` paginated by `page` and `per_page` using a where clause.
 
 ### async fn count_instances
 
