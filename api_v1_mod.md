@@ -20,6 +20,7 @@ Path: `src/api/v1/mod.rs`
 * [mod control](#mod-control)
 * [mod metrics](#mod-metrics)
 * [mod providers](#mod-providers)
+* [mod storage](#mod-storage)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -150,6 +151,14 @@ pub mod metrics;
 
 ```rust
 pub mod providers;
+```
+
+### mod storage
+
+#### Definition
+
+```rust
+pub mod storage;
 ```
 
 ### fn routes
