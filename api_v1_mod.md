@@ -21,6 +21,7 @@ Path: `src/api/v1/mod.rs`
 * [mod metrics](#mod-metrics)
 * [mod providers](#mod-providers)
 * [mod storage](#mod-storage)
+* [mod notifications](#mod-notifications)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -159,6 +160,14 @@ pub mod providers;
 
 ```rust
 pub mod storage;
+```
+
+### mod notifications
+
+#### Definition
+
+```rust
+pub mod notifications;
 ```
 
 ### fn routes

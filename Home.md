@@ -98,6 +98,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [api_v1_control_logs](api_v1_control_logs)
 * [api_v1_control_up](api_v1_control_up)
 * [api_v1_control_hosts](api_v1_control_hosts)
+* [api_v1_notifications](api_v1_notifications)
 * [api_v1_helpers_release](api_v1_helpers_release)
 * [api_v1_helpers_mod](api_v1_helpers_mod)
 * [api_v1_instances](api_v1_instances)
