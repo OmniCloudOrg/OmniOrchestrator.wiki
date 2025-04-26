@@ -28,7 +28,7 @@ pub async fn list_builds(
     pool: &State<sqlx::Pool<MySql>>,
     page: Option<u32>,
     per_page: Option<u32>,
-) -> Json<Vec<Build>> {
+) -> Json<serde_json::Value> {
     // ... function body
 }
 ```

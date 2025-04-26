@@ -6,6 +6,7 @@ Path: `src/db/v1/queries/alert.rs`
 
 * [async fn get_alerts_by_app_id](#async-fn-get_alerts_by_app_id)
 * [async fn list_alerts](#async-fn-list_alerts)
+* [async fn count_alerts](#async-fn-count_alerts)
 
 ## Public Items
 
@@ -52,3 +53,18 @@ Lists all alerts in the system with pagination support.
 ##### Returns
 
 * A vector of `Alert` containing the alerts for the specified page.
+### async fn count_alerts
+
+#### Definition
+
+```rust
+pub async fn count_alerts(pool: &Pool<MySql>) -> anyhow::Result<i64> {
+    let query = sqlx::query_scalar::<_, i64>(
+        r#"SELECT COUNT(*) FROM alerts"#
+    );
+```
+
+#### Documentation
+
+Counts the total number of alerts in the system.
+

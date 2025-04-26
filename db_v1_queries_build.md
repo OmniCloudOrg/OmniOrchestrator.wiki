@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/build.rs`
 ## Table of Contents
 
 * [async fn list_builds_paginated](#async-fn-list_builds_paginated)
+* [async fn get_total_build_count](#async-fn-get_total_build_count)
 * [async fn list_builds_for_app_paginated](#async-fn-list_builds_for_app_paginated)
 * [async fn get_build_by_id](#async-fn-get_build_by_id)
 * [async fn create_build](#async-fn-create_build)
@@ -48,6 +49,22 @@ Retrieves a paginated list of all builds in the system.  This function fetches b
 ##### Pagination
 
  The function calculates the appropriate OFFSET as `page * per_page`. For example, with per_page = 10: - page 0 → entries 0-9 - page 1 → entries 10-19 - page 2 → entries 20-29
+
+### async fn get_total_build_count
+
+#### Definition
+
+```rust
+pub async fn get_total_build_count(pool: &Pool<MySql>) -> anyhow::Result<i64> {
+    let count = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM builds")
+        .fetch_one(pool)
+        .await
+        .context("Failed to fetch build count")?;
+```
+
+#### Documentation
+
+Retrieves the total number of builds in the system.
 
 ### async fn list_builds_for_app_paginated
 

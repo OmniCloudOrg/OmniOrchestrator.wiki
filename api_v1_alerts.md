@@ -25,7 +25,7 @@ pub async fn list_alerts(
     page: i64,
     per_page: i64,
     pool: &State<sqlx::MySqlPool>,
-) -> Result<Json<Vec<Alert>>, Status> {
+) -> Result<Value, Status> {
     // ... function body
 }
 ```
