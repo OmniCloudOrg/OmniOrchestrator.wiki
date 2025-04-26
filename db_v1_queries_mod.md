@@ -20,6 +20,7 @@ Path: `src/db/v1/queries/mod.rs`
 * [mod metrics](#mod-metrics)
 * [mod provider](#mod-provider)
 * [mod storage](#mod-storage)
+* [mod notification](#mod-notification)
 
 ## Public Items
 
@@ -149,5 +150,13 @@ pub mod provider;
 
 ```rust
 pub mod storage;
+```
+
+### mod notification
+
+#### Definition
+
+```rust
+pub mod notification;
 ```
 

@@ -31,11 +31,15 @@ Path: `src/db/v1/tables.rs`
 * [struct Alert](#struct-Alert)
 * [struct AlertAcknowledgment](#struct-AlertAcknowledgment)
 * [struct AlertEscalation](#struct-AlertEscalation)
+* [struct AlertWithRelatedData](#struct-AlertWithRelatedData)
+* [struct AlertWithAcknowledgments](#struct-AlertWithAcknowledgments)
 * [struct AlertHistory](#struct-AlertHistory)
 * [struct AuditLog](#struct-AuditLog)
 * [enum WorkerStatus](#enum-WorkerStatus)
 * [struct Worker](#struct-Worker)
 * [struct Notification](#struct-Notification)
+* [struct NotificationWithCount](#struct-NotificationWithCount)
+* [struct UserNotificationWithRoleNotifications](#struct-UserNotificationWithRoleNotifications)
 * [struct Backup](#struct-Backup)
 
 ## Public Items
@@ -450,7 +454,7 @@ pub struct RoleNotification {
     pub action_url: Option<String>,
     pub action_label: Option<String>,
     pub created_at: DateTime<Utc>,
-    pub expires_at: Option<DateTime<Utc>>
+    pub expires_at: Option<DateTime<Utc>>,
 }
 ```
 
@@ -521,6 +525,50 @@ pub struct AlertEscalation {
     pub response_required_by: Option<DateTime<Utc>>,
 }
 ```
+
+### struct AlertWithRelatedData
+
+#### Definition
+
+```rust
+pub struct AlertWithRelatedData {
+    /// The core alert data
+    pub alert: Alert,
+    /// List of all acknowledgments for this alert
+    pub acknowledgments: Vec<AlertAcknowledgment>,
+    /// List of all escalations for this alert
+    pub escalations: Vec<AlertEscalation>,
+    /// History of all actions taken on this alert
+    pub history: Vec<AlertHistory>
+}
+```
+
+#### Documentation
+
+Represents an alert with all its related data (acknowledgments, escalations, and history). This comprehensive view is useful for detailed alert pages.
+
+### struct AlertWithAcknowledgments
+
+#### Definition
+
+```rust
+pub struct AlertWithAcknowledgments {
+    /// The core alert data
+    pub alert: Alert,
+    /// List of acknowledgments for this alert
+    pub acknowledgments: Vec<AlertAcknowledgment>,
+    /// Whether the alert has been acknowledged
+    pub is_acknowledged: bool,
+    /// Total number of acknowledgments
+    pub acknowledgment_count: i64,
+    /// Timestamp of the most recent acknowledgment, if any
+    pub latest_acknowledgment: Option<chrono::DateTime<chrono::Utc>>,
+}
+```
+
+#### Documentation
+
+Represents an alert with its acknowledgment information. This is useful for displaying alerts with their acknowledgment status.
 
 ### struct AlertHistory
 
@@ -628,6 +676,50 @@ pub struct Notification {
     pub created_at: DateTime<Utc>,
 }
 ```
+
+### struct NotificationWithCount
+
+#### Definition
+
+```rust
+pub struct NotificationWithCount {
+    /// Direct notifications for the user
+    pub user_notifications: Vec<UserNotification>,
+    /// Role-based notifications applicable to the user
+    pub role_notifications: Vec<RoleNotification>,
+    /// User's acknowledgments of role notifications
+    pub acknowledgments: Vec<NotificationAcknowledgment>,
+    /// Count of unread direct user notifications
+    pub unread_user_count: i64,
+    /// Count of unacknowledged role notifications
+    pub unacknowledged_role_count: i64,
+    /// Total count of unread notifications (user + role)
+    pub total_unread_count: i64
+}
+```
+
+#### Documentation
+
+Represents a comprehensive view of a user's notifications with unread counts. This is useful for providing notification center overviews.
+
+### struct UserNotificationWithRoleNotifications
+
+#### Definition
+
+```rust
+pub struct UserNotificationWithRoleNotifications {
+    /// Direct notifications for the user
+    pub user_notifications: Vec<UserNotification>,
+    /// Role-based notifications applicable to the user
+    pub role_notifications: Vec<RoleNotification>,
+    /// User's acknowledgments of role notifications
+    pub acknowledgments: Vec<NotificationAcknowledgment>
+}
+```
+
+#### Documentation
+
+Represents a user's notifications including those from their roles. This combines personal notifications with role-based ones.
 
 ### struct Backup
 
