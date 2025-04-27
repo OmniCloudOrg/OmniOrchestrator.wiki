@@ -10,6 +10,8 @@ Path: `src/api/v1/users.rs`
 * [async fn update_profile](#async-fn-update_profile)
 * [async fn change_password](#async-fn-change_password)
 * [async fn logout](#async-fn-logout)
+* [async fn get_user_profile](#async-fn-get_user_profile)
+* [async fn update_user_profile](#async-fn-update_user_profile)
 
 ## Public Items
 
@@ -121,4 +123,39 @@ pub async fn logout(
 #### Documentation
 
 Logout the current user
+
+### async fn get_user_profile
+
+#### Definition
+
+```rust
+pub async fn get_user_profile(
+    user: User,
+    pool: &State<Pool>,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get the current user's complete profile including meta and PII data
+
+### async fn update_user_profile
+
+#### Definition
+
+```rust
+pub async fn update_user_profile(
+    user: User,
+    pool: &State<Pool>,
+    data: String,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Update user profile information - handles both PII and meta updates in a single endpoint
 

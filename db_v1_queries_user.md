@@ -19,6 +19,8 @@ Path: `src/db/v1/queries/user.rs`
 * [async fn create_session](#async-fn-create_session)
 * [async fn invalidate_session](#async-fn-invalidate_session)
 * [async fn invalidate_all_user_sessions](#async-fn-invalidate_all_user_sessions)
+* [async fn get_user_meta](#async-fn-get_user_meta)
+* [async fn get_user_pii](#async-fn-get_user_pii)
 
 ## Public Items
 
@@ -537,3 +539,55 @@ Invalidates all sessions for a user.  This function marks all of a user's sessio
 
 * `Ok(())` - Successfully invalidated all sessions
 * `Err(anyhow::Error)` - Failed to invalidate sessions
+### async fn get_user_meta
+
+#### Definition
+
+```rust
+pub async fn get_user_meta(pool: &Pool<MySql>, user_id: i64) -> Result<UserMeta, anyhow::Error> {
+    // First try to find existing meta
+    let meta = sqlx::query_as::<_, UserMeta>(
+        r#"
+        SELECT 
+            id, user_id, timezone, language, theme, 
+            notification_preferences, profile_image, dashboard_layout, 
+            onboarding_completed, created_at, updated_at
+        FROM user_meta
+        WHERE user_id = ?
+        "#
+    )
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await?;
+```
+
+#### Documentation
+
+Get user meta information
+
+### async fn get_user_pii
+
+#### Definition
+
+```rust
+pub async fn get_user_pii(pool: &Pool<MySql>, user_id: i64) -> Result<UserPii, anyhow::Error> {
+    // Try to find existing PII
+    let pii = sqlx::query_as::<_, UserPii>(
+        r#"
+        SELECT 
+            id, user_id, first_name, last_name, full_name, 
+            identity_verified, identity_verification_date, 
+            identity_verification_method, created_at, updated_at
+        FROM user_pii
+        WHERE user_id = ?
+        "#
+    )
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await?;
+```
+
+#### Documentation
+
+Get user PII (Personally Identifiable Information)
+
