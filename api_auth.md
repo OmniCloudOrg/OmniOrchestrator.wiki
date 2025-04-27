@@ -4,29 +4,11 @@ Path: `src/api/auth.rs`
 
 ## Table of Contents
 
-* [struct User](#struct-User)
 * [struct Claims](#struct-Claims)
 * [struct LoginRequest](#struct-LoginRequest)
 * [struct AuthConfig](#struct-AuthConfig)
 
 ## Public Items
-
-### struct User
-
-#### Definition
-
-```rust
-pub struct User {
-    pub id: i64,
-    pub email: String,
-    pub name: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub org_id: Option<i64>,
-    #[serde(skip_serializing_if = "Vec::is_empty", default)]
-    pub roles: Vec<String>,
-    // Add other fields you need
-}
-```
 
 ### struct Claims
 

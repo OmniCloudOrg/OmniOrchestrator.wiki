@@ -4,43 +4,121 @@ Path: `src/api/v1/users.rs`
 
 ## Table of Contents
 
-* [async fn handle_create_user](#async-fn-handle_create_user)
+* [async fn handle_register](#async-fn-handle_register)
 * [async fn handle_login](#async-fn-handle_login)
 * [async fn get_current_user](#async-fn-get_current_user)
+* [async fn update_profile](#async-fn-update_profile)
+* [async fn change_password](#async-fn-change_password)
+* [async fn logout](#async-fn-logout)
 
 ## Public Items
 
-### async fn handle_create_user
+### async fn handle_register
 
 #### Definition
 
 ```rust
-pub async fn handle_create_user(pool: &State<Pool>, data: String) -> Custom<String> {
-    let data = match serde_json5::from_str::<serde_json::Value>(&data) {
+pub async fn handle_register(
+    pool: &State<Pool>, 
+    data: String,
+    cookies: &CookieJar<'_>,
+    auth_config: &State<AuthConfig>
+) -> Result<rocket::serde::json::Value, Custom<String>> {
     // ... function body
 }
 ```
+
+#### Documentation
+
+Register a new user
 
 ### async fn handle_login
 
 #### Definition
 
 ```rust
-pub async fn handle_login(pool: &State<Pool>, data: String) -> Custom<String> {
-    let data = match serde_json5::from_str::<serde_json::Value>(&data) {
+pub async fn handle_login(
+    pool: &State<Pool>, 
+    auth_config: &State<AuthConfig>,
+    data: String,
+    cookies: &CookieJar<'_>
+) -> Result<rocket::serde::json::Value, Custom<String>> {
     // ... function body
 }
 ```
+
+#### Documentation
+
+Login a user
 
 ### async fn get_current_user
 
 #### Definition
 
 ```rust
-pub async fn get_current_user(user: User) -> Result<rocket::serde::json::Value, Status> {
-    Ok(json!(user))
-}
+pub async fn get_current_user(
+    user: User,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
     // ... function body
 }
 ```
+
+#### Documentation
+
+Get the current user's profile
+
+### async fn update_profile
+
+#### Definition
+
+```rust
+pub async fn update_profile(
+    user: User,
+    pool: &State<Pool>,
+    data: String,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Update user profile information
+
+### async fn change_password
+
+#### Definition
+
+```rust
+pub async fn change_password(
+    user: User,
+    pool: &State<Pool>,
+    auth_config: &State<AuthConfig>,
+    data: String,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Change user password
+
+### async fn logout
+
+#### Definition
+
+```rust
+pub async fn logout(
+    cookies: &CookieJar<'_>,
+    _user: User, // Renamed to _user since we don't use it directly
+    pool: &State<Pool>,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Logout the current user
 

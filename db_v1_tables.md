@@ -51,11 +51,13 @@ Path: `src/db/v1/tables.rs`
 ```rust
 pub struct User {
     pub id: i64,
-    pub name: String,
-    pub salt: String,
     pub email: String,
-    pub active: bool,
+    pub email_verified: i8,
     pub password: String,
+    pub salt: String,
+    pub login_attempts: i64,
+    pub active: bool,
+    pub status: String,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
     pub last_login_at: Option<DateTime<Utc>>,

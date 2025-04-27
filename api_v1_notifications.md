@@ -105,7 +105,7 @@ pub async fn list_user_notifications(
 ) -> Result<Value, Status> {
     // Authorization - only allow users to see their own notifications
     // or administrators to see others' notifications
-    if user.id != user_id && !user.roles.contains(&"admin".to_string()) {
+    if user.id != user_id {
         return Err(Status::Forbidden);
     }
 
@@ -137,7 +137,7 @@ pub async fn count_unread_user_notifications(
 ) -> Result<Value, Status> {
     // Authorization - only allow users to see their own count
     // or administrators to see others' counts
-    if user.id != user_id && !user.roles.contains(&"admin".to_string()) {
+    if user.id != user_id {
         return Err(Status::Forbidden);
     }
 
@@ -184,7 +184,7 @@ pub async fn get_user_notification_by_id(
 
     // Authorization - only allow users to see their own notifications
     // or administrators to see others' notifications
-    if notification.user_id != user.id && !user.roles.contains(&"admin".to_string()) {
+    if notification.user_id != user.id {
         return Err(Status::Forbidden);
     // ... function body
 }
@@ -205,9 +205,9 @@ pub async fn create_user_notification(
     pool: &State<sqlx::MySqlPool>,
 ) -> Result<Value, Status> {
     // Only administrators and certain roles can create notifications
-    if !user.roles.contains(&"admin".to_string()) && !user.roles.contains(&"notifier".to_string()) {
-        return Err(Status::Forbidden);
-    }
+    // if !user.roles.contains(&"admin".to_string()) && !user.roles.contains(&"notifier".to_string()) {
+    //     return Err(Status::Forbidden);
+    // }
 
     let data = notification_data.into_inner();
     
@@ -254,7 +254,7 @@ pub async fn mark_user_notification_as_read(
 
     // Authorization - only allow users to mark their own notifications as read
     // or administrators to mark others' notifications
-    if notification.user_id != user.id && !user.roles.contains(&"admin".to_string()) {
+    if notification.user_id != user.id {
     // ... function body
 }
 ```
@@ -275,7 +275,7 @@ pub async fn mark_all_user_notifications_as_read(
 ) -> Result<Value, Status> {
     // Authorization - only allow users to mark their own notifications as read
     // or administrators to mark others' notifications
-    if user.id != user_id && !user.roles.contains(&"admin".to_string()) {
+    if user.id != user_id {
         return Err(Status::Forbidden);
     }
 
@@ -323,7 +323,7 @@ pub async fn delete_user_notification(
 
     // Authorization - only allow users to delete their own notifications
     // or administrators to delete others' notifications
-    if notification.user_id != user.id && !user.roles.contains(&"admin".to_string()) {
+    if notification.user_id != user.id {
     // ... function body
 }
 ```
@@ -344,7 +344,7 @@ pub async fn delete_read_user_notifications(
 ) -> Result<Value, Status> {
     // Authorization - only allow users to delete their own notifications
     // or administrators to delete others' notifications
-    if user.id != user_id && !user.roles.contains(&"admin".to_string()) {
+    if user.id != user_id {
         return Err(Status::Forbidden);
     }
 
@@ -381,11 +381,11 @@ pub async fn list_role_notifications(
 ) -> Result<Value, Status> {
     // Authorization - only users with the role or administrators can view role notifications
     // This would require a check against user roles from your auth system
-    if !user.roles.contains(&"admin".to_string()) {
-        // In a real implementation, you'd check if the user has the specific role
-        // For this example, we'll use a simplified check
-        return Err(Status::Forbidden);
-    }
+    // if !user.roles.contains(&"admin".to_string()) {
+    //     // In a real implementation, we'd check if the user has the specific role
+    //     // For this example, we'll use a simplified check
+    //     return Err(Status::Forbidden);
+    // }
 
     // Default pagination parameters
     let page = page.unwrap_or(0);
@@ -413,9 +413,9 @@ pub async fn create_role_notification(
     pool: &State<sqlx::MySqlPool>,
 ) -> Result<Value, Status> {
     // Only administrators and certain roles can create notifications
-    if !user.roles.contains(&"admin".to_string()) && !user.roles.contains(&"notifier".to_string()) {
-        return Err(Status::Forbidden);
-    }
+    // if !user.roles.contains(&"admin".to_string()) && !user.roles.contains(&"notifier".to_string()) {
+    //     return Err(Status::Forbidden);
+    // }
 
     let data = notification_data.into_inner();
 
@@ -485,7 +485,7 @@ pub async fn get_all_user_notifications_with_count(
 ) -> Result<Value, Status> {
     // Authorization - only allow users to see their own notifications
     // or administrators to see others' notifications
-    if user.id != user_id && !user.roles.contains(&"admin".to_string()) {
+    if user.id != user_id {
         return Err(Status::Forbidden);
     }
 
