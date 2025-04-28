@@ -4,18 +4,149 @@ Path: `src/api/v1/storage.rs`
 
 ## Table of Contents
 
-* [async fn list_storage_volumes_paginated](#async-fn-list_storage_volumes_paginated)
-* [async fn count_storage_volumes](#async-fn-count_storage_volumes)
+* [struct StorageClassQuery](#struct-StorageClassQuery)
+* [struct StorageVolumeQuery](#struct-StorageVolumeQuery)
+* [async fn list_storage_classes](#async-fn-list_storage_classes)
+* [async fn get_storage_class](#async-fn-get_storage_class)
+* [async fn list_storage_volumes](#async-fn-list_storage_volumes)
+* [async fn get_volumes_by_storage_class](#async-fn-get_volumes_by_storage_class)
+* [async fn list_qos_policies](#async-fn-list_qos_policies)
+* [async fn list_volumes_by_write_concern](#async-fn-list_volumes_by_write_concern)
+* [async fn list_volumes_by_persistence_level](#async-fn-list_volumes_by_persistence_level)
 
 ## Public Items
 
-### async fn list_storage_volumes_paginated
+### struct StorageClassQuery
 
 #### Definition
 
 ```rust
-pub async fn list_storage_volumes_paginated(
+pub struct StorageClassQuery {
+    pub storage_type: Option<String>,
+    pub volume_binding_mode: Option<String>,
+    pub allow_volume_expansion: Option<bool>,
+}
+```
+
+#### Documentation
+
+Query parameters for storage class listing
+
+### struct StorageVolumeQuery
+
+#### Definition
+
+```rust
+pub struct StorageVolumeQuery {
+    pub app_id: Option<i64>,
+    pub storage_class_id: Option<i64>,
+    pub status: Option<String>,
+    pub node_id: Option<i64>,
+    pub persistence_level: Option<String>,
+    pub write_concern: Option<String>,
+    pub page: Option<i64>,
+    pub per_page: Option<i64>,
+}
+```
+
+#### Documentation
+
+Query parameters for storage volume listing
+
+### async fn list_storage_classes
+
+#### Definition
+
+```rust
+pub async fn list_storage_classes(
     pool: &State<sqlx::Pool<MySql>>,
+    query: StorageClassQuery,
+) -> Json<Value> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+List all storage classes with optional filtering
+
+### async fn get_storage_class
+
+#### Definition
+
+```rust
+pub async fn get_storage_class(
+    pool: &State<sqlx::Pool<MySql>>,
+    id: i64,
+) -> Result<Json<Value>, Status> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get a specific storage class by ID
+
+### async fn list_storage_volumes
+
+#### Definition
+
+```rust
+pub async fn list_storage_volumes(
+    pool: &State<sqlx::Pool<MySql>>,
+    query: StorageVolumeQuery,
+) -> Json<Value> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+List storage volumes with comprehensive filtering
+
+### async fn get_volumes_by_storage_class
+
+#### Definition
+
+```rust
+pub async fn get_volumes_by_storage_class(
+    pool: &State<sqlx::Pool<MySql>>,
+    id: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
+) -> Result<Json<Value>, Status> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get volumes by storage class
+
+### async fn list_qos_policies
+
+#### Definition
+
+```rust
+pub async fn list_qos_policies(
+    pool: &State<sqlx::Pool<MySql>>,
+) -> Json<Value> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get QoS policies
+
+### async fn list_volumes_by_write_concern
+
+#### Definition
+
+```rust
+pub async fn list_volumes_by_write_concern(
+    pool: &State<sqlx::Pool<MySql>>,
+    write_concern: String,
     page: Option<i64>,
     per_page: Option<i64>,
 ) -> Json<Value> {
@@ -25,15 +156,18 @@ pub async fn list_storage_volumes_paginated(
 
 #### Documentation
 
-Retrieves a paginated list of storage volumes
+List volumes by write concern level
 
-### async fn count_storage_volumes
+### async fn list_volumes_by_persistence_level
 
 #### Definition
 
 ```rust
-pub async fn count_storage_volumes(
+pub async fn list_volumes_by_persistence_level(
     pool: &State<sqlx::Pool<MySql>>,
+    persistence_level: String,
+    page: Option<i64>,
+    per_page: Option<i64>,
 ) -> Json<Value> {
     // ... function body
 }
@@ -41,5 +175,5 @@ pub async fn count_storage_volumes(
 
 #### Documentation
 
-Retrieves a count of storage volumes
+List volumes by persistence level
 

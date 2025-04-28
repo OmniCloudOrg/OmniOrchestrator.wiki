@@ -19,6 +19,8 @@ Path: `src/db/v1/queries/user.rs`
 * [async fn create_session](#async-fn-create_session)
 * [async fn invalidate_session](#async-fn-invalidate_session)
 * [async fn invalidate_all_user_sessions](#async-fn-invalidate_all_user_sessions)
+* [async fn get_user_sessions](#async-fn-get_user_sessions)
+* [async fn is_session_valid](#async-fn-is_session_valid)
 * [async fn get_user_meta](#async-fn-get_user_meta)
 * [async fn get_user_pii](#async-fn-get_user_pii)
 
@@ -539,6 +541,40 @@ Invalidates all sessions for a user.  This function marks all of a user's sessio
 
 * `Ok(())` - Successfully invalidated all sessions
 * `Err(anyhow::Error)` - Failed to invalidate sessions
+### async fn get_user_sessions
+
+#### Definition
+
+```rust
+pub async fn get_user_sessions(
+    pool: &Pool<MySql>,
+    user_id: i64,
+) -> anyhow::Result<Vec<UserSession>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves a list of all active sessions for a user.
+
+### async fn is_session_valid
+
+#### Definition
+
+```rust
+pub async fn is_session_valid(
+    pool: &Pool<MySql>,
+    session_token: &str,
+) -> anyhow::Result<bool> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Is session valid?
+
 ### async fn get_user_meta
 
 #### Definition

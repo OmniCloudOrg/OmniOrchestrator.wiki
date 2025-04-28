@@ -10,6 +10,8 @@ Path: `src/api/v1/users.rs`
 * [async fn update_profile](#async-fn-update_profile)
 * [async fn change_password](#async-fn-change_password)
 * [async fn logout](#async-fn-logout)
+* [async fn list_user_sessions](#async-fn-list_user_sessions)
+* [async fn invalidate_user_session](#async-fn-invalidate_user_session)
 * [async fn get_user_profile](#async-fn-get_user_profile)
 * [async fn update_user_profile](#async-fn-update_user_profile)
 
@@ -123,6 +125,41 @@ pub async fn logout(
 #### Documentation
 
 Logout the current user
+
+### async fn list_user_sessions
+
+#### Definition
+
+```rust
+pub async fn list_user_sessions(
+    user: User,
+    pool: &State<Pool>,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+list all sessions for a user
+
+### async fn invalidate_user_session
+
+#### Definition
+
+```rust
+pub async fn invalidate_user_session(
+    user: User,
+    session_id: String,
+    pool: &State<Pool>,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Invalidate a specific session
 
 ### async fn get_user_profile
 
