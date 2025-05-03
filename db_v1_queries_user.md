@@ -5,6 +5,7 @@ Path: `src/db/v1/queries/user.rs`
 ## Table of Contents
 
 * [async fn list_users](#async-fn-list_users)
+* [async fn count_users](#async-fn-count_users)
 * [async fn get_user_by_id](#async-fn-get_user_by_id)
 * [async fn get_user_by_email](#async-fn-get_user_by_email)
 * [async fn create_user](#async-fn-create_user)
@@ -31,13 +32,13 @@ Path: `src/db/v1/queries/user.rs`
 #### Definition
 
 ```rust
-pub async fn list_users(pool: &Pool<MySql>) -> anyhow::Result<Vec<User>> {
-    let users = sqlx::query_as::<_, User>(
-        "SELECT * FROM users WHERE deleted_at IS NULL ORDER BY created_at DESC"
-    )
-        .fetch_all(pool)
-        .await
-        .context("Failed to fetch users")?;
+pub async fn list_users(
+    pool: &Pool<MySql>,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<Vec<User>> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -58,6 +59,22 @@ Retrieves all users in the system, ordered by creation time.  This function fetc
 ##### Use Cases
 
  Common use cases include: - Administrative dashboards showing all system users - User management interfaces - User activity reports and analytics
+
+### async fn count_users
+
+#### Definition
+
+```rust
+pub async fn count_users(pool: &Pool<MySql>) -> anyhow::Result<i64> {
+    let count = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM users WHERE deleted_at IS NULL")
+        .fetch_one(pool)
+        .await
+        .context("Failed to count users")?;
+```
+
+#### Documentation
+
+Counts the total number of users in the system.
 
 ### async fn get_user_by_id
 

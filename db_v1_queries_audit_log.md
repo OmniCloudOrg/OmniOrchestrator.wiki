@@ -6,9 +6,12 @@ Path: `src/db/v1/queries/audit_log.rs`
 
 * [async fn create_audit_log](#async-fn-create_audit_log)
 * [async fn list_audit_logs_paginated](#async-fn-list_audit_logs_paginated)
+* [async fn count_audit_logs](#async-fn-count_audit_logs)
 * [async fn get_audit_logs_by_resource](#async-fn-get_audit_logs_by_resource)
 * [async fn get_user_audit_logs](#async-fn-get_user_audit_logs)
 * [async fn get_org_audit_logs](#async-fn-get_org_audit_logs)
+* [async fn get_audit_logs_by_app](#async-fn-get_audit_logs_by_app)
+* [async fn count_audit_logs_by_app](#async-fn-count_audit_logs_by_app)
 
 ## Public Items
 
@@ -92,6 +95,30 @@ Retrieves a paginated list of audit logs ordered by creation time.  This functio
 
  The page parameter in this function represents the page number, not the offset value. The actual offset is calculated internally as `page * limit`.
 
+### async fn count_audit_logs
+
+#### Definition
+
+```rust
+pub async fn count_audit_logs(
+    pool: &Pool<MySql>,
+) -> anyhow::Result<i64> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Count the total number of audit logs in the system.  This function provides a simple count of all audit logs stored in the database. It is useful for understanding the volume of logged actions and can be used in conjunction with pagination to inform users about the total number of available logs. 
+
+##### Arguments
+
+* `pool` - Database connection pool for executing the query
+ 
+
+##### Returns
+
+* `Ok(i64)` - Total number of audit logs in the system
 ### async fn get_audit_logs_by_resource
 
 #### Definition
@@ -215,3 +242,57 @@ Retrieves audit logs for actions within a specific organization.  This function 
 
  This function retrieves all actions associated with the organization, regardless of which user performed them. This includes system actions that affect the organization but weren't initiated by a specific user.
 
+### async fn get_audit_logs_by_app
+
+#### Definition
+
+```rust
+pub async fn get_audit_logs_by_app(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<Vec<AuditLog>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves audit logs for a given app_id.  This function fetches audit logs related to a specific application, identified by its app_id. This is useful for viewing the history of actions performed on a specific application in the system. 
+
+##### Arguments
+
+* `pool` - Database connection pool for executing the query
+* `app_id` - Identifier of the specific application to get logs for
+* `page` - Zero-based page offset (e.g., 0 for first page, 1 for second page)
+* `per_page` - Maximum number of logs to retrieve
+ 
+
+##### Returns
+
+* `Ok(Vec<AuditLog>)` - Successfully retrieved audit logs for the application
+### async fn count_audit_logs_by_app
+
+#### Definition
+
+```rust
+pub async fn count_audit_logs_by_app(
+    pool: &Pool<MySql>,
+    app_id: i64,
+) -> anyhow::Result<i64> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves the number of audit logs for a given app_id.  This function counts the number of audit logs related to a specific application, identified by its app_id. This is useful for understanding the volume of logged actions for a specific application. 
+
+##### Arguments
+
+* `pool` - Database connection pool for executing the query
+* `app_id` - Identifier of the specific application to count logs for
+##### Returns
+
+* `Ok(i64)` - Total number of audit logs for the application

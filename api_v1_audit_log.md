@@ -14,6 +14,7 @@ This module provides a REST API for managing audit logs, including:
 
 * [async fn create_audit_log](#async-fn-create_audit_log)
 * [async fn list_audit_logs](#async-fn-list_audit_logs)
+* [async fn list_audit_logs_for_app](#async-fn-list_audit_logs_for_app)
 
 ## Public Items
 
@@ -53,7 +54,7 @@ pub async fn list_audit_logs(
     pool: &State<sqlx::Pool<MySql>>,
     page: Option<u32>,
     per_page: Option<u32>,
-) -> Json<Vec<crate::db::v1::tables::AuditLog>> {
+) -> Json<serde_json::Value> {
     // ... function body
 }
 ```
@@ -72,4 +73,23 @@ List audit log entries with pagination support.  This endpoint retrieves a pagin
 ##### Returns
 
  A JSON array of audit log entries
+
+### async fn list_audit_logs_for_app
+
+#### Definition
+
+```rust
+pub async fn list_audit_logs_for_app(
+    pool: &State<sqlx::Pool<MySql>>,
+    app_id: Option<i64>,
+    page: Option<i64>,
+    per_page: Option<i64>,
+) -> Json<serde_json::Value> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+List all audit log entries for a given app_id with pagination support.
 

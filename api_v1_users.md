@@ -14,6 +14,7 @@ Path: `src/api/v1/users.rs`
 * [async fn invalidate_user_session](#async-fn-invalidate_user_session)
 * [async fn get_user_profile](#async-fn-get_user_profile)
 * [async fn update_user_profile](#async-fn-update_user_profile)
+* [async fn list_users](#async-fn-list_users)
 
 ## Public Items
 
@@ -195,4 +196,22 @@ pub async fn update_user_profile(
 #### Documentation
 
 Update user profile information - handles both PII and meta updates in a single endpoint
+
+### async fn list_users
+
+#### Definition
+
+```rust
+pub async fn list_users(
+    page: Option<i64>,
+    per_page: Option<i64>,
+    pool: &State<Pool>,
+) -> Result<rocket::serde::json::Value, Custom<String>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+List  all users
 

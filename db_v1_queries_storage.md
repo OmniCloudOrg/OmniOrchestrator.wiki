@@ -14,6 +14,12 @@ Path: `src/db/v1/queries/storage.rs`
 * [async fn list_storage_qos_policies](#async-fn-list_storage_qos_policies)
 * [async fn get_volumes_by_write_concern](#async-fn-get_volumes_by_write_concern)
 * [async fn get_volumes_by_persistence_level](#async-fn-get_volumes_by_persistence_level)
+* [struct RegionVolumes](#struct-RegionVolumes)
+* [async fn get_volumes_for_region](#async-fn-get_volumes_for_region)
+* [async fn count_volumes_for_region](#async-fn-count_volumes_for_region)
+* [struct ProviderRegionVolumes](#struct-ProviderRegionVolumes)
+* [async fn get_volumes_for_provider](#async-fn-get_volumes_for_provider)
+* [async fn count_volumes_for_provider](#async-fn-count_volumes_for_provider)
 
 ## Public Items
 
@@ -194,4 +200,102 @@ pub async fn get_volumes_by_persistence_level(
 #### Documentation
 
 Get volumes with specific persistence level
+
+### struct RegionVolumes
+
+#### Definition
+
+```rust
+pub struct RegionVolumes {
+    pub region: Region,
+    pub volumes: Vec<StorageVolume>
+}
+```
+
+#### Documentation
+
+Struct to represent a Region with its storage volumes
+
+### async fn get_volumes_for_region
+
+#### Definition
+
+```rust
+pub async fn get_volumes_for_region(
+    pool: &Pool<MySql>,
+    region_id: i64,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<RegionVolumes> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves storage volumes for a specific region grouped by region with pagination
+
+### async fn count_volumes_for_region
+
+#### Definition
+
+```rust
+pub async fn count_volumes_for_region(
+    pool: &Pool<MySql>,
+    region_id: i64,
+) -> anyhow::Result<i64> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Counts the total number of storage volumes for a specific region
+
+### struct ProviderRegionVolumes
+
+#### Definition
+
+```rust
+pub struct ProviderRegionVolumes {
+    pub provider: Provider,
+    pub regions: Vec<RegionVolumes>
+}
+```
+
+### async fn get_volumes_for_provider
+
+#### Definition
+
+```rust
+pub async fn get_volumes_for_provider(
+    pool: &Pool<MySql>,
+    provider_id: i64,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<ProviderRegionVolumes> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves storage volumes for a specific provider grouped by region with pagination
+
+### async fn count_volumes_for_provider
+
+#### Definition
+
+```rust
+pub async fn count_volumes_for_provider(
+    pool: &Pool<MySql>,
+    provider_id: i64,
+) -> anyhow::Result<i64> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Counts the total number of storage volumes for a specific provider
 

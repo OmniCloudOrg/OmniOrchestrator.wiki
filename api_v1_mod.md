@@ -4,35 +4,28 @@ Path: `src/api/v1/mod.rs`
 
 ## Table of Contents
 
-* [mod apps](#mod-apps)
 * [mod alerts](#mod-alerts)
+* [mod apps](#mod-apps)
 * [mod audit_log](#mod-audit_log)
 * [mod builds](#mod-builds)
+* [mod control](#mod-control)
+* [mod cost](#mod-cost)
 * [mod deploy](#mod-deploy)
 * [mod helpers](#mod-helpers)
 * [mod instances](#mod-instances)
 * [mod metadata](#mod-metadata)
-* [mod permissions](#mod-permissions)
-* [mod regions](#mod-regions)
-* [mod users](#mod-users)
-* [mod platforms](#mod-platforms)
-* [mod workers](#mod-workers)
-* [mod control](#mod-control)
 * [mod metrics](#mod-metrics)
-* [mod providers](#mod-providers)
-* [mod storage](#mod-storage)
 * [mod notifications](#mod-notifications)
+* [mod permissions](#mod-permissions)
+* [mod platforms](#mod-platforms)
+* [mod providers](#mod-providers)
+* [mod regions](#mod-regions)
+* [mod storage](#mod-storage)
+* [mod users](#mod-users)
+* [mod workers](#mod-workers)
 * [fn routes](#fn-routes)
 
 ## Public Items
-
-### mod apps
-
-#### Definition
-
-```rust
-pub mod apps;
-```
 
 ### mod alerts
 
@@ -40,6 +33,14 @@ pub mod apps;
 
 ```rust
 pub mod alerts;
+```
+
+### mod apps
+
+#### Definition
+
+```rust
+pub mod apps;
 ```
 
 ### mod audit_log
@@ -56,6 +57,22 @@ pub mod audit_log;
 
 ```rust
 pub mod builds;
+```
+
+### mod control
+
+#### Definition
+
+```rust
+pub mod control;
+```
+
+### mod cost
+
+#### Definition
+
+```rust
+pub mod cost;
 ```
 
 ### mod deploy
@@ -90,28 +107,28 @@ pub mod instances;
 pub mod metadata;
 ```
 
+### mod metrics
+
+#### Definition
+
+```rust
+pub mod metrics;
+```
+
+### mod notifications
+
+#### Definition
+
+```rust
+pub mod notifications;
+```
+
 ### mod permissions
 
 #### Definition
 
 ```rust
 pub mod permissions;
-```
-
-### mod regions
-
-#### Definition
-
-```rust
-pub mod regions;
-```
-
-### mod users
-
-#### Definition
-
-```rust
-pub mod users;
 ```
 
 ### mod platforms
@@ -122,36 +139,20 @@ pub mod users;
 pub mod platforms;
 ```
 
-### mod workers
-
-#### Definition
-
-```rust
-pub mod workers;
-```
-
-### mod control
-
-#### Definition
-
-```rust
-pub mod control;
-```
-
-### mod metrics
-
-#### Definition
-
-```rust
-pub mod metrics;
-```
-
 ### mod providers
 
 #### Definition
 
 ```rust
 pub mod providers;
+```
+
+### mod regions
+
+#### Definition
+
+```rust
+pub mod regions;
 ```
 
 ### mod storage
@@ -162,12 +163,20 @@ pub mod providers;
 pub mod storage;
 ```
 
-### mod notifications
+### mod users
 
 #### Definition
 
 ```rust
-pub mod notifications;
+pub mod users;
+```
+
+### mod workers
+
+#### Definition
+
+```rust
+pub mod workers;
 ```
 
 ### fn routes

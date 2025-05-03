@@ -13,6 +13,8 @@ Path: `src/api/v1/storage.rs`
 * [async fn list_qos_policies](#async-fn-list_qos_policies)
 * [async fn list_volumes_by_write_concern](#async-fn-list_volumes_by_write_concern)
 * [async fn list_volumes_by_persistence_level](#async-fn-list_volumes_by_persistence_level)
+* [async fn get_volumes_for_region_route](#async-fn-get_volumes_for_region_route)
+* [async fn get_storage_volumes_for_provider](#async-fn-get_storage_volumes_for_provider)
 
 ## Public Items
 
@@ -176,4 +178,42 @@ pub async fn list_volumes_by_persistence_level(
 #### Documentation
 
 List volumes by persistence level
+
+### async fn get_volumes_for_region_route
+
+#### Definition
+
+```rust
+pub async fn get_volumes_for_region_route(
+    pool: &State<sqlx::Pool<MySql>>,
+    region_id: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
+) -> Result<Json<Value>, Status> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get storage volumes for a specific region, grouped by region, with pagination
+
+### async fn get_storage_volumes_for_provider
+
+#### Definition
+
+```rust
+pub async fn get_storage_volumes_for_provider(
+    pool: &State<sqlx::Pool<MySql>>,
+    provider_id: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
+) -> Result<Json<Value>, Status> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Get storage volumes for a specific provider, with pagination
 

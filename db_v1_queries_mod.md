@@ -21,6 +21,7 @@ Path: `src/db/v1/queries/mod.rs`
 * [mod provider](#mod-provider)
 * [mod storage](#mod-storage)
 * [mod notification](#mod-notification)
+* [mod cost](#mod-cost)
 
 ## Public Items
 
@@ -158,5 +159,13 @@ pub mod storage;
 
 ```rust
 pub mod notification;
+```
+
+### mod cost
+
+#### Definition
+
+```rust
+pub mod cost;
 ```
 
