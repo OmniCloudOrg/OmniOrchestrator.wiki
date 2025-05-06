@@ -5,7 +5,6 @@ Path: `src/schemas/v1/db/mod.rs`
 ## Table of Contents
 
 * [mod queries](#mod-queries)
-* [mod tables](#mod-tables)
 * [mod utils](#mod-utils)
 * [async fn init_schema](#async-fn-init_schema)
 * [async fn sample_data](#async-fn-sample_data)
@@ -20,20 +19,12 @@ Path: `src/schemas/v1/db/mod.rs`
 pub mod queries;
 ```
 
-### mod tables
-
-#### Definition
-
-```rust
-pub mod tables;
-```
-
 ### mod utils
 
 #### Definition
 
 ```rust
-pub  mod utils;
+pub mod utils;
 ```
 
 ### async fn init_schema

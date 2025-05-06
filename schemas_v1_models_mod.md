@@ -22,6 +22,8 @@ Path: `src/schemas/v1/models/mod.rs`
 * [mod storage](#mod-storage)
 * [mod notification](#mod-notification)
 * [mod cost](#mod-cost)
+* [mod util_tables](#mod-util_tables)
+* [mod role](#mod-role)
 
 ## Public Items
 
@@ -167,5 +169,21 @@ pub mod notification;
 
 ```rust
 pub mod cost;
+```
+
+### mod util_tables
+
+#### Definition
+
+```rust
+pub mod util_tables;
+```
+
+### mod role
+
+#### Definition
+
+```rust
+pub mod role;
 ```
 

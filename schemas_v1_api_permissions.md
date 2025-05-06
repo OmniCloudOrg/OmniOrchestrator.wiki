@@ -19,7 +19,7 @@ Path: `src/schemas/v1/api/permissions.rs`
 pub async fn get_permission_by_id(
     pool: &State<sqlx::Pool<MySql>>,
     id: i64,
-) -> Json<tables::Permission> {
+) -> Json<Permission> {
     // ... function body
 }
 ```
@@ -29,7 +29,7 @@ pub async fn get_permission_by_id(
 #### Definition
 
 ```rust
-pub async fn list_permission(pool: &State<sqlx::Pool<MySql>>) -> Json<Vec<tables::Permission>> {
+pub async fn list_permission(pool: &State<sqlx::Pool<MySql>>) -> Json<Vec<Permission>> {
     let permissions = db::permission::list_permissions(pool).await.unwrap();
 ```
 
@@ -40,8 +40,8 @@ pub async fn list_permission(pool: &State<sqlx::Pool<MySql>>) -> Json<Vec<tables
 ```rust
 pub async fn create_permission(
     pool: &State<sqlx::Pool<MySql>>,
-    permission: Json<tables::Permission>,
-) -> Json<tables::Permission> {
+    permission: Json<Permission>,
+) -> Json<Permission> {
     // ... function body
 }
 ```
