@@ -1,0 +1,212 @@
+# mod (src/schemas/v1/api)
+
+Path: `src/schemas/v1/api/mod.rs`
+
+## Table of Contents
+
+* [mod alerts](#mod-alerts)
+* [mod apps](#mod-apps)
+* [mod audit_log](#mod-audit_log)
+* [mod builds](#mod-builds)
+* [mod control](#mod-control)
+* [mod cost](#mod-cost)
+* [mod deploy](#mod-deploy)
+* [mod helpers](#mod-helpers)
+* [mod instances](#mod-instances)
+* [mod metadata](#mod-metadata)
+* [mod metrics](#mod-metrics)
+* [mod notifications](#mod-notifications)
+* [mod permissions](#mod-permissions)
+* [mod providers](#mod-providers)
+* [mod regions](#mod-regions)
+* [mod storage](#mod-storage)
+* [mod users](#mod-users)
+* [mod workers](#mod-workers)
+* [mod index](#mod-index)
+* [fn routes](#fn-routes)
+
+## Public Items
+
+### mod alerts
+
+#### Definition
+
+```rust
+pub mod alerts;
+```
+
+### mod apps
+
+#### Definition
+
+```rust
+pub mod apps;
+```
+
+### mod audit_log
+
+#### Definition
+
+```rust
+pub mod audit_log;
+```
+
+### mod builds
+
+#### Definition
+
+```rust
+pub mod builds;
+```
+
+### mod control
+
+#### Definition
+
+```rust
+pub mod control;
+```
+
+### mod cost
+
+#### Definition
+
+```rust
+pub mod cost;
+```
+
+### mod deploy
+
+#### Definition
+
+```rust
+pub mod deploy;
+```
+
+### mod helpers
+
+#### Definition
+
+```rust
+pub mod helpers;
+```
+
+### mod instances
+
+#### Definition
+
+```rust
+pub mod instances;
+```
+
+### mod metadata
+
+#### Definition
+
+```rust
+pub mod metadata;
+```
+
+### mod metrics
+
+#### Definition
+
+```rust
+pub mod metrics;
+```
+
+### mod notifications
+
+#### Definition
+
+```rust
+pub mod notifications;
+```
+
+### mod permissions
+
+#### Definition
+
+```rust
+pub mod permissions;
+```
+
+### mod providers
+
+#### Definition
+
+```rust
+pub mod providers;
+```
+
+### mod regions
+
+#### Definition
+
+```rust
+pub mod regions;
+```
+
+### mod storage
+
+#### Definition
+
+```rust
+pub mod storage;
+```
+
+### mod users
+
+#### Definition
+
+```rust
+pub mod users;
+```
+
+### mod workers
+
+#### Definition
+
+```rust
+pub mod workers;
+```
+
+### mod index
+
+#### Definition
+
+```rust
+pub mod index;
+```
+
+### fn routes
+
+#### Definition
+
+```rust
+pub fn routes() -> Vec<rocket::Route> {
+    routes![
+        // apps
+        get_app,
+        count_apps,
+        list_apps,
+        create_app,
+        release,
+        delete_app,
+        scale_app,
+        start_app,
+        stop_app,
+        get_app_stats,
+        update_app,
+        get_app_with_instances,
+        // alerts
+        list_alerts,
+        get_alert,
+        create_alert,
+        update_alert_status,
+        acknowledge_alert,
+    // ... function definition continues
+    // ... function body
+}
+```
+
