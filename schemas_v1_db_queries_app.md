@@ -13,6 +13,8 @@ Path: `src/schemas/v1/db/queries/app.rs`
 * [async fn update_app](#async-fn-update_app)
 * [async fn delete_app](#async-fn-delete_app)
 * [async fn set_maintenance_mode](#async-fn-set_maintenance_mode)
+* [async fn list_instances](#async-fn-list_instances)
+* [async fn count_instances_by_app](#async-fn-count_instances_by_app)
 
 ## Public Items
 
@@ -318,4 +320,60 @@ Sets the maintenance mode status for an application.  This function updates only
 ##### Transaction Handling
 
  This function uses a database transaction to ensure atomicity of the operation. If any part of the operation fails, the entire operation is rolled back.
+
+### async fn list_instances
+
+#### Definition
+
+```rust
+pub async fn list_instances(
+    pool: &Pool<MySql>,
+    app_id: i64,
+    page: i64,
+    per_page: i64,
+) -> anyhow::Result<Vec<Instance>> {
+    // ... function body
+}
+```
+
+#### Documentation
+
+Retrieves a paginated list of instances for a specific application.  This function fetches a subset of instances associated with an application, ordered by creation time with the most recent first. Pagination helps manage large datasets by retrieving only a specific "page" of results. 
+
+##### Arguments
+
+* `pool` - Database connection pool for executing the query
+* `app_id` - Unique identifier of the application whose instances to retrieve
+* `page` - Zero-based page number (e.g., 0 for first page, 1 for second page)
+* `per_page` - Number of records to fetch per page
+ 
+
+##### Returns
+
+* `Ok(Vec<Instance>)` - Successfully retrieved list of instances
+* `Err(anyhow::Error)` - Failed to fetch instances
+ 
+
+##### Use Cases
+
+ Common use cases include: - Displaying paginated instances in an application dashboard - Monitoring resource usage across an application - Auditing instance allocation and lifecycle
+
+### async fn count_instances_by_app
+
+#### Definition
+
+```rust
+pub async fn count_instances_by_app(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<i64> {
+    let count = sqlx::query_scalar::<_, i64>(
+        "SELECT COUNT(*) FROM instances where app_id = ?"
+    )
+    .bind(app_id)
+    .fetch_one(pool)
+    .await
+    .context("Failed to count instances by app_id")?;
+```
+
+#### Documentation
+
+Counts the number of instances for each application (grouped by app_id).  This function returns a vector of tuples, where each tuple contains an app_id and the corresponding count of instances for that app. Useful for dashboards or analytics where you want to see instance distribution per app.
 

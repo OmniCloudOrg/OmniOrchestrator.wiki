@@ -35,6 +35,7 @@ This module provides a REST API for managing applications, including:
 * [async fn scale_app](#async-fn-scale_app)
 * [async fn delete_app](#async-fn-delete_app)
 * [async fn release](#async-fn-release)
+* [async fn list_instances](#async-fn-list_instances)
 
 ## Public Items
 
@@ -467,6 +468,21 @@ pub async fn release(
     content_type: &ContentType,
     data: Data<'_>,
 ) -> Result<Status, Status> {
+    // ... function body
+}
+```
+
+### async fn list_instances
+
+#### Definition
+
+```rust
+pub async fn list_instances(
+    pool: &State<sqlx::Pool<MySql>>,
+    app_id: i64,
+    page: Option<i64>,
+    per_page: Option<i64>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

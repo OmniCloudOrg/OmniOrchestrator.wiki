@@ -4,7 +4,6 @@ Path: `src/schemas/v1/db/queries/instance.rs`
 
 ## Table of Contents
 
-* [async fn list_instances](#async-fn-list_instances)
 * [async fn list_instances_by_region](#async-fn-list_instances_by_region)
 * [async fn count_instances](#async-fn-count_instances)
 * [async fn get_instance_by_id](#async-fn-get_instance_by_id)
@@ -16,41 +15,6 @@ Path: `src/schemas/v1/db/queries/instance.rs`
 * [async fn terminate_all_instances](#async-fn-terminate_all_instances)
 
 ## Public Items
-
-### async fn list_instances
-
-#### Definition
-
-```rust
-pub async fn list_instances(pool: &Pool<MySql>, app_id: i64) -> anyhow::Result<Vec<Instance>> {
-    let instances = sqlx::query_as::<_, Instance>(
-        "SELECT * FROM instances WHERE app_id = ? ORDER BY created_at DESC",
-    )
-    .bind(app_id)
-    .fetch_all(pool)
-    .await
-    .context("Failed to fetch instances")?;
-```
-
-#### Documentation
-
-Retrieves all instances for a specific application.  This function fetches all instances associated with an application, ordered by creation time with the most recent first. It provides a complete view of all compute resources allocated to an application. 
-
-##### Arguments
-
-* `pool` - Database connection pool for executing the query
-* `app_id` - Unique identifier of the application whose instances to retrieve
- 
-
-##### Returns
-
-* `Ok(Vec<Instance>)` - Successfully retrieved list of instances
-* `Err(anyhow::Error)` - Failed to fetch instances
- 
-
-##### Use Cases
-
- Common use cases include: - Displaying all instances in an application dashboard - Monitoring resource usage across an application - Auditing instance allocation and lifecycle
 
 ### async fn list_instances_by_region
 

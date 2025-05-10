@@ -4,21 +4,11 @@ Path: `src/schemas/v1/api/instances.rs`
 
 ## Table of Contents
 
-* [async fn list_instances](#async-fn-list_instances)
 * [async fn list_instances_by_region](#async-fn-list_instances_by_region)
 * [async fn count_instances](#async-fn-count_instances)
 * [async fn get_instance](#async-fn-get_instance)
 
 ## Public Items
-
-### async fn list_instances
-
-#### Definition
-
-```rust
-pub async fn list_instances(pool: &State<sqlx::Pool<MySql>>, app_id: i64) -> Json<Vec<Instance>> {
-    let instances = db::instance::list_instances(pool, app_id).await.unwrap();
-```
 
 ### async fn list_instances_by_region
 
