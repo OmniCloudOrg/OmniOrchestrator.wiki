@@ -15,7 +15,6 @@ Path: `src/schemas/v1/api/logging/mod.rs`
 * [async fn list_org_logs](#async-fn-list_org_logs)
 * [async fn list_app_logs](#async-fn-list_app_logs)
 * [async fn list_instance_logs](#async-fn-list_instance_logs)
-* [async fn get_error_stats](#async-fn-get_error_stats)
 * [async fn insert_logs](#async-fn-insert_logs)
 * [fn routes](#fn-routes)
 
@@ -109,17 +108,17 @@ pub async fn init_clickhouse_db(client: &Client, schema_path: &str) -> Result<()
         }
     };
     
-    // Split the SQL statements and execute them
-    for statement in schema_sql.split(';') {
-        let stmt = statement.trim();
-        if !stmt.is_empty() {
-            client.query(stmt).execute().await?;
-        }
-    }
+    // Proper SQL parsing: Split by semicolons and handle each statement carefully
+    let statements: Vec<String> = schema_sql
+        .split(';')
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty() && !s.starts_with("--"))
+        .map(|s| s.to_string())
+        .collect();
     
-    Ok(())
-}
-
+    println!("Found {} SQL statements to execute", statements.len());
+    
+    // Execute each statement separately
     // ... function definition continues
     // ... function body
 }
@@ -279,36 +278,6 @@ pub async fn list_instance_logs(
 }
 ```
 
-### async fn get_error_stats
-
-#### Definition
-
-```rust
-pub async fn get_error_stats(
-    start_date: Option<String>,
-    end_date: Option<String>,
-    platform_id: Option<String>,
-    org_id: Option<String>,
-    app_id: Option<String>,
-    clickhouse: &State<Client>,
-) -> Result<Json<Value>, (Status, Json<Value>)> {
-    // Build query conditions
-    let mut conditions = Vec::new();
-    
-    if let Some(sd) = start_date {
-        conditions.push(format!("event_date >= toDate('{}')", sd));
-    }
-    
-    if let Some(ed) = end_date {
-        conditions.push(format!("event_date <= toDate('{}')", ed));
-    }
-    
-    if let Some(pid) = platform_id {
-        conditions.push(format!("platform_id = '{}'", pid.replace('\'', "''")));
-    // ... function body
-}
-```
-
 ### async fn insert_logs
 
 #### Definition
@@ -351,7 +320,6 @@ pub fn routes() -> Vec<rocket::Route> {
         list_org_logs,
         list_app_logs,
         list_instance_logs,
-        get_error_stats,
         insert_logs
     ]
     // ... function body

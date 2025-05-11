@@ -17,13 +17,14 @@ Path: `src/schemas/v1/api/mod.rs`
 * [mod metrics](#mod-metrics)
 * [mod notifications](#mod-notifications)
 * [mod permissions](#mod-permissions)
+* [mod deployments](#mod-deployments)
+* [mod index](#mod-index)
+* [mod logging](#mod-logging)
 * [mod providers](#mod-providers)
 * [mod regions](#mod-regions)
 * [mod storage](#mod-storage)
 * [mod users](#mod-users)
 * [mod workers](#mod-workers)
-* [mod index](#mod-index)
-* [mod deployments](#mod-deployments)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -132,6 +133,30 @@ pub mod notifications;
 pub mod permissions;
 ```
 
+### mod deployments
+
+#### Definition
+
+```rust
+pub mod deployments;
+```
+
+### mod index
+
+#### Definition
+
+```rust
+pub mod index;
+```
+
+### mod logging
+
+#### Definition
+
+```rust
+pub mod logging;
+```
+
 ### mod providers
 
 #### Definition
@@ -172,22 +197,6 @@ pub mod users;
 pub mod workers;
 ```
 
-### mod index
-
-#### Definition
-
-```rust
-pub mod index;
-```
-
-### mod deployments
-
-#### Definition
-
-```rust
-pub mod deployments;
-```
-
 ### fn routes
 
 #### Definition
@@ -209,7 +218,7 @@ pub fn routes() -> Vec<rocket::Route> {
         apps::get_app_stats,
         apps::list_instances,
         apps::get_app_with_instances,
-        
+
         // alerts
         alerts::list_alerts,
         alerts::get_alert,
