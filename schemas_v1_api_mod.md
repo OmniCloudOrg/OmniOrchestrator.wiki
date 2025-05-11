@@ -196,24 +196,24 @@ pub mod deployments;
 pub fn routes() -> Vec<rocket::Route> {
     routes![
         // apps
-        get_app,
-        count_apps,
-        list_apps,
-        create_app,
-        release,
-        delete_app,
-        scale_app,
-        start_app,
-        stop_app,
-        get_app_stats,
-        update_app,
-        get_app_with_instances,
+        apps::release,
+        apps::get_app,
+        apps::stop_app,
+        apps::list_apps,
+        apps::start_app,
+        apps::scale_app,
+        apps::count_apps,
+        apps::create_app,
+        apps::update_app,
+        apps::delete_app,
+        apps::get_app_stats,
+        apps::list_instances,
+        apps::get_app_with_instances,
+        
         // alerts
-        list_alerts,
-        get_alert,
-        create_alert,
-        update_alert_status,
-        acknowledge_alert,
+        alerts::list_alerts,
+        alerts::get_alert,
+        alerts::create_alert,
     // ... function definition continues
     // ... function body
 }

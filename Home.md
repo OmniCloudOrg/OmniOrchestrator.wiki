@@ -34,6 +34,7 @@ This wiki contains automatically generated documentation from the Rust codebase.
 * [schemas_v1_api_helpers_release](schemas_v1_api_helpers_release)
 * [schemas_v1_api_helpers_mod](schemas_v1_api_helpers_mod)
 * [schemas_v1_api_index](schemas_v1_api_index)
+* [schemas_v1_api_logging_mod](schemas_v1_api_logging_mod)
 * [schemas_v1_api_builds](schemas_v1_api_builds)
 * [schemas_v1_api_cost](schemas_v1_api_cost)
 * [schemas_v1_api_control_mod](schemas_v1_api_control_mod)
