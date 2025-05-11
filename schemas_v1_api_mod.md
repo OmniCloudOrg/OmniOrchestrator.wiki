@@ -23,6 +23,7 @@ Path: `src/schemas/v1/api/mod.rs`
 * [mod users](#mod-users)
 * [mod workers](#mod-workers)
 * [mod index](#mod-index)
+* [mod deployments](#mod-deployments)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -177,6 +178,14 @@ pub mod workers;
 
 ```rust
 pub mod index;
+```
+
+### mod deployments
+
+#### Definition
+
+```rust
+pub mod deployments;
 ```
 
 ### fn routes

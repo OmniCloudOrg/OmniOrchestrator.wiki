@@ -15,11 +15,23 @@ Path: `src/schemas/v1/models/deployment.rs`
 ```rust
 pub struct Deployment {
     pub id: i64,
-    pub status: String, // enum: 'pending', 'in_progress', 'deployed', 'failed'
     pub app_id: i64,
     pub build_id: i64,
-    pub created_at: DateTime<Utc>,
+    pub version: String,
+    pub status: String,
+    pub deployment_strategy: String,
+    pub previous_deployment_id: Option<i64>,
+    pub canary_percentage: Option<i64>,
+    pub staged_instances: Option<i64>,
+    pub total_instances: Option<i64>,
+    pub environment_variables: Option<serde_json::Value>,
+    pub annotations: Option<serde_json::Value>,
+    pub labels: Option<serde_json::Value>,
     pub started_at: Option<DateTime<Utc>>,
     pub completed_at: Option<DateTime<Utc>>,
+    pub deployment_duration: Option<i64>,
+    pub error_message: Option<String>,
+    pub created_at: DateTime<Utc>,
+    pub created_by: Option<i64>,
 ```
 
