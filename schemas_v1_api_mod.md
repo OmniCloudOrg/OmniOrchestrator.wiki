@@ -25,6 +25,7 @@ Path: `src/schemas/v1/api/mod.rs`
 * [mod storage](#mod-storage)
 * [mod users](#mod-users)
 * [mod workers](#mod-workers)
+* [mod platforms](#mod-platforms)
 * [fn routes](#fn-routes)
 
 ## Public Items
@@ -195,6 +196,14 @@ pub mod users;
 
 ```rust
 pub mod workers;
+```
+
+### mod platforms
+
+#### Definition
+
+```rust
+pub mod platforms;
 ```
 
 ### fn routes

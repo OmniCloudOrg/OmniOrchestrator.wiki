@@ -24,6 +24,7 @@ Path: `src/schemas/v1/models/mod.rs`
 * [mod cost](#mod-cost)
 * [mod util_tables](#mod-util_tables)
 * [mod role](#mod-role)
+* [mod platform](#mod-platform)
 
 ## Public Items
 
@@ -185,5 +186,13 @@ pub mod util_tables;
 
 ```rust
 pub mod role;
+```
+
+### mod platform
+
+#### Definition
+
+```rust
+pub mod platform;
 ```
 

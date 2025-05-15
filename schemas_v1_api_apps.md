@@ -156,9 +156,10 @@ Request data for updating an existing application.
 
 ```rust
 pub async fn list_apps(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -170,9 +171,10 @@ List all applications with pagination support.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `page` - Required page number for pagination
 * `per_page` - Required number of items per page
-* `pool` - Database connection pool
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -185,7 +187,8 @@ List all applications with pagination support.
 
 ```rust
 pub async fn get_app_with_instances(
-    pool: &State<sqlx::Pool<MySql>>, 
+    db_manager: &State<Arc<DatabaseManager>>, 
+    platform_id: i64,
     app_id: i64
 ) -> Result<Json<AppWithInstances>, (Status, Json<Value>)> {
     // ... function body
@@ -201,8 +204,12 @@ Get app with instances
 #### Definition
 
 ```rust
-pub async fn count_apps(pool: &State<sqlx::Pool<MySql>>) -> Json<i64> {
-    let count = db::app::count_apps(pool).await.unwrap();
+pub async fn count_apps(
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<i64>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -214,8 +221,13 @@ Count the total number of applications.
 #### Definition
 
 ```rust
-pub async fn get_app(app_id: i64, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<App>> {
-    let app_result = db::app::get_app_by_id(pool, app_id).await;
+pub async fn get_app(
+    platform_id: i64,
+    app_id: i64, 
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<App>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -224,8 +236,9 @@ Get a specific application by ID.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_id` - The ID of the application to retrieve
-* `pool` - Database connection pool
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -238,9 +251,10 @@ Get a specific application by ID.
 
 ```rust
 pub async fn create_app(
+    platform_id: i64,
     app_request: Json<CreateAppRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Json<App> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<App>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -251,8 +265,9 @@ Create a new application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_request` - JSON data containing application details
-* `pool` - Database connection pool
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -265,10 +280,11 @@ Create a new application.
 
 ```rust
 pub async fn update_app(
+    platform_id: i64,
     app_request: Json<UpdateAppRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
     app_id: i64,
-) -> Json<App> {
+) -> Result<Json<App>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -279,8 +295,9 @@ Update an existing application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_request` - JSON data containing updated application details
-* `pool` - Database connection pool
+* `db_manager` - Database manager for accessing platform-specific pools
 * `app_id` - The ID of the application to update
  
 
@@ -293,8 +310,11 @@ Update an existing application.
 #### Definition
 
 ```rust
-pub async fn get_app_stats(app_id: String, pool: &State<sqlx::Pool<MySql>>) -> Json<AppStats> {
-    let app_stats = AppStats {
+pub async fn get_app_stats(
+    platform_id: i64,
+    app_id: String, 
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<AppStats>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -305,8 +325,9 @@ Get statistics for a specific application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_id` - The ID of the application to get statistics for
-* `pool` - Database connection pool
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -318,21 +339,11 @@ Get statistics for a specific application.
 #### Definition
 
 ```rust
-pub async fn start_app(app_id: String) -> Option<Json<Application>> {
-    todo!()
-}
-
-/// Stop a specific application.
-///
-/// # Arguments
-///
-/// * `app_id` - The ID of the application to stop
-///
-/// # Returns
-///
-/// The updated application if found, or None if not found
-#[put("/apps/<app_id>/stop")]
-pub async fn stop_app(app_id: String) -> Option<Json<Application>> {
+pub async fn start_app(
+    platform_id: i64,
+    app_id: String,
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<Application>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -343,7 +354,9 @@ Start a specific application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_id` - The ID of the application to start
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -355,22 +368,11 @@ Start a specific application.
 #### Definition
 
 ```rust
-pub async fn stop_app(app_id: String) -> Option<Json<Application>> {
-    todo!()
-}
-
-/// Scale a specific application.
-///
-/// # Arguments
-///
-/// * `app_id` - The ID of the application to scale
-/// * `scale` - JSON data containing scaling parameters
-///
-/// # Returns
-///
-/// The updated application if found, or None if not found
-#[put("/apps/<app_id>/scale", format = "json", data = "<scale>")]
-pub async fn scale_app(app_id: String, scale: Json<ScaleRequest>) -> Option<Json<Application>> {
+pub async fn stop_app(
+    platform_id: i64,
+    app_id: String,
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<Application>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -381,7 +383,9 @@ Stop a specific application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_id` - The ID of the application to stop
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -393,25 +397,12 @@ Stop a specific application.
 #### Definition
 
 ```rust
-pub async fn scale_app(app_id: String, scale: Json<ScaleRequest>) -> Option<Json<Application>> {
-    todo!()
-}
-
-/// Delete a specific application.
-///
-/// # Arguments
-///
-/// * `app_id` - The ID of the application to delete
-/// * `pool` - Database connection pool
-///
-/// # Returns
-///
-/// A JSON response indicating success or an error message
-#[delete("/apps/<app_id>")]
-pub async fn delete_app(
-    app_id: String,
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Result<Json<Value>, (rocket::http::Status, String)> {
+pub async fn scale_app(
+    platform_id: i64,
+    app_id: String, 
+    scale: Json<ScaleRequest>,
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<Application>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -422,8 +413,10 @@ Scale a specific application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_id` - The ID of the application to scale
 * `scale` - JSON data containing scaling parameters
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -436,9 +429,10 @@ Scale a specific application.
 
 ```rust
 pub async fn delete_app(
+    platform_id: i64,
     app_id: String,
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Result<Json<Value>, (rocket::http::Status, String)> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -449,8 +443,9 @@ Delete a specific application.
 
 ##### Arguments
 
+* `platform_id` - Platform identifier
 * `app_id` - The ID of the application to delete
-* `pool` - Database connection pool
+* `db_manager` - Database manager for accessing platform-specific pools
  
 
 ##### Returns
@@ -463,10 +458,12 @@ Delete a specific application.
 
 ```rust
 pub async fn release(
+    platform_id: i64,
     app_id: String,
     release_version: String,
     content_type: &ContentType,
     data: Data<'_>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Status, Status> {
     // ... function body
 }
@@ -478,10 +475,11 @@ pub async fn release(
 
 ```rust
 pub async fn list_instances(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     app_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }

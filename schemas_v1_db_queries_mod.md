@@ -22,6 +22,7 @@ Path: `src/schemas/v1/db/queries/mod.rs`
 * [mod storage](#mod-storage)
 * [mod notification](#mod-notification)
 * [mod cost](#mod-cost)
+* [mod platforms](#mod-platforms)
 
 ## Public Items
 
@@ -167,5 +168,13 @@ pub mod notification;
 
 ```rust
 pub mod cost;
+```
+
+### mod platforms
+
+#### Definition
+
+```rust
+pub mod platforms;
 ```
 
