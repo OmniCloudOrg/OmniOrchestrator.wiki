@@ -61,9 +61,10 @@ Query parameters for storage volume listing
 
 ```rust
 pub async fn list_storage_classes(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     query: StorageClassQuery,
-) -> Json<Value> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -78,9 +79,10 @@ List all storage classes with optional filtering
 
 ```rust
 pub async fn get_storage_class(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     id: i64,
-) -> Result<Json<Value>, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -95,9 +97,10 @@ Get a specific storage class by ID
 
 ```rust
 pub async fn list_storage_volumes(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     query: StorageVolumeQuery,
-) -> Json<Value> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -112,11 +115,12 @@ List storage volumes with comprehensive filtering
 
 ```rust
 pub async fn get_volumes_by_storage_class(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Result<Json<Value>, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -131,8 +135,9 @@ Get volumes by storage class
 
 ```rust
 pub async fn list_qos_policies(
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Json<Value> {
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -147,11 +152,12 @@ Get QoS policies
 
 ```rust
 pub async fn list_volumes_by_write_concern(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     write_concern: String,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Json<Value> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -166,11 +172,12 @@ List volumes by write concern level
 
 ```rust
 pub async fn list_volumes_by_persistence_level(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     persistence_level: String,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Json<Value> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -185,11 +192,12 @@ List volumes by persistence level
 
 ```rust
 pub async fn get_volumes_for_region_route(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     region_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Result<Json<Value>, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -204,11 +212,12 @@ Get storage volumes for a specific region, grouped by region, with pagination
 
 ```rust
 pub async fn get_storage_volumes_for_provider(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     provider_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Result<Json<Value>, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

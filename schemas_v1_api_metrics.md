@@ -15,9 +15,10 @@ Path: `src/schemas/v1/api/metrics.rs`
 
 ```rust
 pub async fn get_metrics_by_app_id(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     instance_id: Option<i64>,
-) -> Json<Vec<Metric>> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -27,9 +28,11 @@ pub async fn get_metrics_by_app_id(
 #### Definition
 
 ```rust
-pub async fn get_metrics(pool: &State<sqlx::Pool<MySql>>) -> Json<Vec<Metric>> {
-    let metrics = db::metrics::get_metrics_by_app_id(pool, None)
-        .await
-        .unwrap();
+pub async fn get_metrics(
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 

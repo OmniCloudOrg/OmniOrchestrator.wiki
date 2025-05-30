@@ -25,10 +25,11 @@ The resulting database table is read at runtime by the various directories to de
 
 ```rust
 pub async fn list_providers(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &rocket::State<sqlx::Pool<sqlx::MySql>>,
-) -> Result<Json<Value>, Status> {
+    db_manager: &rocket::State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -39,9 +40,10 @@ List all providers in the system with pagination support.
 
 ##### Arguments
 
+* `platform_id` - The ID of the platform to retrieve providers for.
 * `page` - The page number to retrieve.
 * `per_page` - The number of providers to retrieve per page.
-* `pool` - The database connection pool.
+* `db_manager` - The database manager for accessing platform-specific database pools.
 ##### Returns
 
 A JSON response containing the list of providers and pagination information.
@@ -52,18 +54,19 @@ A JSON response containing the list of providers and pagination information.
 
 ```rust
 pub async fn get_provider_audit_logs_paginated(
+    platform_id: i64,
     provider_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &rocket::State<sqlx::Pool<sqlx::MySql>>,
-) -> Result<Json<Value>, Status> {
+    db_manager: &rocket::State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
 
 #### Documentation
 
-Retrieves a pagnated list of audit logs for a specific provider.
+Retrieves a paginated list of audit logs for a specific provider.
 
 ### async fn get_provider_instances
 
@@ -71,11 +74,12 @@ Retrieves a pagnated list of audit logs for a specific provider.
 
 ```rust
 pub async fn get_provider_instances(
+    platform_id: i64,
     provider_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &rocket::State<sqlx::Pool<sqlx::MySql>>,
-) -> Result<Json<Value>, Status> {
+    db_manager: &rocket::State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

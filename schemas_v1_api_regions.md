@@ -57,10 +57,11 @@ pub struct UpdateRegionRequest {
 
 ```rust
 pub async fn list_regions(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Json<Vec<Region>> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Vec<Region>>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -71,8 +72,9 @@ pub async fn list_regions(
 
 ```rust
 pub async fn list_provider_regions(
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Json<Vec<ProviderRegion>> {
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Vec<ProviderRegion>>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

@@ -16,12 +16,13 @@ Path: `src/schemas/v1/api/instances.rs`
 
 ```rust
 pub async fn list_instances_by_region(
-    pool: &State<sqlx::Pool<MySql>>,
+    platform_id: i64,
     app_id: i64,
     region_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-) -> Json<Vec<Instance>> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -35,8 +36,12 @@ List all instances by `region_id` and `app_id`
 #### Definition
 
 ```rust
-pub async fn count_instances(pool: &State<sqlx::Pool<MySql>>) -> Json<i64> {
-    let count = db::instance::count_instances(pool).await.unwrap();
+pub async fn count_instances(
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -48,9 +53,16 @@ Count all instances across all applications
 #### Definition
 
 ```rust
-pub async fn get_instance(pool: &State<sqlx::Pool<MySql>>, instance_id: i64) -> Json<Instance> {
-    let instance = db::instance::get_instance_by_id(pool, instance_id)
-        .await
-        .unwrap();
+pub async fn get_instance(
+    platform_id: i64,
+    instance_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Instance>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
+
+#### Documentation
+
+Get an instance by ID
 

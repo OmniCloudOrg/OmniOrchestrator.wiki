@@ -214,24 +214,24 @@ pub mod platforms;
 pub fn routes() -> Vec<rocket::Route> {
     routes![
         // apps
-        apps::release,
-        apps::get_app,
-        apps::stop_app,
-        apps::list_apps,
-        apps::start_app,
-        apps::scale_app,
-        apps::count_apps,
-        apps::create_app,
-        apps::update_app,
-        apps::delete_app,
-        apps::get_app_stats,
-        apps::list_instances,
+        apps::release,    apps::get_app,    apps::stop_app,      apps::list_apps,
+        apps::start_app,  apps::scale_app,  apps::count_apps,    apps::create_app,
+        apps::update_app, apps::delete_app, apps::get_app_stats, apps::list_instances,
         apps::get_app_with_instances,
 
         // alerts
-        alerts::list_alerts,
-        alerts::get_alert,
-        alerts::create_alert,
+        alerts::list_alerts,         alerts::get_alert,                     alerts::create_alert,
+        alerts::escalate_alert,      alerts::get_app_alerts,                alerts::get_org_active_alerts,
+        alerts::update_alert_status, alerts::acknowledge_alert,             alerts::resolve_alert,
+        alerts::get_org_alert_stats, alerts::get_alerts_needing_escalation, alerts::auto_resolve_old_alerts,
+        alerts::search_alerts,       alerts::bulk_update_alert_status,
+
+        // Notifications
+        notifications::list_user_notifications,        notifications::count_unread_user_notifications,
+        notifications::get_user_notification_by_id,    notifications::create_user_notification,
+        notifications::mark_user_notification_as_read, notifications::mark_all_user_notifications_as_read,
+        notifications::delete_user_notification,       notifications::delete_read_user_notifications,
+        notifications::list_role_notifications,        notifications::create_role_notification,
     // ... function definition continues
     // ... function body
 }

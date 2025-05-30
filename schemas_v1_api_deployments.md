@@ -22,30 +22,21 @@ Path: `src/schemas/v1/api/deployments.rs`
 
 ```rust
 pub struct CreateDeploymentRequest {
-    /// ID of the application being deployed
-    app_id: i64,
-    /// ID of the build being deployed
-    build_id: i64,
-    /// Version tag for this deployment
-    version: String,
-    /// Strategy for deployment (e.g., "rolling", "blue-green")
-    deployment_strategy: String,
-    /// Optional ID of the previous deployment
-    previous_deployment_id: Option<i64>,
-    /// Percentage of traffic for canary deployments
-    canary_percentage: Option<i64>,
-    /// Environment variables for the deployment
-    environment_variables: Option<serde_json::Value>,
-    /// Annotations for the deployment
-    annotations: Option<serde_json::Value>,
-    /// Labels for the deployment
-    labels: Option<serde_json::Value>,
+    pub app_id: i64,
+    pub build_id: i64,
+    pub version: String,
+    pub deployment_strategy: String,
+    pub previous_deployment_id: Option<i64>,
+    pub canary_percentage: Option<i64>,
+    pub environment_variables: Option<serde_json::Value>,
+    pub annotations: Option<serde_json::Value>,
+    pub labels: Option<serde_json::Value>,
 }
 ```
 
 #### Documentation
 
-Request data for creating a new deployment.
+Request body for creating a deployment.
 
 ### struct UpdateDeploymentStatusRequest
 
@@ -53,16 +44,14 @@ Request data for creating a new deployment.
 
 ```rust
 pub struct UpdateDeploymentStatusRequest {
-    /// New status for the deployment
-    status: String,
-    /// Optional error message if the deployment failed
-    error_message: Option<String>,
+    pub status: String,
+    pub error_message: Option<String>,
 }
 ```
 
 #### Documentation
 
-Request data for updating a deployment's status.
+Request body for updating a deployment's status.
 
 ### async fn list_deployments
 
@@ -70,9 +59,10 @@ Request data for updating a deployment's status.
 
 ```rust
 pub async fn list_deployments(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -87,8 +77,12 @@ List all deployments with pagination support.
 #### Definition
 
 ```rust
-pub async fn count_deployments(pool: &State<sqlx::Pool<MySql>>) -> Json<i64> {
-    let count = db::deployment::count_deployments(pool).await.unwrap();
+pub async fn count_deployments(
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<i64>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -100,8 +94,13 @@ Count the total number of deployments.
 #### Definition
 
 ```rust
-pub async fn get_deployment(deployment_id: i64, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<Deployment>> {
-    let deployment_result = db::deployment::get_deployment_by_id(pool, deployment_id).await;
+pub async fn get_deployment(
+    platform_id: i64,
+    deployment_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>
+) -> Result<Json<Deployment>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -114,10 +113,11 @@ Get a specific deployment by ID.
 
 ```rust
 pub async fn list_app_deployments(
+    platform_id: i64,
     app_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -133,9 +133,10 @@ List all deployments for a specific application with pagination.
 
 ```rust
 pub async fn create_deployment(
+    platform_id: i64,
     deployment_request: Json<CreateDeploymentRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Json<Deployment> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Deployment>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -150,9 +151,10 @@ Create a new deployment.
 
 ```rust
 pub async fn update_deployment_status(
+    platform_id: i64,
     deployment_id: i64,
     status_request: Json<UpdateDeploymentStatusRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Deployment>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -168,9 +170,10 @@ Update a deployment's status.
 
 ```rust
 pub async fn delete_deployment(
+    platform_id: i64,
     deployment_id: i64,
-    pool: &State<sqlx::Pool<MySql>>,
-) -> Result<Json<Value>, (Status, String)> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

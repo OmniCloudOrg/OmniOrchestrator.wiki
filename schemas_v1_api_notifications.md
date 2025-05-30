@@ -96,13 +96,14 @@ pub struct AcknowledgeNotificationRequest {
 
 ```rust
 pub async fn list_user_notifications(
+    platform_id: i64,
     user_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
     include_read: Option<bool>,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -117,10 +118,11 @@ Get a paginated list of notifications for a user
 
 ```rust
 pub async fn count_unread_user_notifications(
+    platform_id: i64,
     user_id: i64,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -135,10 +137,11 @@ Count unread notifications for a user (for badges)
 
 ```rust
 pub async fn get_user_notification_by_id(
+    platform_id: i64,
     id: i64,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -153,10 +156,11 @@ Get a specific notification by ID
 
 ```rust
 pub async fn create_user_notification(
+    platform_id: i64,
     notification_data: Json<CreateUserNotificationRequest>,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -171,10 +175,11 @@ Create a new notification for a user
 
 ```rust
 pub async fn mark_user_notification_as_read(
+    platform_id: i64,
     id: i64,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -189,10 +194,11 @@ Mark a notification as read
 
 ```rust
 pub async fn mark_all_user_notifications_as_read(
+    platform_id: i64,
     user_id: i64,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -207,10 +213,11 @@ Mark all notifications for a user as read
 
 ```rust
 pub async fn delete_user_notification(
+    platform_id: i64,
     id: i64,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -225,10 +232,11 @@ Delete a notification
 
 ```rust
 pub async fn delete_read_user_notifications(
+    platform_id: i64,
     user_id: i64,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -243,12 +251,13 @@ Delete all read notifications for a user
 
 ```rust
 pub async fn list_role_notifications(
+    platform_id: i64,
     role_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -263,10 +272,11 @@ Get a paginated list of role notifications
 
 ```rust
 pub async fn create_role_notification(
+    platform_id: i64,
     notification_data: Json<CreateRoleNotificationRequest>,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -281,10 +291,11 @@ Create a new notification for a role
 
 ```rust
 pub async fn acknowledge_notification(
+    platform_id: i64,
     ack_data: Json<AcknowledgeNotificationRequest>,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -299,12 +310,13 @@ Acknowledge a notification
 
 ```rust
 pub async fn get_all_user_notifications_with_count(
+    platform_id: i64,
     user_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
     user: User, // For authentication
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

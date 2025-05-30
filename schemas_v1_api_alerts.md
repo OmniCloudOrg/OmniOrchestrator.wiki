@@ -122,6 +122,7 @@ pub struct BulkUpdateStatusRequest {
 
 ```rust
 pub async fn list_alerts(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
     status: Option<String>,
@@ -131,8 +132,8 @@ pub async fn list_alerts(
     service: Option<String>,
     from_date: Option<String>,
     to_date: Option<String>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -147,9 +148,10 @@ Get a paginated list of alerts with filtering options
 
 ```rust
 pub async fn get_alert(
+    platform_id: i64,
     id: i64,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -164,9 +166,10 @@ Get details of a specific alert including related data
 
 ```rust
 pub async fn create_alert(
+    platform_id: i64,
     alert_data: Json<CreateAlertRequest>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -181,11 +184,12 @@ Create a new alert
 
 ```rust
 pub async fn update_alert_status(
+    platform_id: i64,
     id: i64,
     status_data: Json<UpdateAlertStatusRequest>,
     user: User, // Extract user from request guard
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -200,11 +204,12 @@ Update an alert's status
 
 ```rust
 pub async fn acknowledge_alert(
+    platform_id: i64,
     id: i64,
     ack_data: Json<AcknowledgeAlertRequest>,
     user: User, // Extract user from request guard
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -219,11 +224,12 @@ Acknowledge an alert
 
 ```rust
 pub async fn resolve_alert(
+    platform_id: i64,
     id: i64,
     resolve_data: Option<Json<HashMap<String, String>>>,
     user: User, // Extract user from request guard
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -238,10 +244,11 @@ Resolve an alert
 
 ```rust
 pub async fn escalate_alert(
+    platform_id: i64,
     id: i64,
     escalation_data: Json<CreateEscalationRequest>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -256,11 +263,12 @@ Create an escalation for an alert
 
 ```rust
 pub async fn get_app_alerts(
+    platform_id: i64,
     app_id: i64,
     limit: Option<i64>,
     include_resolved: Option<bool>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -275,10 +283,11 @@ Get alerts for a specific application
 
 ```rust
 pub async fn get_org_active_alerts(
+    platform_id: i64,
     org_id: i64,
     limit: Option<i64>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -293,10 +302,11 @@ Get active alerts for an organization
 
 ```rust
 pub async fn get_org_alert_stats(
+    platform_id: i64,
     org_id: i64,
     days: Option<i64>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -311,10 +321,11 @@ Get alert statistics for an organization
 
 ```rust
 pub async fn get_alerts_needing_escalation(
+    platform_id: i64,
     org_id: Option<i64>,
     hours_threshold: Option<i64>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -329,10 +340,11 @@ Get alerts needing escalation
 
 ```rust
 pub async fn auto_resolve_old_alerts(
+    platform_id: i64,
     days_threshold: Option<i64>,
     severity_level: Option<Vec<String>>, // Can provide multiple severity levels
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -347,12 +359,13 @@ Auto-resolve old alerts
 
 ```rust
 pub async fn search_alerts(
+    platform_id: i64,
     query: String,
     org_id: Option<i64>,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```
@@ -367,10 +380,11 @@ Search for alerts
 
 ```rust
 pub async fn bulk_update_alert_status(
+    platform_id: i64,
     update_data: Json<BulkUpdateStatusRequest>,
     user: User, // Extract user from request guard
-    pool: &State<sqlx::MySqlPool>,
-) -> Result<Value, Status> {
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
 ```

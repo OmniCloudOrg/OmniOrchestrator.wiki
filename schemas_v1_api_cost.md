@@ -382,9 +382,10 @@ Request data for cost analysis over time.
 
 ```rust
 pub async fn list_resource_types(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -399,8 +400,12 @@ List all resource types with pagination support.
 #### Definition
 
 ```rust
-pub async fn count_resource_types(pool: &State<sqlx::Pool<MySql>>) -> Json<i64> {
-    let count = db::cost::count_resource_types(pool).await.unwrap();
+pub async fn count_resource_types(
+    platform_id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<i64>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -412,8 +417,13 @@ Count the total number of resource types.
 #### Definition
 
 ```rust
-pub async fn get_resource_type(id: i32, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<ResourceType>> {
-    let result = db::cost::get_resource_type_by_id(pool, id).await;
+pub async fn get_resource_type(
+    platform_id: i64,
+    id: i32,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<ResourceType>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -426,8 +436,9 @@ Get a specific resource type by ID.
 
 ```rust
 pub async fn create_resource_type(
+    platform_id: i64,
     request: Json<CreateResourceTypeRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<ResourceType>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -443,9 +454,10 @@ Create a new resource type.
 
 ```rust
 pub async fn update_resource_type(
+    platform_id: i64,
     id: i32,
     request: Json<UpdateResourceTypeRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<ResourceType>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -461,8 +473,9 @@ Update an existing resource type.
 
 ```rust
 pub async fn delete_resource_type(
+    platform_id: i64,
     id: i32,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -478,6 +491,7 @@ Delete a resource type.
 
 ```rust
 pub async fn list_cost_metrics(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
     resource_type_id: Option<i32>,
@@ -486,7 +500,7 @@ pub async fn list_cost_metrics(
     start_date: Option<String>,
     end_date: Option<String>,
     billing_period: Option<String>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -501,8 +515,13 @@ List cost metrics with pagination and filtering support.
 #### Definition
 
 ```rust
-pub async fn get_cost_metric(id: i64, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<CostMetricWithType>> {
-    let result = db::cost::get_cost_metric_by_id(pool, id).await;
+pub async fn get_cost_metric(
+    platform_id: i64,
+    id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<CostMetricWithType>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -515,8 +534,9 @@ Get a specific cost metric by ID.
 
 ```rust
 pub async fn create_cost_metric(
+    platform_id: i64,
     request: Json<CreateCostMetricRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<CostMetric>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -532,8 +552,9 @@ Create a new cost metric.
 
 ```rust
 pub async fn delete_cost_metric(
+    platform_id: i64,
     id: i64,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -549,8 +570,9 @@ Delete a cost metric.
 
 ```rust
 pub async fn analyze_costs_by_dimension(
+    platform_id: i64,
     request: Json<CostAnalysisByDimensionRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Vec<(String, f64)>>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -566,8 +588,9 @@ Get cost analysis by dimension (app, provider, resource_type, etc.)
 
 ```rust
 pub async fn analyze_cost_over_time(
+    platform_id: i64,
     request: Json<CostOverTimeRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Vec<(DateTime<Utc>, f64)>>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -583,9 +606,10 @@ Get application cost over time
 
 ```rust
 pub async fn list_cost_budgets(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -600,8 +624,13 @@ List all cost budgets with pagination support.
 #### Definition
 
 ```rust
-pub async fn get_cost_budget(id: i64, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<CostBudget>> {
-    let result = db::cost::get_cost_budget_by_id(pool, id).await;
+pub async fn get_cost_budget(
+    platform_id: i64,
+    id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<CostBudget>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -614,8 +643,9 @@ Get a specific cost budget by ID.
 
 ```rust
 pub async fn create_cost_budget(
+    platform_id: i64,
     request: Json<CreateCostBudgetRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
     user: User,
 ) -> Result<Json<CostBudget>, (Status, Json<Value>)> {
     // ... function body
@@ -632,9 +662,10 @@ Create a new cost budget.
 
 ```rust
 pub async fn update_cost_budget(
+    platform_id: i64,
     id: i64,
     request: Json<UpdateCostBudgetRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<CostBudget>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -650,8 +681,9 @@ Update an existing cost budget.
 
 ```rust
 pub async fn delete_cost_budget(
+    platform_id: i64,
     id: i64,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -667,9 +699,10 @@ Delete a cost budget.
 
 ```rust
 pub async fn list_cost_projections(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -684,8 +717,13 @@ List all cost projections with pagination support.
 #### Definition
 
 ```rust
-pub async fn get_cost_projection(id: i64, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<CostProjection>> {
-    let result = db::cost::get_cost_projection_by_id(pool, id).await;
+pub async fn get_cost_projection(
+    platform_id: i64,
+    id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<CostProjection>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -698,8 +736,9 @@ Get a specific cost projection by ID.
 
 ```rust
 pub async fn create_cost_projection(
+    platform_id: i64,
     request: Json<CreateCostProjectionRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<CostProjection>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -715,8 +754,9 @@ Create a new cost projection.
 
 ```rust
 pub async fn delete_cost_projection(
+    platform_id: i64,
     id: i64,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -732,6 +772,7 @@ Delete a cost projection.
 
 ```rust
 pub async fn list_resource_pricing(
+    platform_id: i64,
     page: Option<i64>,
     per_page: Option<i64>,
     resource_type_id: Option<i32>,
@@ -739,7 +780,7 @@ pub async fn list_resource_pricing(
     region_id: Option<i64>,
     pricing_model: Option<String>,
     tier_name: Option<String>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -754,8 +795,13 @@ List resource pricing with pagination and filtering support.
 #### Definition
 
 ```rust
-pub async fn get_resource_pricing(id: i64, pool: &State<sqlx::Pool<MySql>>) -> Option<Json<ResourcePricing>> {
-    let result = db::cost::get_resource_pricing_by_id(pool, id).await;
+pub async fn get_resource_pricing(
+    platform_id: i64,
+    id: i64,
+    db_manager: &State<Arc<DatabaseManager>>,
+) -> Result<Json<ResourcePricing>, (Status, Json<Value>)> {
+    // ... function body
+}
 ```
 
 #### Documentation
@@ -768,8 +814,9 @@ Get a specific resource pricing entry by ID.
 
 ```rust
 pub async fn create_resource_pricing(
+    platform_id: i64,
     request: Json<CreateResourcePricingRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<ResourcePricing>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -785,9 +832,10 @@ Create a new resource pricing entry.
 
 ```rust
 pub async fn update_resource_pricing(
+    platform_id: i64,
     id: i64,
     request: Json<UpdateResourcePricingRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<ResourcePricing>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -803,8 +851,9 @@ Update an existing resource pricing entry.
 
 ```rust
 pub async fn delete_resource_pricing(
+    platform_id: i64,
     id: i64,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -820,9 +869,10 @@ Delete a resource pricing entry.
 
 ```rust
 pub async fn get_cost_allocation_tags(
+    platform_id: i64,
     resource_id: i64,
     resource_type: String,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Vec<CostAllocationTag>>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -838,8 +888,9 @@ Get cost allocation tags for a specific resource.
 
 ```rust
 pub async fn create_cost_allocation_tag(
+    platform_id: i64,
     request: Json<CreateCostAllocationTagRequest>,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<CostAllocationTag>, (Status, Json<Value>)> {
     // ... function body
 }
@@ -855,8 +906,9 @@ Create a new cost allocation tag.
 
 ```rust
 pub async fn delete_cost_allocation_tag(
+    platform_id: i64,
     id: i64,
-    pool: &State<sqlx::Pool<MySql>>,
+    db_manager: &State<Arc<DatabaseManager>>,
 ) -> Result<Json<Value>, (Status, Json<Value>)> {
     // ... function body
 }
