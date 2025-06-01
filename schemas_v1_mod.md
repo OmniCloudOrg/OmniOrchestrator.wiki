@@ -6,7 +6,6 @@ Path: `src/schemas/v1/mod.rs`
 
 * [mod api](#mod-api)
 * [mod db](#mod-db)
-* [mod models](#mod-models)
 
 ## Public Items
 
@@ -24,13 +23,5 @@ pub mod api;
 
 ```rust
 pub mod db;
-```
-
-### mod models
-
-#### Definition
-
-```rust
-pub mod models;
 ```
 
