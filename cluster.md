@@ -12,6 +12,7 @@ Path: `src/cluster.rs`
 * [async fn get_nodes](#async-fn-get_nodes)
 * [async fn get_nodes_and_self](#async-fn-get_nodes_and_self)
 * [async fn is_node_alive](#async-fn-is_node_alive)
+* [async fn discover_peers](#async-fn-discover_peers)
 
 ## Public Items
 
@@ -195,4 +196,13 @@ Checks if a specific node is currently active in the cluster.  This method deter
 ##### Returns
 
  `true` if the node is active in the cluster, `false` otherwise
+
+### async fn discover_peers
+
+#### Definition
+
+```rust
+    pub async fn discover_peers(&self, config: &ServerConfig, my_port: u16) -> Result<()> {
+        let client = Client::new();
+```
 
